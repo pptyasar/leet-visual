@@ -1,5 +1,6 @@
 import { PROBLEMS, tracer } from './trace.js';
-import { renderParts, esc } from './viz.js';
+import { Stage } from './iso.js';
+import { EASY } from './easy.js';
 import { JAVA } from './java.js';
 import './problems/p1.js';
 import './problems/p2.js';
@@ -15,6 +16,7 @@ const ALL = [...PROBLEMS].sort((a, b) => TOPICS.indexOf(a.topic) - TOPICS.indexO
 ALL.forEach((p, i) => { p.pos = i + 1; });
 const bySlug = new Map(ALL.map((p) => [p.slug, p]));
 
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const app = document.getElementById('app');
 const store = {
   get done() { try { return new Set(JSON.parse(localStorage.getItem('leet75.done') || '[]')); } catch { return new Set(); } },
@@ -48,6 +50,8 @@ function paintLang() { document.getElementById('topLang').innerHTML = langSwitch
 const fmt = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 let timer = null, query = '', focusSearch = false;
 const stop = () => { clearInterval(timer); timer = null; };
+let stage = null, demo = null, demoTimer = null, speed = +localStorage.getItem('leet75.speed') || 1, codeKey = '', lastVars = {};
+function closeStage() { if (stage) stage.destroy(); if (demo) demo.destroy(); clearInterval(demoTimer); stage = demo = null; codeKey = ''; lastVars = {}; }
 
 function pill() {
   const n = store.done.size;
@@ -57,23 +61,10 @@ function pill() {
 // ---------- Home ----------
 
 function home() {
-  stop();
+  stop(); closeStage();
   document.title = 'Leet 75, Step by Step';
-  const done = store.done, q = query.trim().toLowerCase();
-  const match = (p) => !q || p.title.toLowerCase().includes(q) || p.topic.toLowerCase().includes(q) || String(p.n) === q || p.diff.toLowerCase() === q;
+  const done = store.done;
   const next = ALL.find((p) => !done.has(p.slug)) || ALL[0];
-  let sections = '';
-  for (const topic of TOPICS) {
-    const ps = ALL.filter((p) => p.topic === topic && match(p));
-    if (!ps.length) continue;
-    const total = ALL.filter((p) => p.topic === topic), d = total.filter((p) => done.has(p.slug)).length;
-    sections += `<section class="topic"><h2>${esc(topic)} <span>${d} / ${total.length}</span></h2><div class="cards">` +
-      ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="#/p/${p.slug}/1">
-        <span class="num">${String(p.pos).padStart(2, '0')}</span>
-        <span class="ct">${esc(p.title)}</span>
-        <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span><span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
-      </a>`).join('') + '</div></section>';
-  }
   const pct = Math.round((done.size / ALL.length) * 100);
   app.innerHTML = `
     <section class="hero">
@@ -86,19 +77,50 @@ function home() {
           ${done.size ? '<button class="btn ghost" id="resetBtn" type="button">Reset progress</button>' : ''}
         </div>
       </div>
-      <div class="herostat">
-        <div class="ring" style="--p:${pct}"><b>${done.size}</b><span>of ${ALL.length}</span></div>
-        <div class="bar"><i style="width:${pct}%"></i></div>
-      </div>
+      <a class="herodemo" href="#/p/move-zeroes/1" aria-label="Open the Move Zeroes lesson"><canvas id="demo"></canvas><span class="demotag" id="demotag"></span></a>
+      <div class="herobar"><div class="bar"><i style="width:${pct}%"></i></div><span>${done.size} of ${ALL.length} done</span></div>
     </section>
     <div class="filter"><input id="q" type="search" placeholder="Filter by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>
-    ${sections || '<p class="none">No problems match that filter.</p>'}`;
+    <div id="list">${cards()}</div>`;
+  startDemo();
   const input = document.getElementById('q');
-  input.addEventListener('input', () => { query = input.value; const pos = input.selectionStart; home(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); });
+  input.addEventListener('input', () => { query = input.value; document.getElementById('list').innerHTML = cards(); });
   if (focusSearch) { focusSearch = false; input.focus(); input.scrollIntoView({ block: 'center' }); }
   const rb = document.getElementById('resetBtn');
   if (rb) rb.addEventListener('click', () => { if (confirm('Clear your progress on all 75 problems?')) { store.reset(); pill(); home(); } });
   pill();
+}
+
+function cards() {
+  const done = store.done, q = query.trim().toLowerCase();
+  const match = (p) => !q || p.title.toLowerCase().includes(q) || p.topic.toLowerCase().includes(q) || String(p.n) === q || p.diff.toLowerCase() === q;
+  let sections = '';
+  for (const topic of TOPICS) {
+    const ps = ALL.filter((p) => p.topic === topic && match(p));
+    if (!ps.length) continue;
+    const total = ALL.filter((p) => p.topic === topic), d = total.filter((p) => done.has(p.slug)).length;
+    sections += `<section class="topic"><h2>${esc(topic)} <span>${d} / ${total.length}</span></h2><div class="cards">` +
+      ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="#/p/${p.slug}/1">
+        <span class="num">${String(p.pos).padStart(2, '0')}</span>
+        <span class="ct">${esc(p.title)}</span>
+        <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span><span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
+      </a>`).join('') + '</div></section>';
+  }
+  return sections || '<p class="none">No problems match that filter.</p>';
+}
+
+function startDemo() {
+  const reel = ['move-zeroes', 'reverse-linked-list', 'daily-temperatures'].map((s) => stepsOf(bySlug.get(s)));
+  let r = 0, i = 0;
+  demo = new Stage(document.getElementById('demo'), { interactive: false, max: 54, hud: false });
+  const put = () => { document.getElementById('demotag').textContent = reel[r][i].title; demo.show(i); };
+  demo.setLesson(reel[0]); put();
+  if (demo.still) return;
+  demoTimer = setInterval(() => {
+    if (document.hidden) return;
+    if (++i >= reel[r].length) { i = 0; r = (r + 1) % reel.length; demo.setLesson(reel[r]); }
+    put();
+  }, 1500);
 }
 
 // ---------- Lesson ----------
@@ -109,14 +131,15 @@ function lesson(p, stepNo) {
   if (i === n - 1) { store.mark(p.slug); stop(); }
   document.title = `${p.title} · Leet 75`;
   const lines = [].concat(s.line || []);
-  const code = codeLines(p, lines).map((l, k) => `<div class="ln${l.cur ? ' cur' : ''}"><span>${k + 1}</span><pre>${esc(l.text) || ' '}</pre></div>`).join('');
+  const code = codeLines(p, lines), easy = EASY[p.n], first = Math.min(...lines);
+  const phase = i === n - 1 ? easy.length - 1 : Math.max(0, easy.findIndex(([end]) => first <= end));
   const prev = ALL[p.pos - 2], next = ALL[p.pos];
   const sameShell = app.dataset.slug === p.slug;
-  const scene = `<div class="scene">${renderParts(s.parts)}</div>`;
   const cardHtml = `
     <div class="stepno">Step ${i + 1} of ${n}</div>
     <h3>${esc(s.title)}</h3>
     <p>${fmt(s.text)}</p>
+    ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>` : ''}
     <div class="nav">
       <button class="btn ghost" id="backBtn" type="button" ${i === 0 ? 'disabled' : ''}>← Back</button>
       ${i < n - 1
@@ -127,6 +150,7 @@ function lesson(p, stepNo) {
   const tl = steps.map((x, k) => `<a class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="#/p/${p.slug}/${k + 1}" title="${esc(x.title)}">${k + 1}</a>`).join('');
 
   if (!sameShell) {
+    closeStage();
     app.dataset.slug = p.slug;
     app.innerHTML = `
       <div class="lesson">
@@ -142,10 +166,20 @@ function lesson(p, stepNo) {
           <p class="ask">${fmt(p.ask)}</p>
           <p class="input"><b>Example</b> <code>${esc(p.input)}</code></p>
         </div>
-        <div class="stage" id="stage"></div>
+        <div class="main">
+          <ol class="easy" id="easy" aria-label="The easy way">${easy.map(([, tx], k) => `<li><b>${k + 1}</b><span>${fmt(tx)}</span></li>`).join('')}</ol>
+          <div class="stage" id="stage">
+            <div class="scroller"><canvas id="cv" role="img"></canvas></div>
+            <div class="hud" id="hud"></div>
+            <div class="tools">
+              <button type="button" id="replayBtn" title="Play this step again">↻ Replay step</button>
+              <button type="button" id="speedBtn" title="Animation speed"></button>
+            </div>
+            <span class="hint">drag to turn</span>
+          </div>
+        </div>
         <aside class="side">
           <div class="panel step" id="card"></div>
-          <div class="panel idea"><h4>Key idea</h4><p>${fmt(p.idea)}</p></div>
           <div class="panel codep"><div class="codehead" id="codehead"></div><div class="code" id="code"></div></div>
         </aside>
         <div class="timeline">
@@ -158,37 +192,40 @@ function lesson(p, stepNo) {
         </div>
       </div>`;
     document.getElementById('playBtn').addEventListener('click', () => toggle(p));
+    document.getElementById('replayBtn').addEventListener('click', () => stage.replay());
+    const sb = document.getElementById('speedBtn'), paint = () => { sb.textContent = speed + '×'; stage.speed = speed; };
+    sb.addEventListener('click', () => { const o = [0.5, 1, 1.5, 2]; speed = o[(o.indexOf(speed) + 1) % o.length]; localStorage.setItem('leet75.speed', speed); paint(); if (timer) { stop(); toggle(p); } });
+    stage = new Stage(document.getElementById('cv')); paint(); stage.setLesson(steps);
     window.scrollTo(0, 0);
   }
-  document.getElementById('stage').innerHTML = scene;
-  fit();
+  if (stage.idx !== i) stage.show(i);
+  document.getElementById('cv').setAttribute('aria-label', `${s.title}. ${s.text}`);
+  hud(s, steps);
+  [...document.getElementById('easy').children].forEach((el, k) => { el.className = k === phase ? 'now' : k < phase ? 'was' : ''; });
   document.getElementById('card').innerHTML = cardHtml;
-  document.getElementById('code').innerHTML = code;
-  document.getElementById('codehead').innerHTML = `<h4>Solution</h4>${langSwitch()}`;
+  const box = document.getElementById('code');
+  if (codeKey !== p.slug + lang) { // build once, then only move the highlight
+    codeKey = p.slug + lang;
+    box.innerHTML = code.map((l, k) => `<div class="ln"><span>${k + 1}</span><pre>${esc(l.text) || ' '}</pre></div>`).join('');
+    document.getElementById('codehead').innerHTML = `<h4>Solution</h4>${langSwitch()}`;
+  }
+  code.forEach((l, k) => box.children[k].classList.toggle('cur', l.cur));
   document.getElementById('dots').innerHTML = tl;
   document.getElementById('playBtn').textContent = timer ? '❚❚ Pause' : '▶ Play';
   const cur = document.querySelector('#code .cur');
-  if (cur) { const box = document.getElementById('code'); box.scrollTop = Math.max(0, cur.offsetTop - box.clientHeight / 2); }
+  if (cur && box.scrollHeight > box.clientHeight) box.scrollTo({ top: Math.max(0, cur.offsetTop - box.clientHeight / 2), behavior: 'smooth' });
   document.getElementById('backBtn').addEventListener('click', () => go(p, i));
   const nb = document.getElementById('nextBtn');
   if (nb) nb.addEventListener('click', () => go(p, i + 2));
   pill();
 }
 
-// On desktop the lesson fills exactly one screen, so shrink the drawing when it would not fit.
-const oneScreen = matchMedia('(min-width: 981px) and (min-height: 600px)');
-function fit() {
-  const stage = document.getElementById('stage'), scene = stage && stage.firstElementChild;
-  if (!scene) return;
-  scene.style.zoom = 1;
-  if (!oneScreen.matches) return;
-  const cs = getComputedStyle(stage);
-  const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const z = Math.min(1, w / scene.scrollWidth, h / scene.scrollHeight);
-  scene.style.zoom = Math.max(0.45, Math.floor(z * 100) / 100);
+// Small cards over the scene for counters and running values. A card flashes when its value changes.
+function hud(s, steps) {
+  const el = document.getElementById('hud'), v = s.parts.filter((x) => x.type === 'vars').flatMap((x) => x.items);
+  el.innerHTML = v.map(([k, x]) => `<div class="metric${k in lastVars && lastVars[k] !== x ? ' hit' : ''}"><small>${esc(k)}</small><b>${esc(x)}</b></div>`).join('');
+  lastVars = Object.fromEntries(v);
 }
-window.addEventListener('resize', fit);
 
 const go = (p, stepNo) => { location.hash = `#/p/${p.slug}/${stepNo}`; };
 const current = () => {
@@ -204,7 +241,7 @@ function toggle(p) {
     const now = current();
     if (!now || now.step >= stepsOf(now.p).length) { stop(); route(); return; }
     go(now.p, now.step + 1);
-  }, 1800);
+  }, 2600 / speed);
   route();
 }
 
@@ -243,6 +280,7 @@ paintLang();
 document.getElementById('themeBtn').addEventListener('click', () => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = t; localStorage.setItem('leet75.theme', t);
+  if (stage) stage.colors(); if (demo) demo.colors();
 });
 
 route();

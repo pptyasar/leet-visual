@@ -239,10 +239,11 @@ public List<List<Integer>> findDifference(int[] a, int[] b) { //@1
   1207: J`
 public boolean uniqueOccurrences(int[] arr) { //@1
     Map<Integer, Integer> count = new HashMap<>();
-    for (int x : arr) count.merge(x, 1, Integer::sum); //@2
+    for (int x : arr) count.put(x, count.getOrDefault(x, 0) + 1); //@2
     Set<Integer> seen = new HashSet<>(); //@3
     for (int c : count.values()) { //@4
-        if (!seen.add(c)) return false; //@5,6
+        if (seen.contains(c)) return false; //@5
+        seen.add(c); //@6
     }
     return true; //@7
 }`,
@@ -263,7 +264,10 @@ public boolean closeStrings(String a, String b) { //@1
 public int equalPairs(int[][] grid) { //@1
     int n = grid.length;
     Map<String, Integer> rows = new HashMap<>();
-    for (int[] r : grid) rows.merge(Arrays.toString(r), 1, Integer::sum); //@2
+    for (int[] r : grid) { //@2
+        String key = Arrays.toString(r); //@2
+        rows.put(key, rows.getOrDefault(key, 0) + 1); //@2
+    }
     int ans = 0; //@3
     for (int c = 0; c < n; c++) { //@4
         int[] col = new int[n];
@@ -283,38 +287,40 @@ public String removeStars(String s) { //@1
 }`,
   735: J`
 public int[] asteroidCollision(int[] asteroids) { //@1
-    Deque<Integer> st = new ArrayDeque<>(); //@2
+    Stack<Integer> st = new Stack<>(); //@2
     for (int a : asteroids) { //@3
         boolean alive = true; //@4
-        while (alive && a < 0 && !st.isEmpty() && st.peekLast() > 0) { //@5
-            if (st.peekLast() < -a) st.pollLast(); //@6
-            else if (st.peekLast() == -a) { st.pollLast(); alive = false; } //@7
+        while (alive && a < 0 && !st.isEmpty() && st.peek() > 0) { //@5
+            if (st.peek() < -a) st.pop(); //@6
+            else if (st.peek() == -a) { st.pop(); alive = false; } //@7
             else alive = false; //@8
         }
-        if (alive) st.addLast(a); //@9
+        if (alive) st.push(a); //@9
     }
-    return st.stream().mapToInt(Integer::intValue).toArray(); //@10
+    int[] ans = new int[st.size()]; //@10
+    for (int i = 0; i < ans.length; i++) ans[i] = st.get(i); //@10
+    return ans; //@10
 }`,
   394: J`
 public String decodeString(String s) { //@1
-    Deque<String> texts = new ArrayDeque<>(); //@2
-    Deque<Integer> counts = new ArrayDeque<>(); //@2
-    StringBuilder cur = new StringBuilder(); int k = 0; //@2
+    Stack<String> texts = new Stack<>(); //@2
+    Stack<Integer> counts = new Stack<>(); //@2
+    String cur = ""; //@2
+    int k = 0; //@2
     for (char ch : s.toCharArray()) { //@3
         if (Character.isDigit(ch)) k = k * 10 + (ch - '0'); //@4
         else if (ch == '[') { //@5
-            texts.push(cur.toString()); counts.push(k); //@6
-            cur = new StringBuilder(); k = 0; //@6
+            texts.push(cur); counts.push(k); //@6
+            cur = ""; k = 0; //@6
         } else if (ch == ']') { //@7
-            String prev = texts.pop(); int n = counts.pop(); //@8
-            cur = new StringBuilder(prev + cur.toString().repeat(n)); //@9
-        } else cur.append(ch); //@10
+            cur = texts.pop() + cur.repeat(counts.pop()); //@8,9
+        } else cur += ch; //@10
     }
-    return cur.toString(); //@11
+    return cur; //@11
 }`,
   933: J`
 class RecentCounter { //@1
-    private final Deque<Integer> q = new ArrayDeque<>(); //@2,3
+    private Deque<Integer> q = new ArrayDeque<>(); //@2,3
 
     public int ping(int t) { //@4
         q.addLast(t); //@5
@@ -342,7 +348,7 @@ public String predictPartyVictory(String senate) { //@1
   739: J`
 public int[] dailyTemperatures(int[] temps) { //@1
     int[] ans = new int[temps.length]; //@2
-    Deque<Integer> st = new ArrayDeque<>(); //@3
+    Stack<Integer> st = new Stack<>(); //@3
     for (int i = 0; i < temps.length; i++) { //@4
         while (!st.isEmpty() && temps[st.peek()] < temps[i]) { //@5
             int j = st.pop(); //@6
@@ -354,7 +360,7 @@ public int[] dailyTemperatures(int[] temps) { //@1
 }`,
   901: J`
 class StockSpanner { //@1
-    private final Deque<int[]> st = new ArrayDeque<>(); //@2,3
+    private Stack<int[]> st = new Stack<>(); //@2,3
 
     public int next(int price) { //@4
         int span = 1; //@5
@@ -499,7 +505,7 @@ private int dfs(TreeNode node, int mx) { //@2
     return good + dfs(node.left, mx) + dfs(node.right, mx); //@6
 }`,
   437: J`
-private final Map<Long, Integer> seen = new HashMap<>();
+private Map<Long, Integer> seen = new HashMap<>();
 
 public int pathSum(TreeNode root, int target) { //@1
     seen.put(0L, 1); //@2
@@ -510,9 +516,9 @@ private int dfs(TreeNode node, long cur, int target) { //@3
     if (node == null) return 0; //@4
     cur += node.val; //@5
     int ans = seen.getOrDefault(cur - target, 0); //@6
-    seen.merge(cur, 1, Integer::sum); //@7
+    seen.put(cur, seen.getOrDefault(cur, 0) + 1); //@7
     ans += dfs(node.left, cur, target) + dfs(node.right, cur, target); //@8
-    seen.merge(cur, -1, Integer::sum); //@9
+    seen.put(cur, seen.get(cur) - 1); //@9
     return ans; //@10
 }`,
   1372: J`
@@ -595,7 +601,7 @@ public TreeNode deleteNode(TreeNode root, int key) { //@1
   841: J`
 public boolean canVisitAllRooms(List<List<Integer>> rooms) { //@1
     Set<Integer> seen = new HashSet<>(); seen.add(0); //@2
-    Deque<Integer> stack = new ArrayDeque<>(); stack.push(0); //@3
+    Stack<Integer> stack = new Stack<>(); stack.push(0); //@3
     while (!stack.isEmpty()) { //@4
         int room = stack.pop(); //@5
         for (int key : rooms.get(room)) { //@6
@@ -648,14 +654,15 @@ private int dfs(List<List<int[]>> g, int u, int parent) { //@6
     return cost; //@11
 }`,
   399: J`
-private final Map<String, Map<String, Double>> g = new HashMap<>(); //@2
+private Map<String, Map<String, Double>> g = new HashMap<>(); //@2
 
 public double[] calcEquation(List<List<String>> equations, double[] values,
                              List<List<String>> queries) { //@1
     for (int i = 0; i < values.length; i++) { //@3
         String a = equations.get(i).get(0), b = equations.get(i).get(1);
-        g.computeIfAbsent(a, k -> new HashMap<>()).put(b, values[i]); //@4
-        g.computeIfAbsent(b, k -> new HashMap<>()).put(a, 1 / values[i]); //@4
+        g.putIfAbsent(a, new HashMap<>()); g.putIfAbsent(b, new HashMap<>());
+        g.get(a).put(b, values[i]); //@4
+        g.get(b).put(a, 1 / values[i]); //@4
     }
     double[] ans = new double[queries.size()];
     for (int i = 0; i < ans.length; i++) { //@14
@@ -669,10 +676,10 @@ private double dfs(String u, String target, Set<String> seen) { //@5
     if (!g.containsKey(u)) return -1; //@6
     if (u.equals(target)) return 1; //@7
     seen.add(u); //@8
-    for (Map.Entry<String, Double> e : g.get(u).entrySet()) { //@9
-        if (!seen.contains(e.getKey())) { //@10
-            double r = dfs(e.getKey(), target, seen); //@11
-            if (r != -1) return e.getValue() * r; //@12
+    for (String v : g.get(u).keySet()) { //@9
+        if (!seen.contains(v)) { //@10
+            double r = dfs(v, target, seen); //@11
+            if (r != -1) return g.get(u).get(v) * r; //@12
         }
     }
     return -1; //@13
@@ -741,8 +748,8 @@ public int findKthLargest(int[] nums, int k) { //@1
   2336: J`
 class SmallestInfiniteSet { //@1
     private int next = 1; //@2,3
-    private final PriorityQueue<Integer> heap = new PriorityQueue<>(); //@4
-    private final Set<Integer> added = new HashSet<>(); //@4
+    private PriorityQueue<Integer> heap = new PriorityQueue<>(); //@4
+    private Set<Integer> added = new HashSet<>(); //@4
 
     public int popSmallest() { //@5
         if (!heap.isEmpty()) { //@6
@@ -754,26 +761,26 @@ class SmallestInfiniteSet { //@1
     }
 
     public void addBack(int num) { //@11
-        if (num < next && added.add(num)) { //@12
-            heap.add(num); //@13
+        if (num < next && !added.contains(num)) { //@12
+            heap.add(num); added.add(num); //@13
         }
     }
 }`,
   2542: J`
 public long maxScore(int[] nums1, int[] nums2, int k) { //@1
     int n = nums1.length;
-    Integer[] idx = new Integer[n];
-    for (int i = 0; i < n; i++) idx[i] = i;
-    Arrays.sort(idx, (i, j) -> nums2[j] - nums2[i]); //@2
+    int[][] pairs = new int[n][]; //@2
+    for (int i = 0; i < n; i++) pairs[i] = new int[] {nums2[i], nums1[i]}; //@2
+    Arrays.sort(pairs, (p, q) -> q[0] - p[0]); //@2
     PriorityQueue<Integer> heap = new PriorityQueue<>(); //@3
     long total = 0, best = 0; //@3
-    for (int i : idx) { //@4
-        heap.add(nums1[i]); total += nums1[i]; //@5
+    for (int[] p : pairs) { //@4
+        heap.add(p[1]); total += p[1]; //@5
         if (heap.size() > k) { //@6
             total -= heap.poll(); //@7
         }
         if (heap.size() == k) { //@8
-            best = Math.max(best, total * nums2[i]); //@9
+            best = Math.max(best, total * p[0]); //@9
         }
     }
     return best; //@10
@@ -852,7 +859,7 @@ public int minEatingSpeed(int[] piles, int h) { //@1
   17: J`
 private static final String[] KEYS = //@3
     {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"}; //@4
-private final List<String> ans = new ArrayList<>(); //@5
+private List<String> ans = new ArrayList<>(); //@5
 
 public List<String> letterCombinations(String digits) { //@1
     if (digits.isEmpty()) return ans; //@2
@@ -871,7 +878,7 @@ private void bt(String digits, int i, StringBuilder path) { //@6
     }
 }`,
   216: J`
-private final List<List<Integer>> ans = new ArrayList<>(); //@2
+private List<List<Integer>> ans = new ArrayList<>(); //@2
 
 public List<List<Integer>> combinationSum3(int k, int n) { //@1
     bt(k, 1, new ArrayList<>(), n); //@12
@@ -980,13 +987,14 @@ public int minDistance(String a, String b) { //@1
 }`,
   208: J`
 class Trie { //@1
-    private final Map<Character, Trie> kids = new HashMap<>(); //@2,3
+    private Map<Character, Trie> kids = new HashMap<>(); //@2,3
     private boolean end = false; //@3
 
     public void insert(String word) { //@4
         Trie node = this; //@5
         for (char ch : word.toCharArray()) { //@6
-            node = node.kids.computeIfAbsent(ch, c -> new Trie()); //@7
+            if (!node.kids.containsKey(ch)) node.kids.put(ch, new Trie()); //@7
+            node = node.kids.get(ch); //@7
         }
         node.end = true; //@8
     }
