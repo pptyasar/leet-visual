@@ -245,8 +245,17 @@ function toggle(p) {
   route();
 }
 
+// Count one page view per lesson opened, not one per step.
+let lastView = '';
+function countView(path, route) {
+  if (path === lastView) return;
+  lastView = path;
+  if (window.va) window.va('pageview', { route, path });
+}
+
 function route() {
   const c = current();
+  if (c) countView('/p/' + c.p.slug, '/p/[slug]'); else countView('/', '/');
   if (c) lesson(c.p, c.step);
   else { delete app.dataset.slug; home(); }
 }
