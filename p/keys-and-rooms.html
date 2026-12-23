@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Keys and Rooms (LeetCode 841) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Keys and Rooms, animated step by step with Java and Python code. Room 0 is open. Every room holds keys to other rooms. Can you get into all of them?">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/keys-and-rooms">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Keys and Rooms (LeetCode 841) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Keys and Rooms, animated step by step with Java and Python code. Room 0 is open. Every room holds keys to other rooms. Can you get into all of them?">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/keys-and-rooms">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Keys and Rooms (LeetCode 841)","description":"Keys and Rooms, animated step by step with Java and Python code. Room 0 is open. Every room holds keys to other rooms. Can you get into all of them?","url":"https://leet-visual-eosin.vercel.app/p/keys-and-rooms","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Keys and Rooms","item":"https://leet-visual-eosin.vercel.app/p/keys-and-rooms"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Graphs · DFS</p>
+<h1>Keys and Rooms</h1>
+<p>LeetCode 841 · Medium · Graphs · DFS · Time O(rooms + keys) · Space O(rooms)</p>
+<p>Room 0 is open. Every room holds keys to other rooms. Can you get into all of them?</p>
+<p>Example: <code>rooms = [[1], [2, 3], [], [0]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Start in room 0.</li><li>Enter a room from your to-do pile.</li><li>Every key to a new room goes on the pile.</li><li>Visited as many rooms as there are? Yes.</li></ol>
+<p><strong>Remember:</strong> Rooms are nodes and keys are one-way edges. The question is simply: is everything reachable from node 0?</p>
+<h2>Java solution</h2>
+<pre><code>public boolean canVisitAllRooms(List&lt;List&lt;Integer&gt;&gt; rooms) {
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;(); seen.add(0);
+    Stack&lt;Integer&gt; stack = new Stack&lt;&gt;(); stack.push(0);
+    while (!stack.isEmpty()) {
+        int room = stack.pop();
+        for (int key : rooms.get(room)) {
+            if (!seen.contains(key)) {
+                seen.add(key);
+                stack.push(key);
+            }
+        }
+    }
+    return seen.size() == rooms.size();
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def canVisitAllRooms(rooms):
+    seen = {0}
+    stack = [0]
+    while stack:
+        room = stack.pop()
+        for key in rooms[room]:
+            if key not in seen:
+                seen.add(key)
+                stack.append(key)
+    return len(seen) == len(rooms)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Keys are arrows.</strong> An arrow from A to B means room A holds the key to room B.</li>
+<li><strong>Enter room 0.</strong> It holds key to 1.</li>
+<li><strong>Pick up key 1.</strong> Room 1 is new. Mark it and put it on the stack to visit.</li>
+<li><strong>Enter room 1.</strong> It holds keys to 2 and 3.</li>
+<li><strong>Pick up key 2.</strong> Room 2 is new. Mark it and put it on the stack to visit.</li>
+<li><strong>Pick up key 3.</strong> Room 3 is new. Mark it and put it on the stack to visit.</li>
+<li><strong>Enter room 3.</strong> It holds key to 0.</li>
+<li><strong>Key 0 again.</strong> Room 0 is already known. Ignore the key.</li>
+<li><strong>Enter room 2.</strong> No keys in here.</li>
+<li><strong>Every room seen.</strong> 4 of 4 rooms were reached. Answer: true.</li></ol>
+<p>Previous: <a href="/p/delete-node-in-a-bst">Delete Node in a BST</a>. Next: <a href="/p/number-of-provinces">Number of Provinces</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

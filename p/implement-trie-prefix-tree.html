@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement Trie (Prefix Tree) (LeetCode 208) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Implement Trie (Prefix Tree), animated step by step with Java and Python code. Build a structure that can store words, check whether a word was stored, and…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/implement-trie-prefix-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Implement Trie (Prefix Tree) (LeetCode 208) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Implement Trie (Prefix Tree), animated step by step with Java and Python code. Build a structure that can store words, check whether a word was stored, and…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/implement-trie-prefix-tree">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Trie (Prefix Tree) (LeetCode 208)","description":"Implement Trie (Prefix Tree), animated step by step with Java and Python code. Build a structure that can store words, check whether a word was stored, and…","url":"https://leet-visual-eosin.vercel.app/p/implement-trie-prefix-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Trie","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Implement Trie (Prefix Tree)","item":"https://leet-visual-eosin.vercel.app/p/implement-trie-prefix-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Trie</p>
+<h1>Implement Trie (Prefix Tree)</h1>
+<p>LeetCode 208 · Medium · Trie · Time O(word length) per call · Space O(total letters)</p>
+<p>Build a structure that can store words, check whether a word was stored, and check whether any stored word starts with a given prefix.</p>
+<p>Example: <code>insert car, cat, dog; search cat; search ca; startsWith ca</code></p>
+<h2>The easy way</h2>
+<ol><li>Insert: follow the letters down. Make a node when one is missing. Mark the end.</li><li>Search: follow the letters. The last one must be marked as an end.</li><li>Prefix: following the letters without falling off is enough.</li></ol>
+<p><strong>Remember:</strong> Words that share a beginning share a path from the root. Each node is one letter, and a flag marks where a complete word ends.</p>
+<h2>Java solution</h2>
+<pre><code>class Trie {
+    private Map&lt;Character, Trie&gt; kids = new HashMap&lt;&gt;();
+    private boolean end = false;
+
+    public void insert(String word) {
+        Trie node = this;
+        for (char ch : word.toCharArray()) {
+            if (!node.kids.containsKey(ch)) node.kids.put(ch, new Trie());
+            node = node.kids.get(ch);
+        }
+        node.end = true;
+    }
+
+    private Trie walk(String s) {
+        Trie node = this;
+        for (char ch : s.toCharArray()) {
+            if (!node.kids.containsKey(ch)) return null;
+            node = node.kids.get(ch);
+        }
+        return node;
+    }
+
+    public boolean search(String word) {
+        Trie node = walk(word);
+        return node != null &amp;&amp; node.end;
+    }
+
+    public boolean startsWith(String prefix) {
+        return walk(prefix) != null;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class Trie:
+    def __init__(self):
+        self.kids = {}; self.end = False
+    def insert(self, word):
+        node = self
+        for ch in word:
+            node = node.kids.setdefault(ch, Trie())
+        node.end = True
+    def walk(self, s):
+        node = self
+        for ch in s:
+            if ch not in node.kids: return None
+            node = node.kids[ch]
+        return node
+    def search(self, word):
+        node = self.walk(word)
+        return bool(node and node.end)
+    def startsWith(self, prefix):
+        return self.walk(prefix) is not None</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>An empty trie.</strong> Just a root with no letters under it.</li>
+<li><strong>insert(&quot;car&quot;).</strong> No stored word starts this way, so every letter gets a new node. The ring marks the end of a word.</li>
+<li><strong>insert(&quot;cat&quot;).</strong> The first 2 letters already exist and are reused. Only 1 new node is added.</li>
+<li><strong>insert(&quot;dog&quot;).</strong> No stored word starts this way, so every letter gets a new node. The ring marks the end of a word.</li>
+<li><strong>search(&quot;cat&quot;).</strong> Follow c, a, t. The last node is marked as the end of a word. True.</li>
+<li><strong>search(&quot;ca&quot;).</strong> Follow c, a. The path exists, but this node is not marked as an end. False.</li>
+<li><strong>startsWith(&quot;ca&quot;).</strong> For a prefix, it is enough that the path exists. True.</li></ol>
+<p>Previous: <a href="/p/minimum-flips-to-make-a-or-b-equal-to-c">Minimum Flips to Make a OR b Equal to c</a>. Next: <a href="/p/search-suggestions-system">Search Suggestions System</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

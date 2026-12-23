@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Letter Combinations of a Phone Number (LeetCode 17) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Letter Combinations of a Phone Number, animated step by step with Java and Python code. On a phone keypad each digit stands for a few letters. List every…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/letter-combinations-of-a-phone-number">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Letter Combinations of a Phone Number (LeetCode 17) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Letter Combinations of a Phone Number, animated step by step with Java and Python code. On a phone keypad each digit stands for a few letters. List every…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/letter-combinations-of-a-phone-number">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Letter Combinations of a Phone Number (LeetCode 17)","description":"Letter Combinations of a Phone Number, animated step by step with Java and Python code. On a phone keypad each digit stands for a few letters. List every…","url":"https://leet-visual-eosin.vercel.app/p/letter-combinations-of-a-phone-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Backtracking","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Letter Combinations of a Phone Number","item":"https://leet-visual-eosin.vercel.app/p/letter-combinations-of-a-phone-number"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Backtracking</p>
+<h1>Letter Combinations of a Phone Number</h1>
+<p>LeetCode 17 · Medium · Backtracking · Time O(4ⁿ · n) · Space O(n)</p>
+<p>On a phone keypad each digit stands for a few letters. List every word the given digits could spell.</p>
+<p>Example: <code>digits = &quot;23&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Each digit has its own letters, like on an old phone.</li><li>Picked a letter for every digit? Save the word.</li><li>Pick a letter, go to the next digit, come back, pick another one.</li></ol>
+<p><strong>Remember:</strong> Choose a letter for the first digit, then solve the rest. When you come back, undo that choice and try the next letter. The choices form a tree, and the leaves are the answers.</p>
+<h2>Java solution</h2>
+<pre><code>private static final String[] KEYS =
+    {&quot;&quot;, &quot;&quot;, &quot;abc&quot;, &quot;def&quot;, &quot;ghi&quot;, &quot;jkl&quot;, &quot;mno&quot;, &quot;pqrs&quot;, &quot;tuv&quot;, &quot;wxyz&quot;};
+private List&lt;String&gt; ans = new ArrayList&lt;&gt;();
+
+public List&lt;String&gt; letterCombinations(String digits) {
+    if (digits.isEmpty()) return ans;
+    bt(digits, 0, new StringBuilder());
+    return ans;
+}
+
+private void bt(String digits, int i, StringBuilder path) {
+    if (i == digits.length()) {
+        ans.add(path.toString()); return;
+    }
+    for (char ch : KEYS[digits.charAt(i) - '0'].toCharArray()) {
+        path.append(ch);
+        bt(digits, i + 1, path);
+        path.deleteCharAt(path.length() - 1);
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def letterCombinations(digits):
+    if not digits: return []
+    keys = {&quot;2&quot;: &quot;abc&quot;, &quot;3&quot;: &quot;def&quot;, &quot;4&quot;: &quot;ghi&quot;, &quot;5&quot;: &quot;jkl&quot;,
+            &quot;6&quot;: &quot;mno&quot;, &quot;7&quot;: &quot;pqrs&quot;, &quot;8&quot;: &quot;tuv&quot;, &quot;9&quot;: &quot;wxyz&quot;}
+    ans = []
+    def bt(i, path):
+        if i == len(digits):
+            ans.append(path); return
+        for ch in keys[digits[i]]:
+            bt(i + 1, path + ch)
+    bt(0, &quot;&quot;)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>A tree of choices.</strong> Digit 2 offers a, b, c. Digit 3 offers d, e, f. Each level of the tree is one digit.</li>
+<li><strong>Choose &quot;a&quot;.</strong> Fix &quot;a&quot; for digit 2 and move on to the next digit.</li>
+<li><strong>Found &quot;ad&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Found &quot;ae&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Found &quot;af&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Choose &quot;b&quot;.</strong> Fix &quot;b&quot; for digit 2 and move on to the next digit.</li>
+<li><strong>Found &quot;bd&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Found &quot;be&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Found &quot;bf&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Choose &quot;c&quot;.</strong> Fix &quot;c&quot; for digit 2 and move on to the next digit.</li>
+<li><strong>Found &quot;cd&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Found &quot;ce&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Found &quot;cf&quot;.</strong> A letter has been chosen for every digit. Record the word, then step back up.</li>
+<li><strong>Every leaf visited.</strong> 3 × 3 = 9 combinations.</li></ol>
+<p>Previous: <a href="/p/koko-eating-bananas">Koko Eating Bananas</a>. Next: <a href="/p/combination-sum-iii">Combination Sum III</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

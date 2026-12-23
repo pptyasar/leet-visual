@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Increasing Triplet Subsequence (LeetCode 334) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Increasing Triplet Subsequence, animated step by step with Java and Python code. Is there any i &lt; j &lt; k with nums[i] &lt; nums[j] &lt; nums[k]? The three need not…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/increasing-triplet-subsequence">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Increasing Triplet Subsequence (LeetCode 334) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Increasing Triplet Subsequence, animated step by step with Java and Python code. Is there any i &lt; j &lt; k with nums[i] &lt; nums[j] &lt; nums[k]? The three need not…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/increasing-triplet-subsequence">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Increasing Triplet Subsequence (LeetCode 334)","description":"Increasing Triplet Subsequence, animated step by step with Java and Python code. Is there any i \u003c j \u003c k with nums[i] \u003c nums[j] \u003c nums[k]? The three need not…","url":"https://leet-visual-eosin.vercel.app/p/increasing-triplet-subsequence","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Increasing Triplet Subsequence","item":"https://leet-visual-eosin.vercel.app/p/increasing-triplet-subsequence"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Array / String</p>
+<h1>Increasing Triplet Subsequence</h1>
+<p>LeetCode 334 · Medium · Array / String · Time O(n) · Space O(1)</p>
+<p>Is there any i &lt; j &lt; k with nums[i] &lt; nums[j] &lt; nums[k]? The three need not be next to each other.</p>
+<p>Example: <code>nums = [2, 1, 5, 0, 4, 6]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep two numbers: the smallest seen, and a &quot;second&quot; that beats a smaller one.</li><li>Each new number tries to lower one of those two.</li><li>If it is bigger than both, you have three rising numbers.</li></ol>
+<p><strong>Remember:</strong> Remember the smallest value seen, and the smallest value that had something smaller before it. Anything bigger than both ends the search.</p>
+<h2>Java solution</h2>
+<pre><code>public boolean increasingTriplet(int[] nums) {
+    int first = Integer.MAX_VALUE, second = Integer.MAX_VALUE;
+    for (int x : nums) {
+        if (x &lt;= first) first = x;
+        else if (x &lt;= second) second = x;
+        else return true;
+    }
+    return false;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def increasingTriplet(nums):
+    first = second = inf
+    for x in nums:
+        if x &lt;= first: first = x
+        elif x &lt;= second: second = x
+        else: return True
+    return False</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Two thresholds.</strong> <code>first</code> is the smallest number so far. <code>second</code> is the smallest number that came after something smaller.</li>
+<li><strong>New smallest.</strong> 2 is the lowest so far, so it becomes <code>first</code>.</li>
+<li><strong>New smallest.</strong> 1 is the lowest so far, so it becomes <code>first</code>.</li>
+<li><strong>New middle.</strong> 5 is above <code>first</code> but no bigger than <code>second</code>. A lower middle is easier to beat, so keep it.</li>
+<li><strong>New smallest.</strong> 0 is the lowest so far, so it becomes <code>first</code>.</li>
+<li><strong>New middle.</strong> 4 is above <code>first</code> but no bigger than <code>second</code>. A lower middle is easier to beat, so keep it.</li>
+<li><strong>Third found.</strong> 6 is bigger than <code>second</code> (4), and <code>second</code> already had a smaller number before it. That makes three. Answer: true.</li></ol>
+<p>Previous: <a href="/p/product-of-array-except-self">Product of Array Except Self</a>. Next: <a href="/p/string-compression">String Compression</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

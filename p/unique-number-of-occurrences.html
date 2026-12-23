@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Unique Number of Occurrences (LeetCode 1207) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Unique Number of Occurrences, animated step by step with Java and Python code. Count how often each value appears. Is every count different from every other…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/unique-number-of-occurrences">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Unique Number of Occurrences (LeetCode 1207) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Unique Number of Occurrences, animated step by step with Java and Python code. Count how often each value appears. Is every count different from every other…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/unique-number-of-occurrences">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Unique Number of Occurrences (LeetCode 1207)","description":"Unique Number of Occurrences, animated step by step with Java and Python code. Count how often each value appears. Is every count different from every other…","url":"https://leet-visual-eosin.vercel.app/p/unique-number-of-occurrences","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Hash Map / Set","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Unique Number of Occurrences","item":"https://leet-visual-eosin.vercel.app/p/unique-number-of-occurrences"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Hash Map / Set</p>
+<h1>Unique Number of Occurrences</h1>
+<p>LeetCode 1207 · Easy · Hash Map / Set · Time O(n) · Space O(n)</p>
+<p>Count how often each value appears. Is every count different from every other count?</p>
+<p>Example: <code>arr = [1, 2, 2, 1, 1, 3]</code></p>
+<h2>The easy way</h2>
+<ol><li>Count how often each number appears.</li><li>Go through the counts. Have we seen this count before?</li><li>No repeats means every count is unique.</li></ol>
+<p><strong>Remember:</strong> Two layers of hashing: a map to count values, then a set to spot a repeated count.</p>
+<h2>Java solution</h2>
+<pre><code>public boolean uniqueOccurrences(int[] arr) {
+    Map&lt;Integer, Integer&gt; count = new HashMap&lt;&gt;();
+    for (int x : arr) count.put(x, count.getOrDefault(x, 0) + 1);
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    for (int c : count.values()) {
+        if (seen.contains(c)) return false;
+        seen.add(c);
+    }
+    return true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def uniqueOccurrences(arr):
+    count = Counter(arr)
+    seen = set()
+    for c in count.values():
+        if c in seen: return False
+        seen.add(c)
+    return True</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Count each value.</strong> Walk the array and tally every value in a map.</li>
+<li><strong>See 1.</strong> 1 has now appeared 1 time.</li>
+<li><strong>See 2.</strong> 2 has now appeared 1 time.</li>
+<li><strong>See 2.</strong> 2 has now appeared 2 times.</li>
+<li><strong>See 1.</strong> 1 has now appeared 2 times.</li>
+<li><strong>See 1.</strong> 1 has now appeared 3 times.</li>
+<li><strong>See 3.</strong> 3 has now appeared 1 time.</li>
+<li><strong>Count 3.</strong> Value 1 appears 3 times. No other value has that count so far.</li>
+<li><strong>Count 2.</strong> Value 2 appears 2 times. No other value has that count so far.</li>
+<li><strong>Count 1.</strong> Value 3 appears 1 times. No other value has that count so far.</li>
+<li><strong>All different.</strong> Every count was new. Answer: true.</li></ol>
+<p>Previous: <a href="/p/find-the-difference-of-two-arrays">Find the Difference of Two Arrays</a>. Next: <a href="/p/determine-if-two-strings-are-close">Determine if Two Strings Are Close</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Binary Tree Right Side View (LeetCode 199) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Binary Tree Right Side View, animated step by step with Java and Python code. Standing to the right of the tree, which nodes can you see, top to bottom?">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/binary-tree-right-side-view">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Binary Tree Right Side View (LeetCode 199) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Binary Tree Right Side View, animated step by step with Java and Python code. Standing to the right of the tree, which nodes can you see, top to bottom?">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/binary-tree-right-side-view">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Binary Tree Right Side View (LeetCode 199)","description":"Binary Tree Right Side View, animated step by step with Java and Python code. Standing to the right of the tree, which nodes can you see, top to bottom?","url":"https://leet-visual-eosin.vercel.app/p/binary-tree-right-side-view","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · BFS","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Binary Tree Right Side View","item":"https://leet-visual-eosin.vercel.app/p/binary-tree-right-side-view"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Binary Tree · BFS</p>
+<h1>Binary Tree Right Side View</h1>
+<p>LeetCode 199 · Medium · Binary Tree · BFS · Time O(n) · Space O(width)</p>
+<p>Standing to the right of the tree, which nodes can you see, top to bottom?</p>
+<p>Example: <code>root = [1, 2, 3, 4, 5, null, null, 7]</code></p>
+<h2>The easy way</h2>
+<ol><li>Put the root in a line.</li><li>The line holds one level. Its last node is the one you see from the right.</li><li>Replace the line with all their children and repeat.</li></ol>
+<p><strong>Remember:</strong> Process the tree one level at a time. The last node in each level is the one visible from the right.</p>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; rightSideView(TreeNode root) {
+    List&lt;Integer&gt; ans = new ArrayList&lt;&gt;();
+    Deque&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;();
+    if (root != null) q.add(root);
+    while (!q.isEmpty()) {
+        ans.add(q.peekLast().val);
+        for (int n = q.size(); n &gt; 0; n--) {
+            TreeNode node = q.poll();
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def rightSideView(root):
+    ans, q = [], deque([root] if root else [])
+    while q:
+        ans.append(q[-1].val)
+        for _ in range(len(q)):
+            node = q.popleft()
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Level by level.</strong> A queue holds one whole level at a time.</li>
+<li><strong>Level 0.</strong> The queue holds 1. The last one, 1, is visible from the right.</li>
+<li><strong>Level 1.</strong> The queue holds 2, 3. The last one, 3, is visible from the right.</li>
+<li><strong>Level 2.</strong> The queue holds 4, 5. The last one, 5, is visible from the right.</li>
+<li><strong>Level 3.</strong> The queue holds 7. The last one, 7, is visible from the right.</li>
+<li><strong>The right side.</strong> One node per level.</li></ol>
+<p>Previous: <a href="/p/lowest-common-ancestor-of-a-binary-tree">Lowest Common Ancestor of a Binary Tree</a>. Next: <a href="/p/maximum-level-sum-of-a-binary-tree">Maximum Level Sum of a Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

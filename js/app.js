@@ -1,22 +1,9 @@
-import { PROBLEMS, tracer } from './trace.js';
+import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE } from './catalog.js';
 import { Stage } from './iso.js';
 import { EASY } from './easy.js';
-import { JAVA } from './java.js';
-import './problems/p1.js';
-import './problems/p2.js';
-import './problems/p3.js';
-import './problems/p4.js';
-import './problems/p5.js';
 
-const TOPICS = ['Array / String', 'Two Pointers', 'Sliding Window', 'Prefix Sum', 'Hash Map / Set', 'Stack', 'Queue', 'Linked List',
-  'Binary Tree · DFS', 'Binary Tree · BFS', 'Binary Search Tree', 'Graphs · DFS', 'Graphs · BFS', 'Heap / Priority Queue', 'Binary Search',
-  'Backtracking', 'DP · 1D', 'DP · Multidimensional', 'Bit Manipulation', 'Trie', 'Intervals', 'Monotonic Stack'];
-
-const ALL = [...PROBLEMS].sort((a, b) => TOPICS.indexOf(a.topic) - TOPICS.indexOf(b.topic));
-ALL.forEach((p, i) => { p.pos = i + 1; });
 const bySlug = new Map(ALL.map((p) => [p.slug, p]));
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const app = document.getElementById('app');
 const store = {
   get done() { try { return new Set(JSON.parse(localStorage.getItem('leet75.done') || '[]')); } catch { return new Set(); } },
@@ -24,30 +11,16 @@ const store = {
   reset() { localStorage.removeItem('leet75.done'); },
 };
 
-const cache = new Map();
-function stepsOf(p) {
-  if (!cache.has(p.slug)) { const t = tracer(); p.run(t); cache.set(p.slug, t.steps); }
-  return cache.get(p.slug);
-}
-
 const LANGS = { java: 'Java', python: 'Python' };
 let lang = LANGS[localStorage.getItem('leet75.lang')] ? localStorage.getItem('leet75.lang') : 'java';
-const javaCache = new Map();
 // Returns the code lines for the chosen language and which of them match the given Python lines.
 function codeLines(p, pyLines) {
   if (lang === 'python') return p.code.split('\n').map((text, k) => ({ text, cur: pyLines.includes(k + 1) }));
-  if (!javaCache.has(p.n)) {
-    javaCache.set(p.n, JAVA[p.n].replace(/^\n/, '').split('\n').map((ln) => {
-      const m = ln.match(/\s*\/\/@([\d,]+)\s*$/);
-      return { text: m ? ln.slice(0, m.index) : ln, tags: m ? m[1].split(',').map(Number) : [] };
-    }));
-  }
-  return javaCache.get(p.n).map((l) => ({ text: l.text, cur: l.tags.some((x) => pyLines.includes(x)) }));
+  return javaLines(p).map((l) => ({ text: l.text, cur: l.tags.some((x) => pyLines.includes(x)) }));
 }
 const langSwitch = () => `<span class="langs" role="group" aria-label="Code language">${Object.entries(LANGS).map(([k, v]) => `<button type="button" data-lang="${k}" class="${k === lang ? 'on' : ''}" aria-pressed="${k === lang}">${v}</button>`).join('')}</span>`;
 function paintLang() { document.getElementById('topLang').innerHTML = langSwitch(); }
 
-const fmt = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 let timer = null, query = '', focusSearch = false;
 const stop = () => { clearInterval(timer); timer = null; };
 let stage = null, demo = null, demoTimer = null, speed = +localStorage.getItem('leet75.speed') || 1, codeKey = '', lastVars = {};
@@ -62,7 +35,7 @@ function pill() {
 
 function home() {
   stop(); closeStage();
-  document.title = 'Leet 75, Step by Step';
+  setHead(HOME_TITLE, '/');
   const done = store.done;
   const next = ALL.find((p) => !done.has(p.slug)) || ALL[0];
   const pct = Math.round((done.size / ALL.length) * 100);
@@ -73,11 +46,11 @@ function home() {
         <h1>See each algorithm run, one step at a time.</h1>
         <p class="lede">Every problem in the LeetCode 75 study plan as a short walkthrough: the data on screen, the line of code that is running, and one plain sentence about what just happened.</p>
         <div class="heroact">
-          <a class="btn primary" href="#/p/${next.slug}/1">${done.size ? 'Continue' : 'Start'}: ${esc(next.title)} →</a>
+          <a class="btn primary" href="/p/${next.slug}">${done.size ? 'Continue' : 'Start'}: ${esc(next.title)} →</a>
           ${done.size ? '<button class="btn ghost" id="resetBtn" type="button">Reset progress</button>' : ''}
         </div>
       </div>
-      <a class="herodemo" href="#/p/move-zeroes/1" aria-label="Open the Move Zeroes lesson"><canvas id="demo"></canvas><span class="demotag" id="demotag"></span></a>
+      <a class="herodemo" href="/p/move-zeroes" aria-label="Open the Move Zeroes lesson"><canvas id="demo"></canvas><span class="demotag" id="demotag"></span></a>
       <div class="herobar"><div class="bar"><i style="width:${pct}%"></i></div><span>${done.size} of ${ALL.length} done</span></div>
     </section>
     <div class="filter"><input id="q" type="search" placeholder="Filter by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>
@@ -100,7 +73,7 @@ function cards() {
     if (!ps.length) continue;
     const total = ALL.filter((p) => p.topic === topic), d = total.filter((p) => done.has(p.slug)).length;
     sections += `<section class="topic"><h2>${esc(topic)} <span>${d} / ${total.length}</span></h2><div class="cards">` +
-      ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="#/p/${p.slug}/1">
+      ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="/p/${p.slug}">
         <span class="num">${String(p.pos).padStart(2, '0')}</span>
         <span class="ct">${esc(p.title)}</span>
         <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span><span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
@@ -129,7 +102,7 @@ function lesson(p, stepNo) {
   const steps = stepsOf(p), n = steps.length;
   const i = Math.min(Math.max(stepNo, 1), n) - 1, s = steps[i];
   if (i === n - 1) { store.mark(p.slug); stop(); }
-  document.title = `${p.title} · Leet 75`;
+  setHead(pageTitle(p), `/p/${p.slug}`);
   const lines = [].concat(s.line || []);
   const code = codeLines(p, lines), easy = EASY[p.n], first = Math.min(...lines);
   const phase = i === n - 1 ? easy.length - 1 : Math.max(0, easy.findIndex(([end]) => first <= end));
@@ -144,10 +117,10 @@ function lesson(p, stepNo) {
       <button class="btn ghost" id="backBtn" type="button" ${i === 0 ? 'disabled' : ''}>← Back</button>
       ${i < n - 1
     ? `<button class="btn primary" id="nextBtn" type="button">Next: ${esc(steps[i + 1].title)} →</button>`
-    : next ? `<a class="btn primary" href="#/p/${next.slug}/1">Next problem: ${esc(next.title)} →</a>` : '<a class="btn primary" href="#/">All 75 done. Back to the list</a>'}
+    : next ? `<a class="btn primary" href="/p/${next.slug}">Next problem: ${esc(next.title)} →</a>` : '<a class="btn primary" href="/">All 75 done. Back to the list</a>'}
     </div>
     <div class="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>Space</kbd> ${timer ? 'pause' : 'play'} · <kbd>R</kbd> restart</div>`;
-  const tl = steps.map((x, k) => `<a class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="#/p/${p.slug}/${k + 1}" title="${esc(x.title)}">${k + 1}</a>`).join('');
+  const tl = steps.map((x, k) => `<a class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="/p/${p.slug}#${k + 1}" title="${esc(x.title)}">${k + 1}</a>`).join('');
 
   if (!sameShell) {
     closeStage();
@@ -155,7 +128,7 @@ function lesson(p, stepNo) {
     app.innerHTML = `
       <div class="lesson">
         <div class="lhead">
-          <p class="crumb"><a href="#/">All problems</a> / ${esc(p.topic)} / Problem ${p.pos} of ${ALL.length}</p>
+          <p class="crumb"><a href="/">All problems</a> / ${esc(p.topic)} / Problem ${p.pos} of ${ALL.length}</p>
           <h1>${esc(p.title)}</h1>
           <div class="badges">
             <span class="diff ${p.diff.toLowerCase()}">${p.diff}</span>
@@ -186,8 +159,8 @@ function lesson(p, stepNo) {
           <button class="btn ghost small" id="playBtn" type="button"></button>
           <div class="dots" id="dots"></div>
           <div class="pn">
-            ${prev ? `<a href="#/p/${prev.slug}/1" title="${esc(prev.title)}">← Prev</a>` : ''}
-            ${next ? `<a href="#/p/${next.slug}/1" title="${esc(next.title)}">Next →</a>` : ''}
+            ${prev ? `<a href="/p/${prev.slug}" title="${esc(prev.title)}">← Prev</a>` : ''}
+            ${next ? `<a href="/p/${next.slug}" title="${esc(next.title)}">Next →</a>` : ''}
           </div>
         </div>
       </div>`;
@@ -227,11 +200,19 @@ function hud(s, steps) {
   lastVars = Object.fromEntries(v);
 }
 
-const go = (p, stepNo) => { location.hash = `#/p/${p.slug}/${stepNo}`; };
+// Addresses: "/" is the list, "/p/<slug>" a lesson, "/p/<slug>#4" its fourth step.
+// Moving around inside the site swaps the content without loading a new page.
+const visit = (url) => { if (url !== location.pathname + location.hash) history.pushState(null, '', url); route(); };
+const go = (p, stepNo) => visit(`/p/${p.slug}${stepNo > 1 ? '#' + stepNo : ''}`);
 const current = () => {
-  const m = location.hash.match(/^#\/p\/([^/]+)(?:\/(\d+))?/);
-  return m && bySlug.has(m[1]) ? { p: bySlug.get(m[1]), step: +(m[2] || 1) } : null;
+  const m = location.pathname.match(/^\/p\/([^/]+?)(?:\.html)?\/?$/);
+  return m && bySlug.has(m[1]) ? { p: bySlug.get(m[1]), step: parseInt(location.hash.slice(1), 10) || 1 } : null;
 };
+function setHead(title, path) {
+  document.title = title;
+  const c = document.querySelector('link[rel="canonical"]');
+  if (c) c.href = new URL(path, c.href).href;
+}
 
 function toggle(p) {
   if (timer) { stop(); route(); return; }
@@ -260,7 +241,15 @@ function route() {
   else { delete app.dataset.slug; home(); }
 }
 
-window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="/"]');
+  if (!a || a.target || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const url = a.getAttribute('href');
+  if (url !== '/' && !url.startsWith('/p/')) return;
+  e.preventDefault(); stop(); visit(url);
+  if (url === '/') window.scrollTo(0, 0);
+});
 window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
   if (e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -275,7 +264,7 @@ window.addEventListener('keydown', (e) => {
 
 function openSearch() {
   stop(); focusSearch = true;
-  if (current()) location.hash = '#/'; else home();
+  if (current()) visit('/'); else home();
 }
 document.getElementById('searchBtn').addEventListener('click', openSearch);
 document.addEventListener('click', (e) => {
@@ -292,4 +281,7 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   if (stage) stage.colors(); if (demo) demo.colors();
 });
 
+// Links from before lessons had their own address: "#/p/<slug>/<step>"
+const old = location.hash.match(/^#\/(?:p\/([^/]+)(?:\/(\d+))?)?/);
+if (old) history.replaceState(null, '', old[1] && bySlug.has(old[1]) ? `/p/${old[1]}${old[2] > 1 ? '#' + old[2] : ''}` : '/');
 route();

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Leaf-Similar Trees (LeetCode 872) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Leaf-Similar Trees, animated step by step with Java and Python code. Read the leaves of each tree from left to right. Are the two sequences identical?">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/leaf-similar-trees">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Leaf-Similar Trees (LeetCode 872) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Leaf-Similar Trees, animated step by step with Java and Python code. Read the leaves of each tree from left to right. Are the two sequences identical?">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/leaf-similar-trees">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Leaf-Similar Trees (LeetCode 872)","description":"Leaf-Similar Trees, animated step by step with Java and Python code. Read the leaves of each tree from left to right. Are the two sequences identical?","url":"https://leet-visual-eosin.vercel.app/p/leaf-similar-trees","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Binary Tree · DFS","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Leaf-Similar Trees","item":"https://leet-visual-eosin.vercel.app/p/leaf-similar-trees"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Binary Tree · DFS</p>
+<h1>Leaf-Similar Trees</h1>
+<p>LeetCode 872 · Easy · Binary Tree · DFS · Time O(n + m) · Space O(n + m)</p>
+<p>Read the leaves of each tree from left to right. Are the two sequences identical?</p>
+<p>Example: <code>root1 = [1,2,3,4,5], root2 = [7,4,8,null,null,5,3]</code></p>
+<h2>The easy way</h2>
+<ol><li>Walk the tree, left side first. No children? Write that value down.</li><li>Do the same for the second tree.</li><li>Compare the two lists.</li></ol>
+<p><strong>Remember:</strong> A depth-first walk that goes left before right meets the leaves in left-to-right order. Collect them and compare.</p>
+<h2>Java solution</h2>
+<pre><code>public boolean leafSimilar(TreeNode r1, TreeNode r2) {
+    List&lt;Integer&gt; a = new ArrayList&lt;&gt;(), b = new ArrayList&lt;&gt;();
+    leaves(r1, a); leaves(r2, b);
+    return a.equals(b);
+}
+
+private void leaves(TreeNode node, List&lt;Integer&gt; out) {
+    if (node == null) return;
+    if (node.left == null &amp;&amp; node.right == null) {
+        out.add(node.val);
+    }
+    leaves(node.left, out);
+    leaves(node.right, out);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def leafSimilar(r1, r2):
+    def leaves(node, out):
+        if not node: return
+        if not node.left and not node.right:
+            out.append(node.val)
+        leaves(node.left, out)
+        leaves(node.right, out)
+        return out
+    return leaves(r1, []) == leaves(r2, [])</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Different shapes.</strong> The trees look nothing alike. Only their leaves matter.</li>
+<li><strong>Leaf 4.</strong> Tree 1: 4 has no children, so record it.</li>
+<li><strong>Leaf 5.</strong> Tree 1: 5 has no children, so record it.</li>
+<li><strong>Leaf 3.</strong> Tree 1: 3 has no children, so record it.</li>
+<li><strong>Leaf 4.</strong> Tree 2: 4 has no children, so record it.</li>
+<li><strong>Leaf 5.</strong> Tree 2: 5 has no children, so record it.</li>
+<li><strong>Leaf 3.</strong> Tree 2: 3 has no children, so record it.</li>
+<li><strong>Compare the lists.</strong> Both read 4, 5, 3. Answer: true.</li></ol>
+<p>Previous: <a href="/p/maximum-depth-of-binary-tree">Maximum Depth of Binary Tree</a>. Next: <a href="/p/count-good-nodes-in-binary-tree">Count Good Nodes in Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

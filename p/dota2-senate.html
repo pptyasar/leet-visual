@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Dota2 Senate (LeetCode 649) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Dota2 Senate, animated step by step with Java and Python code. Senators vote in order, round after round. On their turn a senator can ban one opponent for…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/dota2-senate">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Dota2 Senate (LeetCode 649) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Dota2 Senate, animated step by step with Java and Python code. Senators vote in order, round after round. On their turn a senator can ban one opponent for…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/dota2-senate">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Dota2 Senate (LeetCode 649)","description":"Dota2 Senate, animated step by step with Java and Python code. Senators vote in order, round after round. On their turn a senator can ban one opponent for…","url":"https://leet-visual-eosin.vercel.app/p/dota2-senate","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Queue","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Dota2 Senate","item":"https://leet-visual-eosin.vercel.app/p/dota2-senate"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Queue</p>
+<h1>Dota2 Senate</h1>
+<p>LeetCode 649 · Medium · Queue · Time O(n) · Space O(n)</p>
+<p>Senators vote in order, round after round. On their turn a senator can ban one opponent for good. Which party is left standing?</p>
+<p>Example: <code>senate = &quot;RDDR&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Each party lines up by seat number.</li><li>The first person of each line faces the other.</li><li>Lower seat acts first and bans the other, then goes to the back of the line.</li></ol>
+<p><strong>Remember:</strong> The best move is always to ban the next opponent due to act. Two queues of positions make &quot;next&quot; easy: the lower index acts first and rejoins the line for the next round.</p>
+<h2>Java solution</h2>
+<pre><code>public String predictPartyVictory(String senate) {
+    int n = senate.length();
+    Deque&lt;Integer&gt; R = new ArrayDeque&lt;&gt;(), D = new ArrayDeque&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) {
+        if (senate.charAt(i) == 'R') R.add(i);
+        else D.add(i);
+    }
+    while (!R.isEmpty() &amp;&amp; !D.isEmpty()) {
+        int r = R.poll(), d = D.poll();
+        if (r &lt; d) R.add(r + n);
+        else D.add(d + n);
+    }
+    return R.isEmpty() ? &quot;Dire&quot; : &quot;Radiant&quot;;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def predictPartyVictory(senate):
+    n = len(senate)
+    R = deque(i for i, c in enumerate(senate) if c == &quot;R&quot;)
+    D = deque(i for i, c in enumerate(senate) if c == &quot;D&quot;)
+    while R and D:
+        r, d = R.popleft(), D.popleft()
+        if r &lt; d: R.append(r + n)
+        else: D.append(d + n)
+    return &quot;Radiant&quot; if R else &quot;Dire&quot;</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seat numbers.</strong> Each party gets a queue holding the seats of its senators.</li>
+<li><strong>0 vs 1.</strong> Seat 0 (Radiant) acts first and bans seat 1. The winner rejoins as 0 + 4 = 4, its turn in the next round.</li>
+<li><strong>3 vs 2.</strong> Seat 2 (Dire) acts first and bans seat 3. The winner rejoins as 2 + 4 = 6.</li>
+<li><strong>4 vs 6.</strong> Seat 4 (Radiant) acts first and bans seat 6. The winner rejoins as 4 + 4 = 8, its turn in the next round.</li>
+<li><strong>One party left.</strong> Radiant still has senators, so it wins.</li></ol>
+<p>Previous: <a href="/p/number-of-recent-calls">Number of Recent Calls</a>. Next: <a href="/p/delete-the-middle-node-of-a-linked-list">Delete the Middle Node of a Linked List</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

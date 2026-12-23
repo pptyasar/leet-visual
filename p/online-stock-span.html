@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Online Stock Span (LeetCode 901) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Online Stock Span, animated step by step with Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending today)…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/online-stock-span">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Online Stock Span (LeetCode 901) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Online Stock Span, animated step by step with Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending today)…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/online-stock-span">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Online Stock Span (LeetCode 901)","description":"Online Stock Span, animated step by step with Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending today)…","url":"https://leet-visual-eosin.vercel.app/p/online-stock-span","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Monotonic Stack","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Online Stock Span","item":"https://leet-visual-eosin.vercel.app/p/online-stock-span"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Monotonic Stack</p>
+<h1>Online Stock Span</h1>
+<p>LeetCode 901 · Medium · Monotonic Stack · Time O(1) amortised · Space O(n)</p>
+<p>Prices arrive one day at a time. For each, report how many days in a row (ending today) the price was at or below today's.</p>
+<p>Example: <code>prices: 100, 80, 60, 70, 60, 75, 85</code></p>
+<h2>The easy way</h2>
+<ol><li>Today counts as 1 day.</li><li>Is the price on top of the pile lower or equal? Take over its days and remove it.</li><li>Put today on the pile with its total days.</li></ol>
+<p><strong>Remember:</strong> A price that is beaten by today will never matter again. Pop it and absorb its span, so each stack entry stands for a whole block of days.</p>
+<h2>Java solution</h2>
+<pre><code>class StockSpanner {
+    private Stack&lt;int[]&gt; st = new Stack&lt;&gt;();
+
+    public int next(int price) {
+        int span = 1;
+        while (!st.isEmpty() &amp;&amp; st.peek()[0] &lt;= price) {
+            span += st.pop()[1];
+        }
+        st.push(new int[] {price, span});
+        return span;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class StockSpanner:
+    def __init__(self):
+        self.st = []
+    def next(self, price):
+        span = 1
+        while self.st and self.st[-1][0] &lt;= price:
+            span += self.st.pop()[1]
+        self.st.append((price, span))
+        return span</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Prices over time.</strong> The stack keeps prices in falling order, each with the span it covers.</li>
+<li><strong>Price 100.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
+<li><strong>Price 80.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
+<li><strong>Price 60.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
+<li><strong>Price 70.</strong> 70 beats 60. Pop it and take over the days it covered. Span = 2.</li>
+<li><strong>Price 60.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
+<li><strong>Price 75.</strong> 75 beats 60 and 70. Pop them and take over the days they covered. Span = 4.</li>
+<li><strong>Price 85.</strong> 85 beats 75 and 80. Pop them and take over the days they covered. Span = 6.</li></ol>
+<p>Previous: <a href="/p/daily-temperatures">Daily Temperatures</a>. </p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

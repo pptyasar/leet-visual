@@ -1,0 +1,148 @@
+# Leet 75, Step by Step
+
+> All 75 LeetCode 75 problems as animated, step-by-step walkthroughs. Plain-English explanations with Java and Python solutions. Free, no sign-up.
+
+Each lesson has a short plain-English explanation, a Java and a Python solution, time and space complexity, and a step-by-step run of an example. Add `#4` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.
+
+Everything in one file: https://leet-visual-eosin.vercel.app/llms-full.txt
+
+## Array / String
+
+- [Merge Strings Alternately](https://leet-visual-eosin.vercel.app/p/merge-strings-alternately): LeetCode 1768, Easy. One index walks both words at once. Each word is only read while the index is still inside it.
+- [Greatest Common Divisor of Strings](https://leet-visual-eosin.vercel.app/p/greatest-common-divisor-of-strings): LeetCode 1071, Easy. If a shared building block exists, then s + t and t + s are the same text. Its length is the gcd of the two lengths.
+- [Kids With the Greatest Number of Candies](https://leet-visual-eosin.vercel.app/p/kids-with-the-greatest-number-of-candies): LeetCode 1431, Easy. Find the current best once. Then each kid is a single comparison against it.
+- [Can Place Flowers](https://leet-visual-eosin.vercel.app/p/can-place-flowers): LeetCode 605, Easy. Be greedy: plant at the first plot whose neighbours are both empty. Planting early never hurts later options.
+- [Reverse Vowels of a String](https://leet-visual-eosin.vercel.app/p/reverse-vowels-of-a-string): LeetCode 345, Easy. Two pointers close in from the ends. Each skips consonants; when both rest on vowels, swap.
+- [Reverse Words in a String](https://leet-visual-eosin.vercel.app/p/reverse-words-in-a-string): LeetCode 151, Medium. Splitting on whitespace throws the messy spaces away. What is left is a plain list to reverse.
+- [Product of Array Except Self](https://leet-visual-eosin.vercel.app/p/product-of-array-except-self): LeetCode 238, Medium. The answer at i is (product of everything left of i) × (product of everything right of i). Sweep once each way.
+- [Increasing Triplet Subsequence](https://leet-visual-eosin.vercel.app/p/increasing-triplet-subsequence): LeetCode 334, Medium. Remember the smallest value seen, and the smallest value that had something smaller before it. Anything bigger than both ends the search.
+- [String Compression](https://leet-visual-eosin.vercel.app/p/string-compression): LeetCode 443, Medium. A read pointer measures each run; a write pointer lays down the compressed form behind it. The writer can never overtake the reader.
+
+## Two Pointers
+
+- [Move Zeroes](https://leet-visual-eosin.vercel.app/p/move-zeroes): LeetCode 283, Easy. w marks the next slot for a non-zero. Every non-zero the reader finds is swapped into that slot.
+- [Is Subsequence](https://leet-visual-eosin.vercel.app/p/is-subsequence): LeetCode 392, Easy. Walk t once. Each time its letter matches the next letter needed from s, tick that one off.
+- [Container With Most Water](https://leet-visual-eosin.vercel.app/p/container-with-most-water): LeetCode 11, Medium. Start as wide as possible. The shorter wall caps the water, so moving the taller wall can only make things worse. Always move the shorter one.
+- [Max Number of K-Sum Pairs](https://leet-visual-eosin.vercel.app/p/max-number-of-k-sum-pairs): LeetCode 1679, Medium. After sorting, a sum that is too small needs a bigger left number, and a sum that is too big needs a smaller right number.
+
+## Sliding Window
+
+- [Maximum Average Subarray I](https://leet-visual-eosin.vercel.app/p/maximum-average-subarray-i): LeetCode 643, Easy. Sliding the window by one changes the sum by exactly two numbers: one enters, one leaves.
+- [Maximum Number of Vowels in a Substring of Given Length](https://leet-visual-eosin.vercel.app/p/maximum-number-of-vowels-in-a-substring-of-given-length): LeetCode 1456, Medium. Keep a running vowel count. Add one if the entering letter is a vowel, subtract one if the leaving letter was.
+- [Max Consecutive Ones III](https://leet-visual-eosin.vercel.app/p/max-consecutive-ones-iii): LeetCode 1004, Medium. Rephrase it: find the longest window that contains at most k zeros.
+- [Longest Subarray of 1's After Deleting One Element](https://leet-visual-eosin.vercel.app/p/longest-subarray-of-1s-after-deleting-one-element): LeetCode 1493, Medium. Find the longest window with at most one zero. The deleted element is that zero (or one of the ones), so the answer is the window size minus 1.
+
+## Prefix Sum
+
+- [Find the Highest Altitude](https://leet-visual-eosin.vercel.app/p/find-the-highest-altitude): LeetCode 1732, Easy. The altitude at any point is the running total of the gains so far. Track the largest total seen.
+- [Find Pivot Index](https://leet-visual-eosin.vercel.app/p/find-pivot-index): LeetCode 724, Easy. Know the grand total. Then the right side is just total − left − the number itself, with no second loop.
+
+## Hash Map / Set
+
+- [Find the Difference of Two Arrays](https://leet-visual-eosin.vercel.app/p/find-the-difference-of-two-arrays): LeetCode 2215, Easy. A set answers "is this number in there?" in one step, and it removes duplicates for free.
+- [Unique Number of Occurrences](https://leet-visual-eosin.vercel.app/p/unique-number-of-occurrences): LeetCode 1207, Easy. Two layers of hashing: a map to count values, then a set to spot a repeated count.
+- [Determine if Two Strings Are Close](https://leet-visual-eosin.vercel.app/p/determine-if-two-strings-are-close): LeetCode 1657, Medium. Swapping means order is irrelevant. Trading means counts can be re-assigned between letters. So compare the letter sets and the sorted counts.
+- [Equal Row and Column Pairs](https://leet-visual-eosin.vercel.app/p/equal-row-and-column-pairs): LeetCode 2352, Medium. Store every row in a map as a whole tuple. Then each column is one lookup.
+
+## Stack
+
+- [Removing Stars From a String](https://leet-visual-eosin.vercel.app/p/removing-stars-from-a-string): LeetCode 2390, Medium. "The closest letter to the left" is whatever was added most recently. That is exactly the top of a stack.
+- [Asteroid Collision](https://leet-visual-eosin.vercel.app/p/asteroid-collision): LeetCode 735, Medium. Only a right-mover followed by a left-mover can collide. The stack keeps the survivors, and its top is always the next thing a left-mover will hit.
+- [Decode String](https://leet-visual-eosin.vercel.app/p/decode-string): LeetCode 394, Medium. An opening bracket means "pause what I was building". Push it on a stack, build the inner part, then pop and attach on the closing bracket.
+
+## Queue
+
+- [Number of Recent Calls](https://leet-visual-eosin.vercel.app/p/number-of-recent-calls): LeetCode 933, Easy. Times only go up, so old requests expire from the front in the same order they arrived. That is a queue.
+- [Dota2 Senate](https://leet-visual-eosin.vercel.app/p/dota2-senate): LeetCode 649, Medium. The best move is always to ban the next opponent due to act. Two queues of positions make "next" easy: the lower index acts first and rejoins the line for the next round.
+
+## Linked List
+
+- [Delete the Middle Node of a Linked List](https://leet-visual-eosin.vercel.app/p/delete-the-middle-node-of-a-linked-list): LeetCode 2095, Medium. A fast pointer moving two steps reaches the end when a slow pointer is halfway. Give fast a head start so slow stops one node before the middle.
+- [Odd Even Linked List](https://leet-visual-eosin.vercel.app/p/odd-even-linked-list): LeetCode 328, Medium. Unzip the list into two chains by letting each node skip over its neighbour, then hook the even chain onto the end of the odd chain.
+- [Reverse Linked List](https://leet-visual-eosin.vercel.app/p/reverse-linked-list): LeetCode 206, Easy. Turn one arrow around at a time. Before breaking a link, save where it pointed so the rest of the list is not lost.
+- [Maximum Twin Sum of a Linked List](https://leet-visual-eosin.vercel.app/p/maximum-twin-sum-of-a-linked-list): LeetCode 2130, Medium. Three familiar moves in a row: find the middle with slow/fast, reverse the second half, then walk both halves together.
+
+## Binary Tree · DFS
+
+- [Maximum Depth of Binary Tree](https://leet-visual-eosin.vercel.app/p/maximum-depth-of-binary-tree): LeetCode 104, Easy. A tree is as deep as its deeper child, plus one for itself. An empty tree has depth 0.
+- [Leaf-Similar Trees](https://leet-visual-eosin.vercel.app/p/leaf-similar-trees): LeetCode 872, Easy. A depth-first walk that goes left before right meets the leaves in left-to-right order. Collect them and compare.
+- [Count Good Nodes in Binary Tree](https://leet-visual-eosin.vercel.app/p/count-good-nodes-in-binary-tree): LeetCode 1448, Medium. Carry the largest value seen so far down the path. Each node only needs to compare itself with that one number.
+- [Path Sum III](https://leet-visual-eosin.vercel.app/p/path-sum-iii): LeetCode 437, Medium. Keep the running sum from the root. If an earlier point on this path had sum (current − target), the stretch between there and here adds up to the target.
+- [Longest ZigZag Path in a Binary Tree](https://leet-visual-eosin.vercel.app/p/longest-zigzag-path-in-a-binary-tree): LeetCode 1372, Medium. Give each node two numbers: the zigzag length if it was reached by a left step, and if by a right step. A child continues one of them and resets the other.
+- [Lowest Common Ancestor of a Binary Tree](https://leet-visual-eosin.vercel.app/p/lowest-common-ancestor-of-a-binary-tree): LeetCode 236, Medium. Each subtree reports back p, q, or nothing. The first node that hears something from both sides is the answer.
+
+## Binary Tree · BFS
+
+- [Binary Tree Right Side View](https://leet-visual-eosin.vercel.app/p/binary-tree-right-side-view): LeetCode 199, Medium. Process the tree one level at a time. The last node in each level is the one visible from the right.
+- [Maximum Level Sum of a Binary Tree](https://leet-visual-eosin.vercel.app/p/maximum-level-sum-of-a-binary-tree): LeetCode 1161, Medium. Breadth-first search hands you the tree one level at a time. Add up each level as it passes through the queue.
+
+## Binary Search Tree
+
+- [Search in a Binary Search Tree](https://leet-visual-eosin.vercel.app/p/search-in-a-binary-search-tree): LeetCode 700, Easy. In a BST everything smaller is on the left and everything larger is on the right. One comparison throws away half the tree.
+- [Delete Node in a BST](https://leet-visual-eosin.vercel.app/p/delete-node-in-a-bst): LeetCode 450, Medium. A node with one child or none is easy: splice it out. With two children, copy in its successor (the smallest value on the right) and delete that one instead.
+
+## Graphs · DFS
+
+- [Keys and Rooms](https://leet-visual-eosin.vercel.app/p/keys-and-rooms): LeetCode 841, Medium. Rooms are nodes and keys are one-way edges. The question is simply: is everything reachable from node 0?
+- [Number of Provinces](https://leet-visual-eosin.vercel.app/p/number-of-provinces): LeetCode 547, Medium. Start a search from any unvisited city and it will flood exactly one province. The number of searches you had to start is the answer.
+- [Reorder Routes to Make All Paths Lead to the City Zero](https://leet-visual-eosin.vercel.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero): LeetCode 1466, Medium. Walk outward from city 0, ignoring direction. Any road that points the same way you are walking points away from 0 and must be flipped.
+- [Evaluate Division](https://leet-visual-eosin.vercel.app/p/evaluate-division): LeetCode 399, Medium. Treat each variable as a node and each ratio as a weighted edge (with its inverse going back). A ratio between two variables is the product of the weights along a path.
+
+## Graphs · BFS
+
+- [Nearest Exit from Entrance in Maze](https://leet-visual-eosin.vercel.app/p/nearest-exit-from-entrance-in-maze): LeetCode 1926, Medium. Breadth-first search explores in rings: everything 1 step away, then 2, then 3. The first border cell it touches is the nearest.
+- [Rotting Oranges](https://leet-visual-eosin.vercel.app/p/rotting-oranges): LeetCode 994, Medium. All rotten oranges spread at once, so start the search from all of them together. Each round of the queue is one minute.
+
+## Heap / Priority Queue
+
+- [Kth Largest Element in an Array](https://leet-visual-eosin.vercel.app/p/kth-largest-element-in-an-array): LeetCode 215, Medium. Keep a min-heap holding only the k largest numbers seen. Its smallest member, sitting at the top, is the k-th largest overall.
+- [Smallest Number in Infinite Set](https://leet-visual-eosin.vercel.app/p/smallest-number-in-infinite-set): LeetCode 2336, Medium. The untouched numbers are always "everything from next upward", so a counter covers them. Only numbers that were put back need a heap.
+- [Maximum Subsequence Score](https://leet-visual-eosin.vercel.app/p/maximum-subsequence-score): LeetCode 2542, Medium. Fix the minimum: go through pairs from the largest nums2 downward, so the current one is always the smallest so far. A min-heap keeps the best k values of nums1 to go with it.
+- [Total Cost to Hire K Workers](https://leet-visual-eosin.vercel.app/p/total-cost-to-hire-k-workers): LeetCode 2462, Medium. Two min-heaps, one fed from each end of the line. After a hire, refill only the heap that lost a worker.
+
+## Binary Search
+
+- [Guess Number Higher or Lower](https://leet-visual-eosin.vercel.app/p/guess-number-higher-or-lower): LeetCode 374, Easy. Always guess the middle of what is still possible. Each answer rules out half of the remaining range.
+- [Successful Pairs of Spells and Potions](https://leet-visual-eosin.vercel.app/p/successful-pairs-of-spells-and-potions): LeetCode 2300, Medium. Sort the potions. For one spell, every potion past a certain strength works, so binary search for the first one that does.
+- [Find Peak Element](https://leet-visual-eosin.vercel.app/p/find-peak-element): LeetCode 162, Medium. Look at the slope at the middle. If it is rising, a peak must exist further right; if falling, there is one at the middle or to the left. Follow the uphill side.
+- [Koko Eating Bananas](https://leet-visual-eosin.vercel.app/p/koko-eating-bananas): LeetCode 875, Medium. Binary search the answer itself. Faster speeds always finish sooner, so the speeds split cleanly into "too slow" then "fast enough".
+
+## Backtracking
+
+- [Letter Combinations of a Phone Number](https://leet-visual-eosin.vercel.app/p/letter-combinations-of-a-phone-number): LeetCode 17, Medium. Choose a letter for the first digit, then solve the rest. When you come back, undo that choice and try the next letter. The choices form a tree, and the leaves are the answers.
+- [Combination Sum III](https://leet-visual-eosin.vercel.app/p/combination-sum-iii): LeetCode 216, Medium. Build the set in increasing order so no set is produced twice. Stop early when the next digit is already bigger than what is left to reach.
+
+## DP · 1D
+
+- [N-th Tribonacci Number](https://leet-visual-eosin.vercel.app/p/n-th-tribonacci-number): LeetCode 1137, Easy. Each term needs only the previous three, so nothing older has to be kept.
+- [Min Cost Climbing Stairs](https://leet-visual-eosin.vercel.app/p/min-cost-climbing-stairs): LeetCode 746, Easy. You arrive at step i from i − 1 or from i − 2. Take whichever arrival is cheaper, including the fee for leaving that step.
+- [House Robber](https://leet-visual-eosin.vercel.app/p/house-robber): LeetCode 198, Medium. At each house there are two options: skip it and keep the best so far, or take it and add the best from two houses back.
+- [Domino and Tromino Tiling](https://leet-visual-eosin.vercel.app/p/domino-and-tromino-tiling): LeetCode 790, Medium. Working out the small cases shows a pattern: dp[i] = 2 · dp[i − 1] + dp[i − 3]. The doubling covers both straight pieces and the growing family of L-shaped fillings.
+
+## DP · Multidimensional
+
+- [Unique Paths](https://leet-visual-eosin.vercel.app/p/unique-paths): LeetCode 62, Medium. Every cell is entered from above or from the left, so its route count is the sum of those two cells.
+- [Longest Common Subsequence](https://leet-visual-eosin.vercel.app/p/longest-common-subsequence): LeetCode 1143, Medium. Compare the last letters of two prefixes. If they match, extend the answer for both prefixes shortened by one. If not, drop a letter from one side or the other and keep the better result.
+- [Best Time to Buy and Sell Stock with Transaction Fee](https://leet-visual-eosin.vercel.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee): LeetCode 714, Medium. Each day you are in one of two states: holding a share or not. Track the best profit for both, and let each state update from the other.
+- [Edit Distance](https://leet-visual-eosin.vercel.app/p/edit-distance): LeetCode 72, Medium. Look at the last letters of two prefixes. If equal, they cost nothing. Otherwise pay 1 and take the cheapest of the three neighbours: delete (above), insert (left) or replace (diagonal).
+
+## Bit Manipulation
+
+- [Counting Bits](https://leet-visual-eosin.vercel.app/p/counting-bits): LeetCode 338, Easy. Dropping the last bit of i gives i >> 1, a smaller number we already solved. Add back the bit we dropped.
+- [Single Number](https://leet-visual-eosin.vercel.app/p/single-number): LeetCode 136, Easy. XOR cancels pairs: x ^ x = 0, and order does not matter. XOR everything and only the loner survives.
+- [Minimum Flips to Make a OR b Equal to c](https://leet-visual-eosin.vercel.app/p/minimum-flips-to-make-a-or-b-equal-to-c): LeetCode 1318, Medium. Each bit position is independent. If c wants 0, every 1 in a or b there must go. If c wants 1, a single 1 is enough.
+
+## Trie
+
+- [Implement Trie (Prefix Tree)](https://leet-visual-eosin.vercel.app/p/implement-trie-prefix-tree): LeetCode 208, Medium. Words that share a beginning share a path from the root. Each node is one letter, and a flag marks where a complete word ends.
+- [Search Suggestions System](https://leet-visual-eosin.vercel.app/p/search-suggestions-system): LeetCode 1268, Medium. In a sorted list, all words sharing a prefix sit next to each other. Two pointers squeeze in on that block as each letter is typed. (A trie works too; this is the lighter route.)
+
+## Intervals
+
+- [Non-overlapping Intervals](https://leet-visual-eosin.vercel.app/p/non-overlapping-intervals): LeetCode 435, Medium. Sort by where each interval ends. The one that finishes earliest leaves the most room for the others, so always keep it.
+- [Minimum Number of Arrows to Burst Balloons](https://leet-visual-eosin.vercel.app/p/minimum-number-of-arrows-to-burst-balloons): LeetCode 452, Medium. Sort by right edge and shoot at the right edge of the first unpopped balloon. That is the last possible spot for it, so it catches as many later balloons as it can.
+
+## Monotonic Stack
+
+- [Daily Temperatures](https://leet-visual-eosin.vercel.app/p/daily-temperatures): LeetCode 739, Medium. Keep a stack of days still waiting for warmth. A new day settles every cooler day on top of the stack in one go.
+- [Online Stock Span](https://leet-visual-eosin.vercel.app/p/online-stock-span): LeetCode 901, Medium. A price that is beaten by today will never matter again. Pop it and absorb its span, so each stack entry stands for a whole block of days.

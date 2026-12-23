@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Maximum Number of Vowels in a Substring of Given Length, animated step by step with Java and Python code. Find the largest number of vowels in any substring…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/maximum-number-of-vowels-in-a-substring-of-given-length">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Maximum Number of Vowels in a Substring of Given Length, animated step by step with Java and Python code. Find the largest number of vowels in any substring…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/maximum-number-of-vowels-in-a-substring-of-given-length">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)","description":"Maximum Number of Vowels in a Substring of Given Length, animated step by step with Java and Python code. Find the largest number of vowels in any substring…","url":"https://leet-visual-eosin.vercel.app/p/maximum-number-of-vowels-in-a-substring-of-given-length","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Sliding Window","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Maximum Number of Vowels in a Substring of Given Length","item":"https://leet-visual-eosin.vercel.app/p/maximum-number-of-vowels-in-a-substring-of-given-length"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Sliding Window</p>
+<h1>Maximum Number of Vowels in a Substring of Given Length</h1>
+<p>LeetCode 1456 · Medium · Sliding Window · Time O(n) · Space O(1)</p>
+<p>Find the largest number of vowels in any substring of length k.</p>
+<p>Example: <code>s = &quot;abciiidef&quot;, k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Count the vowels in the first k letters.</li><li>Slide one step: a vowel comes in, +1. A vowel goes out, −1.</li><li>Remember the highest count.</li></ol>
+<p><strong>Remember:</strong> Keep a running vowel count. Add one if the entering letter is a vowel, subtract one if the leaving letter was.</p>
+<h2>Java solution</h2>
+<pre><code>public int maxVowels(String s, int k) {
+    String V = &quot;aeiou&quot;;
+    int cur = 0;
+    for (int i = 0; i &lt; k; i++) if (V.indexOf(s.charAt(i)) &gt;= 0) cur++;
+    int best = cur;
+    for (int r = k; r &lt; s.length(); r++) {
+        if (V.indexOf(s.charAt(r)) &gt;= 0) cur++;
+        if (V.indexOf(s.charAt(r - k)) &gt;= 0) cur--;
+        best = Math.max(best, cur);
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxVowels(s, k):
+    V = set(&quot;aeiou&quot;)
+    cur = sum(c in V for c in s[:k])
+    best = cur
+    for r in range(k, len(s)):
+        cur += (s[r] in V) - (s[r - k] in V)
+        best = max(best, cur)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>First window.</strong> The first 3 letters contain 1 vowel.</li>
+<li><strong>Slide by one.</strong> &quot;i&quot; enters (vowel, +1). &quot;a&quot; leaves (vowel, −1).</li>
+<li><strong>Slide by one.</strong> &quot;i&quot; enters (vowel, +1). &quot;b&quot; leaves (consonant).</li>
+<li><strong>Slide by one.</strong> &quot;i&quot; enters (vowel, +1). &quot;c&quot; leaves (consonant).</li>
+<li><strong>Slide by one.</strong> &quot;d&quot; enters (consonant). &quot;i&quot; leaves (vowel, −1).</li>
+<li><strong>Slide by one.</strong> &quot;e&quot; enters (vowel, +1). &quot;i&quot; leaves (vowel, −1).</li>
+<li><strong>Slide by one.</strong> &quot;f&quot; enters (consonant). &quot;i&quot; leaves (vowel, −1).</li>
+<li><strong>Best window.</strong> No window held more than 3 vowels.</li></ol>
+<p>Previous: <a href="/p/maximum-average-subarray-i">Maximum Average Subarray I</a>. Next: <a href="/p/max-consecutive-ones-iii">Max Consecutive Ones III</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

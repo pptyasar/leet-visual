@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Combination Sum III (LeetCode 216) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Combination Sum III, animated step by step with Java and Python code. Find every set of k different digits from 1 to 9 that adds up to n.">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/combination-sum-iii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Combination Sum III (LeetCode 216) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Combination Sum III, animated step by step with Java and Python code. Find every set of k different digits from 1 to 9 that adds up to n.">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/combination-sum-iii">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Combination Sum III (LeetCode 216)","description":"Combination Sum III, animated step by step with Java and Python code. Find every set of k different digits from 1 to 9 that adds up to n.","url":"https://leet-visual-eosin.vercel.app/p/combination-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Backtracking","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Combination Sum III","item":"https://leet-visual-eosin.vercel.app/p/combination-sum-iii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Backtracking</p>
+<h1>Combination Sum III</h1>
+<p>LeetCode 216 · Medium · Backtracking · Time O(C(9, k)) · Space O(k)</p>
+<p>Find every set of k different digits from 1 to 9 that adds up to n.</p>
+<p>Example: <code>k = 3, n = 7</code></p>
+<h2>The easy way</h2>
+<ol><li>Got k numbers? Save them if nothing is left over.</li><li>Next number already too big? Stop trying here.</li><li>Pick a number, continue with bigger ones, then put it back.</li></ol>
+<p><strong>Remember:</strong> Build the set in increasing order so no set is produced twice. Stop early when the next digit is already bigger than what is left to reach.</p>
+<h2>Java solution</h2>
+<pre><code>private List&lt;List&lt;Integer&gt;&gt; ans = new ArrayList&lt;&gt;();
+
+public List&lt;List&lt;Integer&gt;&gt; combinationSum3(int k, int n) {
+    bt(k, 1, new ArrayList&lt;&gt;(), n);
+    return ans;
+}
+
+private void bt(int k, int start, List&lt;Integer&gt; path, int remain) {
+    if (path.size() == k) {
+        if (remain == 0) ans.add(new ArrayList&lt;&gt;(path));
+        return;
+    }
+    for (int x = start; x &lt;= 9; x++) {
+        if (x &gt; remain) break;
+        path.add(x);
+        bt(k, x + 1, path, remain - x);
+        path.remove(path.size() - 1);
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def combinationSum3(k, n):
+    ans = []
+    def bt(start, path, remain):
+        if len(path) == k:
+            if remain == 0: ans.append(path[:])
+            return
+        for x in range(start, 10):
+            if x &gt; remain: break
+            path.append(x)
+            bt(x + 1, path, remain - x)
+            path.pop()
+    bt(1, [], n)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Pick three digits.</strong> They must be different and add to 7.</li>
+<li><strong>Add 1.</strong> 6 remains. Only larger digits may follow.</li>
+<li><strong>Add 2.</strong> 4 remains. Only larger digits may follow.</li>
+<li><strong>Add 3.</strong> Three digits, but 1 is still missing. Not a solution. Take 3 back out.</li>
+<li><strong>Add 4.</strong> Three digits and nothing left over. [1, 2, 4] is a solution.</li>
+<li><strong>Add 3.</strong> 3 remains, but the next digit (4) is already bigger than that. Dead end, take 3 back out.</li>
+<li><strong>Add 4.</strong> 2 remains, but the next digit (5) is already bigger than that. Dead end, take 4 back out.</li>
+<li><strong>Add 5.</strong> 1 remains, but the next digit (6) is already bigger than that. Dead end, take 5 back out.</li>
+<li><strong>Add 6.</strong> 0 remains, but the next digit (7) is already bigger than that. Dead end, take 6 back out.</li>
+<li><strong>Add 2.</strong> 5 remains. Only larger digits may follow.</li>
+<li><strong>Add 3.</strong> 2 remains, but the next digit (4) is already bigger than that. Dead end, take 3 back out.</li>
+<li><strong>Add 4.</strong> 1 remains, but the next digit (5) is already bigger than that. Dead end, take 4 back out.</li>
+<li><strong>Add 5.</strong> 0 remains, but the next digit (6) is already bigger than that. Dead end, take 5 back out.</li>
+<li><strong>Add 3.</strong> 4 remains. Only larger digits may follow.</li>
+<li><strong>Add 4.</strong> 0 remains, but the next digit (5) is already bigger than that. Dead end, take 4 back out.</li>
+<li><strong>Add 4.</strong> 3 remains, but the next digit (5) is already bigger than that. Dead end, take 4 back out.</li>
+<li><strong>Add 5.</strong> 2 remains, but the next digit (6) is already bigger than that. Dead end, take 5 back out.</li>
+<li><strong>Add 6.</strong> 1 remains, but the next digit (7) is already bigger than that. Dead end, take 6 back out.</li>
+<li><strong>Add 7.</strong> 0 remains, but the next digit (8) is already bigger than that. Dead end, take 7 back out.</li>
+<li><strong>Search finished.</strong> Only one set works: [1, 2, 4].</li></ol>
+<p>Previous: <a href="/p/letter-combinations-of-a-phone-number">Letter Combinations of a Phone Number</a>. Next: <a href="/p/n-th-tribonacci-number">N-th Tribonacci Number</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Path Sum III (LeetCode 437) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/path-sum-iii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Path Sum III (LeetCode 437) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/path-sum-iii">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Path Sum III (LeetCode 437)","description":"Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…","url":"https://leet-visual-eosin.vercel.app/p/path-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Path Sum III","item":"https://leet-visual-eosin.vercel.app/p/path-sum-iii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Binary Tree · DFS</p>
+<h1>Path Sum III</h1>
+<p>LeetCode 437 · Medium · Binary Tree · DFS · Time O(n) · Space O(height)</p>
+<p>Count the downward paths whose values add up to the target. A path can start and end at any node.</p>
+<p>Example: <code>root = [10,5,-3,3,2,null,11,3,-2,null,1], target = 8</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a running total from the top down to here.</li><li>Did we have the total (now − target) earlier? Then the piece in between adds up to target.</li><li>Save this total for the nodes below. Remove it when going back up.</li></ol>
+<p><strong>Remember:</strong> Keep the running sum from the root. If an earlier point on this path had sum (current − target), the stretch between there and here adds up to the target.</p>
+<h2>Java solution</h2>
+<pre><code>private Map&lt;Long, Integer&gt; seen = new HashMap&lt;&gt;();
+
+public int pathSum(TreeNode root, int target) {
+    seen.put(0L, 1);
+    return dfs(root, 0L, target);
+}
+
+private int dfs(TreeNode node, long cur, int target) {
+    if (node == null) return 0;
+    cur += node.val;
+    int ans = seen.getOrDefault(cur - target, 0);
+    seen.put(cur, seen.getOrDefault(cur, 0) + 1);
+    ans += dfs(node.left, cur, target) + dfs(node.right, cur, target);
+    seen.put(cur, seen.get(cur) - 1);
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def pathSum(root, target):
+    seen = Counter({0: 1})
+    def dfs(node, cur):
+        if not node: return 0
+        cur += node.val
+        ans = seen[cur - target]
+        seen[cur] += 1
+        ans += dfs(node.left, cur) + dfs(node.right, cur)
+        seen[cur] -= 1
+        return ans
+    return dfs(root, 0)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Sums along the current path.</strong> <code>seen</code> holds the running sums of the nodes above us. It starts with 0, meaning &quot;before the root&quot;.</li>
+<li><strong>Node 10.</strong> Running sum is 10. Look for 10 − 8 = 2 in <code>seen</code>. Not there.</li>
+<li><strong>Node 5.</strong> Running sum is 15. Look for 15 − 8 = 7 in <code>seen</code>. Not there.</li>
+<li><strong>Node 3.</strong> Running sum is 18. Look for 18 − 8 = 10 in <code>seen</code>. It is there, so a path ending here adds to 8.</li>
+<li><strong>Node 3.</strong> Running sum is 21. Look for 21 − 8 = 13 in <code>seen</code>. Not there.</li>
+<li><strong>Node -2.</strong> Running sum is 16. Look for 16 − 8 = 8 in <code>seen</code>. Not there.</li>
+<li><strong>Node 2.</strong> Running sum is 17. Look for 17 − 8 = 9 in <code>seen</code>. Not there.</li>
+<li><strong>Node 1.</strong> Running sum is 18. Look for 18 − 8 = 10 in <code>seen</code>. It is there, so a path ending here adds to 8.</li>
+<li><strong>Node -3.</strong> Running sum is 7. Look for 7 − 8 = -1 in <code>seen</code>. Not there.</li>
+<li><strong>Node 11.</strong> Running sum is 18. Look for 18 − 8 = 10 in <code>seen</code>. It is there, so a path ending here adds to 8.</li>
+<li><strong>Paths counted.</strong> 3 paths add up to 8. On the way back up, each sum was removed from <code>seen</code> so it never leaked into another branch.</li></ol>
+<p>Previous: <a href="/p/count-good-nodes-in-binary-tree">Count Good Nodes in Binary Tree</a>. Next: <a href="/p/longest-zigzag-path-in-a-binary-tree">Longest ZigZag Path in a Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

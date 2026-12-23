@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Total Cost to Hire K Workers (LeetCode 2462) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Total Cost to Hire K Workers, animated step by step with Java and Python code. Hire k workers one at a time. Each time, look at the first c and last c…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/total-cost-to-hire-k-workers">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Total Cost to Hire K Workers (LeetCode 2462) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Total Cost to Hire K Workers, animated step by step with Java and Python code. Hire k workers one at a time. Each time, look at the first c and last c…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/total-cost-to-hire-k-workers">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Total Cost to Hire K Workers (LeetCode 2462)","description":"Total Cost to Hire K Workers, animated step by step with Java and Python code. Hire k workers one at a time. Each time, look at the first c and last c…","url":"https://leet-visual-eosin.vercel.app/p/total-cost-to-hire-k-workers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Total Cost to Hire K Workers","item":"https://leet-visual-eosin.vercel.app/p/total-cost-to-hire-k-workers"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Heap / Priority Queue</p>
+<h1>Total Cost to Hire K Workers</h1>
+<p>LeetCode 2462 · Medium · Heap / Priority Queue · Time O((k + c) log c) · Space O(c)</p>
+<p>Hire k workers one at a time. Each time, look at the first c and last c workers still waiting and take the cheapest (earliest index on a tie).</p>
+<p>Example: <code>costs = [17,12,10,2,7,2,11,20,8], k = 3, c = 4</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep two waiting rooms: front of the line and back of the line.</li><li>Fill each room up to c people.</li><li>Hire the cheapest of the two rooms. On a tie, take the front.</li></ol>
+<p><strong>Remember:</strong> Two min-heaps, one fed from each end of the line. After a hire, refill only the heap that lost a worker.</p>
+<h2>Java solution</h2>
+<pre><code>public long totalCost(int[] costs, int k, int c) {
+    int l = 0, r = costs.length - 1;
+    PriorityQueue&lt;Integer&gt; left = new PriorityQueue&lt;&gt;();
+    PriorityQueue&lt;Integer&gt; right = new PriorityQueue&lt;&gt;();
+    long total = 0;
+    for (int round = 0; round &lt; k; round++) {
+        while (left.size() &lt; c &amp;&amp; l &lt;= r) {
+            left.add(costs[l++]);
+        }
+        while (right.size() &lt; c &amp;&amp; l &lt;= r) {
+            right.add(costs[r--]);
+        }
+        int a = left.isEmpty() ? Integer.MAX_VALUE : left.peek();
+        int b = right.isEmpty() ? Integer.MAX_VALUE : right.peek();
+        if (a &lt;= b) total += left.poll();
+        else total += right.poll();
+    }
+    return total;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def totalCost(costs, k, c):
+    l, r = 0, len(costs) - 1
+    left, right = [], []
+    total = 0
+    for _ in range(k):
+        while len(left) &lt; c and l &lt;= r:
+            heappush(left, costs[l]); l += 1
+        while len(right) &lt; c and l &lt;= r:
+            heappush(right, costs[r]); r -= 1
+        a = left[0] if left else inf
+        b = right[0] if right else inf
+        if a &lt;= b: total += heappop(left)
+        else: total += heappop(right)
+    return total</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>A line of candidates.</strong> Only the first 4 and the last 4 are considered at any time.</li>
+<li><strong>Round 1: fill.</strong> Top up both heaps from the unclaimed middle of the line.</li>
+<li><strong>Round 1: hire.</strong> Left offers 2, right offers 2. Hire the left one for 2 (a tie goes to the left).</li>
+<li><strong>Round 2: fill.</strong> Top up both heaps from the unclaimed middle of the line.</li>
+<li><strong>Round 2: hire.</strong> Left offers 7, right offers 2. Hire the right one for 2.</li>
+<li><strong>Round 3: fill.</strong> Top up both heaps from the unclaimed middle of the line.</li>
+<li><strong>Round 3: hire.</strong> Left offers 7, right offers 8. Hire the left one for 7.</li>
+<li><strong>Total cost.</strong> Three hires cost 11.</li></ol>
+<p>Previous: <a href="/p/maximum-subsequence-score">Maximum Subsequence Score</a>. Next: <a href="/p/guess-number-higher-or-lower">Guess Number Higher or Lower</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

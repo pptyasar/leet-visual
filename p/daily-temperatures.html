@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Daily Temperatures (LeetCode 739) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Daily Temperatures, animated step by step with Java and Python code. For each day, how many days until a warmer one? Use 0 if it never gets warmer.">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/daily-temperatures">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Daily Temperatures (LeetCode 739) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Daily Temperatures, animated step by step with Java and Python code. For each day, how many days until a warmer one? Use 0 if it never gets warmer.">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/daily-temperatures">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Daily Temperatures (LeetCode 739)","description":"Daily Temperatures, animated step by step with Java and Python code. For each day, how many days until a warmer one? Use 0 if it never gets warmer.","url":"https://leet-visual-eosin.vercel.app/p/daily-temperatures","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Monotonic Stack","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Daily Temperatures","item":"https://leet-visual-eosin.vercel.app/p/daily-temperatures"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Monotonic Stack</p>
+<h1>Daily Temperatures</h1>
+<p>LeetCode 739 · Medium · Monotonic Stack · Time O(n) · Space O(n)</p>
+<p>For each day, how many days until a warmer one? Use 0 if it never gets warmer.</p>
+<p>Example: <code>temps = [73, 74, 75, 71, 69, 72, 76, 73]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a pile of days still waiting for a warmer day.</li><li>Today is warmer than the top of the pile? That day has its answer. Remove it.</li><li>Then today joins the pile and waits too.</li></ol>
+<p><strong>Remember:</strong> Keep a stack of days still waiting for warmth. A new day settles every cooler day on top of the stack in one go.</p>
+<h2>Java solution</h2>
+<pre><code>public int[] dailyTemperatures(int[] temps) {
+    int[] ans = new int[temps.length];
+    Stack&lt;Integer&gt; st = new Stack&lt;&gt;();
+    for (int i = 0; i &lt; temps.length; i++) {
+        while (!st.isEmpty() &amp;&amp; temps[st.peek()] &lt; temps[i]) {
+            int j = st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def dailyTemperatures(temps):
+    ans = [0] * len(temps)
+    st = []
+    for i, t in enumerate(temps):
+        while st and temps[st[-1]] &lt; t:
+            j = st.pop()
+            ans[j] = i - j
+        st.append(i)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Days waiting.</strong> The stack holds indexes of days that have not found a warmer day yet.</li>
+<li><strong>Day 0 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Day 0 is answered.</strong> 74 is warmer than day 0's 73. It waited 1 − 0 = 1 day.</li>
+<li><strong>Day 1 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Day 1 is answered.</strong> 75 is warmer than day 1's 74. It waited 2 − 1 = 1 day.</li>
+<li><strong>Day 2 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Day 3 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Day 4 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Day 4 is answered.</strong> 72 is warmer than day 4's 69. It waited 5 − 4 = 1 day.</li>
+<li><strong>Day 3 is answered.</strong> 72 is warmer than day 3's 71. It waited 5 − 3 = 2 days.</li>
+<li><strong>Day 5 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Day 5 is answered.</strong> 76 is warmer than day 5's 72. It waited 6 − 5 = 1 day.</li>
+<li><strong>Day 2 is answered.</strong> 76 is warmer than day 2's 75. It waited 6 − 2 = 4 days.</li>
+<li><strong>Day 6 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Day 7 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>
+<li><strong>Left over.</strong> Days still on the stack never see a warmer day. Their answer stays 0.</li></ol>
+<p>Previous: <a href="/p/minimum-number-of-arrows-to-burst-balloons">Minimum Number of Arrows to Burst Balloons</a>. Next: <a href="/p/online-stock-span">Online Stock Span</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

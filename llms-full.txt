@@ -1,0 +1,3187 @@
+# Leet 75, Step by Step
+
+> All 75 LeetCode 75 problems as animated, step-by-step walkthroughs. Plain-English explanations with Java and Python solutions. Free, no sign-up.
+
+Each lesson has a short plain-English explanation, a Java and a Python solution, time and space complexity, and a step-by-step run of an example. Add `#4` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.
+
+## Merge Strings Alternately (LeetCode 1768)
+
+Page: https://leet-visual-eosin.vercel.app/p/merge-strings-alternately
+Topic: Array / String. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
+
+Weave two words together, taking one letter from each in turn. Whatever is left of the longer word goes on the end.
+
+Example: `a = "abc", b = "pqrs"`
+
+1. Start with an empty answer and point at the first letter of both words.
+2. Take one letter from the first word, then one from the second. Move on.
+3. A word that runs out is simply skipped. Done when both are empty.
+
+Key idea: One index walks both words at once. Each word is only read while the index is still inside it.
+
+```java
+public String mergeAlternately(String a, String b) {
+    StringBuilder out = new StringBuilder();
+    int i = 0;
+    while (i < a.length() || i < b.length()) {
+        if (i < a.length()) out.append(a.charAt(i));
+        if (i < b.length()) out.append(b.charAt(i));
+        i++;
+    }
+    return out.toString();
+}
+```
+
+```python
+def mergeAlternately(a, b):
+    out = []
+    i = 0
+    while i < len(a) or i < len(b):
+        if i < len(a): out.append(a[i])
+        if i < len(b): out.append(b[i])
+        i += 1
+    return "".join(out)
+```
+
+## Greatest Common Divisor of Strings (LeetCode 1071)
+
+Page: https://leet-visual-eosin.vercel.app/p/greatest-common-divisor-of-strings
+Topic: Array / String. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
+
+Find the longest piece of text that, repeated some number of times, builds both strings exactly.
+
+Example: `s = "ABABAB", t = "ABAB"`
+
+1. Glue the words both ways round. If the results differ, no shared block exists.
+2. Otherwise find the biggest number that divides both lengths.
+3. Cut that many letters from the front. That is the block.
+
+Key idea: If a shared building block exists, then s + t and t + s are the same text. Its length is the gcd of the two lengths.
+
+```java
+public String gcdOfStrings(String s, String t) {
+    if (!(s + t).equals(t + s)) {
+        return "";
+    }
+    int g = gcd(s.length(), t.length());
+    return s.substring(0, g);
+}
+
+private int gcd(int a, int b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+```
+
+```python
+def gcdOfStrings(s, t):
+    if s + t != t + s:
+        return ""
+    g = gcd(len(s), len(t))
+    return s[:g]
+```
+
+## Kids With the Greatest Number of Candies (LeetCode 1431)
+
+Page: https://leet-visual-eosin.vercel.app/p/kids-with-the-greatest-number-of-candies
+Topic: Array / String. Difficulty: Easy. Time: O(n). Space: O(n).
+
+Each kid has some candies. For each kid, say whether giving them all the extra candies would put them in first place (ties count).
+
+Example: `candies = [2, 3, 5, 1, 3], extra = 3`
+
+1. Find who has the most candies now.
+2. Give each kid the extra candies in turn. Do they reach that number? Yes or no.
+
+Key idea: Find the current best once. Then each kid is a single comparison against it.
+
+```java
+public List<Boolean> kidsWithCandies(int[] candies, int extra) {
+    int best = 0;
+    for (int c : candies) best = Math.max(best, c);
+    List<Boolean> ans = new ArrayList<>();
+    for (int c : candies) ans.add(c + extra >= best);
+    return ans;
+}
+```
+
+```python
+def kidsWithCandies(candies, extra):
+    best = max(candies)
+    return [c + extra >= best for c in candies]
+```
+
+## Can Place Flowers (LeetCode 605)
+
+Page: https://leet-visual-eosin.vercel.app/p/can-place-flowers
+Topic: Array / String. Difficulty: Easy. Time: O(n). Space: O(1).
+
+A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next to each other. Can n more be planted?
+
+Example: `bed = [1, 0, 0, 0, 0, 1, 0, 0], n = 2`
+
+1. Walk along the flowerbed, one plot at a time.
+2. Plot empty, and nobody on either side? Plant here right away.
+3. Did we plant enough? Then the answer is yes.
+
+Key idea: Be greedy: plant at the first plot whose neighbours are both empty. Planting early never hurts later options.
+
+```java
+public boolean canPlaceFlowers(int[] bed, int n) {
+    for (int i = 0; i < bed.length; i++) {
+        boolean left = i == 0 || bed[i - 1] == 0;
+        boolean right = i == bed.length - 1 || bed[i + 1] == 0;
+        if (bed[i] == 0 && left && right) {
+            bed[i] = 1;
+            n--;
+        }
+    }
+    return n <= 0;
+}
+```
+
+```python
+def canPlaceFlowers(bed, n):
+    for i in range(len(bed)):
+        left = i == 0 or bed[i-1] == 0
+        right = i == len(bed)-1 or bed[i+1] == 0
+        if bed[i] == 0 and left and right:
+            bed[i] = 1
+            n -= 1
+    return n <= 0
+```
+
+## Reverse Vowels of a String (LeetCode 345)
+
+Page: https://leet-visual-eosin.vercel.app/p/reverse-vowels-of-a-string
+Topic: Array / String. Difficulty: Easy. Time: O(n). Space: O(n).
+
+Reverse only the vowels of a string. Every consonant stays exactly where it is.
+
+Example: `s = "leetcode"`
+
+1. Put one finger at each end of the word.
+2. Slide each finger inward until it sits on a vowel.
+3. Swap the two vowels, then carry on until the fingers meet.
+
+Key idea: Two pointers close in from the ends. Each skips consonants; when both rest on vowels, swap.
+
+```java
+public String reverseVowels(String str) {
+    char[] s = str.toCharArray(); String V = "aeiouAEIOU";
+    int l = 0, r = s.length - 1;
+    while (l < r) {
+        if (V.indexOf(s[l]) < 0) l++;
+        else if (V.indexOf(s[r]) < 0) r--;
+        else {
+            char tmp = s[l]; s[l] = s[r]; s[r] = tmp;
+            l++; r--;
+        }
+    }
+    return new String(s);
+}
+```
+
+```python
+def reverseVowels(s):
+    s = list(s); V = set("aeiouAEIOU")
+    l, r = 0, len(s) - 1
+    while l < r:
+        if s[l] not in V: l += 1
+        elif s[r] not in V: r -= 1
+        else:
+            s[l], s[r] = s[r], s[l]
+            l += 1; r -= 1
+    return "".join(s)
+```
+
+## Reverse Words in a String (LeetCode 151)
+
+Page: https://leet-visual-eosin.vercel.app/p/reverse-words-in-a-string
+Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(n).
+
+Put the words of a sentence in reverse order, with exactly one space between them and none at the ends.
+
+Example: `s = "  the sky  is blue "`
+
+1. Break the sentence into words. Extra spaces disappear.
+2. Flip the order of the words.
+3. Join them again with one space between.
+
+Key idea: Splitting on whitespace throws the messy spaces away. What is left is a plain list to reverse.
+
+```java
+public String reverseWords(String s) {
+    String[] words = s.trim().split("\\s+");
+    Collections.reverse(Arrays.asList(words));
+    return String.join(" ", words);
+}
+```
+
+```python
+def reverseWords(s):
+    words = s.split()
+    words.reverse()
+    return " ".join(words)
+```
+
+## Product of Array Except Self (LeetCode 238)
+
+Page: https://leet-visual-eosin.vercel.app/p/product-of-array-except-self
+Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(1) extra.
+
+For each position, give the product of every other number in the array. No division allowed.
+
+Example: `nums = [1, 2, 3, 4]`
+
+1. Walk left to right. Write down the product of everything before you.
+2. Walk right to left. Multiply in the product of everything after you.
+3. Before × after = everything except yourself.
+
+Key idea: The answer at i is (product of everything left of i) × (product of everything right of i). Sweep once each way.
+
+```java
+public int[] productExceptSelf(int[] nums) {
+    int n = nums.length; int[] ans = new int[n];
+    int pre = 1;
+    for (int i = 0; i < n; i++) {
+        ans[i] = pre;
+        pre *= nums[i];
+    }
+    int suf = 1;
+    for (int i = n - 1; i >= 0; i--) {
+        ans[i] *= suf;
+        suf *= nums[i];
+    }
+    return ans;
+}
+```
+
+```python
+def productExceptSelf(nums):
+    n = len(nums); ans = [1] * n
+    pre = 1
+    for i in range(n):
+        ans[i] = pre
+        pre *= nums[i]
+    suf = 1
+    for i in range(n - 1, -1, -1):
+        ans[i] *= suf
+        suf *= nums[i]
+    return ans
+```
+
+## Increasing Triplet Subsequence (LeetCode 334)
+
+Page: https://leet-visual-eosin.vercel.app/p/increasing-triplet-subsequence
+Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Is there any i < j < k with nums[i] < nums[j] < nums[k]? The three need not be next to each other.
+
+Example: `nums = [2, 1, 5, 0, 4, 6]`
+
+1. Keep two numbers: the smallest seen, and a "second" that beats a smaller one.
+2. Each new number tries to lower one of those two.
+3. If it is bigger than both, you have three rising numbers.
+
+Key idea: Remember the smallest value seen, and the smallest value that had something smaller before it. Anything bigger than both ends the search.
+
+```java
+public boolean increasingTriplet(int[] nums) {
+    int first = Integer.MAX_VALUE, second = Integer.MAX_VALUE;
+    for (int x : nums) {
+        if (x <= first) first = x;
+        else if (x <= second) second = x;
+        else return true;
+    }
+    return false;
+}
+```
+
+```python
+def increasingTriplet(nums):
+    first = second = inf
+    for x in nums:
+        if x <= first: first = x
+        elif x <= second: second = x
+        else: return True
+    return False
+```
+
+## String Compression (LeetCode 443)
+
+Page: https://leet-visual-eosin.vercel.app/p/string-compression
+Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Compress runs of repeated characters in place: write the character, then the run length if it is more than 1. Return the new length.
+
+Example: `chars = ["a","a","b","b","c","c","c"]`
+
+1. Count how many times the same letter repeats in a row.
+2. Write the letter, then the count if it is more than 1.
+3. Jump to the next letter. The write position is the new length.
+
+Key idea: A read pointer measures each run; a write pointer lays down the compressed form behind it. The writer can never overtake the reader.
+
+```java
+public int compress(char[] chars) {
+    int w = 0, i = 0;
+    while (i < chars.length) {
+        int j = i;
+        while (j < chars.length && chars[j] == chars[i]) {
+            j++;
+        }
+        chars[w++] = chars[i];
+        if (j - i > 1) {
+            for (char d : String.valueOf(j - i).toCharArray()) {
+                chars[w++] = d;
+            }
+        }
+        i = j;
+    }
+    return w;
+}
+```
+
+```python
+def compress(chars):
+    w = i = 0
+    while i < len(chars):
+        j = i
+        while j < len(chars) and chars[j] == chars[i]:
+            j += 1
+        chars[w] = chars[i]; w += 1
+        if j - i > 1:
+            for d in str(j - i):
+                chars[w] = d; w += 1
+        i = j
+    return w
+```
+
+## Move Zeroes (LeetCode 283)
+
+Page: https://leet-visual-eosin.vercel.app/p/move-zeroes
+Topic: Two Pointers. Difficulty: Easy. Time: O(n). Space: O(1).
+
+Shift every 0 to the end of the array in place, keeping the other numbers in their original order.
+
+Example: `nums = [0, 1, 0, 3, 12]`
+
+1. Remember the first free spot, starting at the front.
+2. Every time you meet a non-zero, swap it into the free spot.
+3. Move the free spot along. Zeros drift to the back by themselves.
+
+Key idea: `w` marks the next slot for a non-zero. Every non-zero the reader finds is swapped into that slot.
+
+```java
+public void moveZeroes(int[] nums) {
+    int w = 0;
+    for (int r = 0; r < nums.length; r++) {
+        if (nums[r] != 0) {
+            int tmp = nums[w]; nums[w] = nums[r]; nums[r] = tmp;
+            w++;
+        }
+    }
+}
+```
+
+```python
+def moveZeroes(nums):
+    w = 0
+    for r in range(len(nums)):
+        if nums[r] != 0:
+            nums[w], nums[r] = nums[r], nums[w]
+            w += 1
+```
+
+## Is Subsequence (LeetCode 392)
+
+Page: https://leet-visual-eosin.vercel.app/p/is-subsequence
+Topic: Two Pointers. Difficulty: Easy. Time: O(m). Space: O(1).
+
+Can s be made from t by deleting some letters of t without reordering the rest?
+
+Example: `s = "abc", t = "ahbgdc"`
+
+1. Look at the first letter you need to find.
+2. Read the long word. Each time you see that letter, tick it off and want the next one.
+3. All letters ticked off? Yes.
+
+Key idea: Walk t once. Each time its letter matches the next letter needed from s, tick that one off.
+
+```java
+public boolean isSubsequence(String s, String t) {
+    int i = 0;
+    for (char ch : t.toCharArray()) {
+        if (i < s.length() && s.charAt(i) == ch) {
+            i++;
+        }
+    }
+    return i == s.length();
+}
+```
+
+```python
+def isSubsequence(s, t):
+    i = 0
+    for ch in t:
+        if i < len(s) and s[i] == ch:
+            i += 1
+    return i == len(s)
+```
+
+## Container With Most Water (LeetCode 11)
+
+Page: https://leet-visual-eosin.vercel.app/p/container-with-most-water
+Topic: Two Pointers. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Pick two vertical lines to form a container with the x-axis. Find the most water any pair can hold.
+
+Example: `height = [1, 8, 6, 2, 5, 4, 8, 3, 7]`
+
+1. Start with the two walls that are furthest apart.
+2. Water held = distance × the shorter wall. Remember the best.
+3. Move the shorter wall inward. It is the one holding you back.
+
+Key idea: Start as wide as possible. The shorter wall caps the water, so moving the taller wall can only make things worse. Always move the shorter one.
+
+```java
+public int maxArea(int[] h) {
+    int l = 0, r = h.length - 1;
+    int best = 0;
+    while (l < r) {
+        best = Math.max(best, (r - l) * Math.min(h[l], h[r]));
+        if (h[l] < h[r]) l++;
+        else r--;
+    }
+    return best;
+}
+```
+
+```python
+def maxArea(h):
+    l, r = 0, len(h) - 1
+    best = 0
+    while l < r:
+        best = max(best, (r - l) * min(h[l], h[r]))
+        if h[l] < h[r]: l += 1
+        else: r -= 1
+    return best
+```
+
+## Max Number of K-Sum Pairs (LeetCode 1679)
+
+Page: https://leet-visual-eosin.vercel.app/p/max-number-of-k-sum-pairs
+Topic: Two Pointers. Difficulty: Medium. Time: O(n log n). Space: O(1).
+
+In one move, remove two numbers that add up to k. How many moves can be made?
+
+Example: `nums = [3, 1, 3, 4, 3], k = 6`
+
+1. Sort the numbers. Put a finger on the smallest and one on the biggest.
+2. Add them. If the sum is k, that is a pair: count it.
+3. Too small? Move the left finger. Too big? Move the right one.
+
+Key idea: After sorting, a sum that is too small needs a bigger left number, and a sum that is too big needs a smaller right number.
+
+```java
+public int maxOperations(int[] nums, int k) {
+    Arrays.sort(nums);
+    int l = 0, r = nums.length - 1;
+    int ops = 0;
+    while (l < r) {
+        int s = nums[l] + nums[r];
+        if (s == k) {
+            ops++; l++; r--;
+        } else if (s < k) l++;
+        else r--;
+    }
+    return ops;
+}
+```
+
+```python
+def maxOperations(nums, k):
+    nums.sort()
+    l, r = 0, len(nums) - 1
+    ops = 0
+    while l < r:
+        s = nums[l] + nums[r]
+        if s == k:
+            ops += 1; l += 1; r -= 1
+        elif s < k: l += 1
+        else: r -= 1
+    return ops
+```
+
+## Maximum Average Subarray I (LeetCode 643)
+
+Page: https://leet-visual-eosin.vercel.app/p/maximum-average-subarray-i
+Topic: Sliding Window. Difficulty: Easy. Time: O(n). Space: O(1).
+
+Among all runs of exactly k neighbouring numbers, find the highest average.
+
+Example: `nums = [1, 12, -5, -6, 50, 3], k = 4`
+
+1. Add up the first k numbers.
+2. Slide one step: add the new number, take away the old one. Keep the best sum.
+3. Divide the best sum by k at the very end.
+
+Key idea: Sliding the window by one changes the sum by exactly two numbers: one enters, one leaves.
+
+```java
+public double findMaxAverage(int[] nums, int k) {
+    int cur = 0;
+    for (int i = 0; i < k; i++) cur += nums[i];
+    int best = cur;
+    for (int r = k; r < nums.length; r++) {
+        cur += nums[r] - nums[r - k];
+        best = Math.max(best, cur);
+    }
+    return (double) best / k;
+}
+```
+
+```python
+def findMaxAverage(nums, k):
+    cur = sum(nums[:k])
+    best = cur
+    for r in range(k, len(nums)):
+        cur += nums[r] - nums[r - k]
+        best = max(best, cur)
+    return best / k
+```
+
+## Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)
+
+Page: https://leet-visual-eosin.vercel.app/p/maximum-number-of-vowels-in-a-substring-of-given-length
+Topic: Sliding Window. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Find the largest number of vowels in any substring of length k.
+
+Example: `s = "abciiidef", k = 3`
+
+1. Count the vowels in the first k letters.
+2. Slide one step: a vowel comes in, +1. A vowel goes out, −1.
+3. Remember the highest count.
+
+Key idea: Keep a running vowel count. Add one if the entering letter is a vowel, subtract one if the leaving letter was.
+
+```java
+public int maxVowels(String s, int k) {
+    String V = "aeiou";
+    int cur = 0;
+    for (int i = 0; i < k; i++) if (V.indexOf(s.charAt(i)) >= 0) cur++;
+    int best = cur;
+    for (int r = k; r < s.length(); r++) {
+        if (V.indexOf(s.charAt(r)) >= 0) cur++;
+        if (V.indexOf(s.charAt(r - k)) >= 0) cur--;
+        best = Math.max(best, cur);
+    }
+    return best;
+}
+```
+
+```python
+def maxVowels(s, k):
+    V = set("aeiou")
+    cur = sum(c in V for c in s[:k])
+    best = cur
+    for r in range(k, len(s)):
+        cur += (s[r] in V) - (s[r - k] in V)
+        best = max(best, cur)
+    return best
+```
+
+## Max Consecutive Ones III (LeetCode 1004)
+
+Page: https://leet-visual-eosin.vercel.app/p/max-consecutive-ones-iii
+Topic: Sliding Window. Difficulty: Medium. Time: O(n). Space: O(1).
+
+You may flip at most k zeros to ones. What is the longest run of ones you can end up with?
+
+Example: `nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2`
+
+1. Stretch the window to the right and count the zeros inside.
+2. Too many zeros? Pull the left side in until it is fine again.
+3. Remember the longest window. Its zeros are the ones you flip.
+
+Key idea: Rephrase it: find the longest window that contains at most k zeros.
+
+```java
+public int longestOnes(int[] nums, int k) {
+    int l = 0, zeros = 0, best = 0;
+    for (int r = 0; r < nums.length; r++) {
+        if (nums[r] == 0) zeros++;
+        while (zeros > k) {
+            if (nums[l] == 0) zeros--;
+            l++;
+        }
+        best = Math.max(best, r - l + 1);
+    }
+    return best;
+}
+```
+
+```python
+def longestOnes(nums, k):
+    l = zeros = best = 0
+    for r in range(len(nums)):
+        zeros += nums[r] == 0
+        while zeros > k:
+            zeros -= nums[l] == 0
+            l += 1
+        best = max(best, r - l + 1)
+    return best
+```
+
+## Longest Subarray of 1's After Deleting One Element (LeetCode 1493)
+
+Page: https://leet-visual-eosin.vercel.app/p/longest-subarray-of-1s-after-deleting-one-element
+Topic: Sliding Window. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Delete exactly one element. What is the longest run of ones left behind?
+
+Example: `nums = [0,1,1,1,0,1,1,0,1]`
+
+1. Stretch the window to the right and count the zeros inside.
+2. Two zeros? Pull the left side in until only one is left.
+3. Longest window, minus the one item you delete.
+
+Key idea: Find the longest window with at most one zero. The deleted element is that zero (or one of the ones), so the answer is the window size minus 1.
+
+```java
+public int longestSubarray(int[] nums) {
+    int l = 0, zeros = 0, best = 0;
+    for (int r = 0; r < nums.length; r++) {
+        if (nums[r] == 0) zeros++;
+        while (zeros > 1) {
+            if (nums[l] == 0) zeros--;
+            l++;
+        }
+        best = Math.max(best, r - l);
+    }
+    return best;
+}
+```
+
+```python
+def longestSubarray(nums):
+    l = zeros = best = 0
+    for r in range(len(nums)):
+        zeros += nums[r] == 0
+        while zeros > 1:
+            zeros -= nums[l] == 0
+            l += 1
+        best = max(best, r - l)
+    return best
+```
+
+## Find the Highest Altitude (LeetCode 1732)
+
+Page: https://leet-visual-eosin.vercel.app/p/find-the-highest-altitude
+Topic: Prefix Sum. Difficulty: Easy. Time: O(n). Space: O(1).
+
+A biker starts at altitude 0. Each number is the climb (or drop) to the next point. What is the highest point reached?
+
+Example: `gain = [-5, 1, 5, 0, -7]`
+
+1. Start at height 0.
+2. Add each climb or drop to your height.
+3. Remember the highest point you reached.
+
+Key idea: The altitude at any point is the running total of the gains so far. Track the largest total seen.
+
+```java
+public int largestAltitude(int[] gain) {
+    int alt = 0, best = 0;
+    for (int g : gain) {
+        alt += g;
+        best = Math.max(best, alt);
+    }
+    return best;
+}
+```
+
+```python
+def largestAltitude(gain):
+    alt = best = 0
+    for g in gain:
+        alt += g
+        best = max(best, alt)
+    return best
+```
+
+## Find Pivot Index (LeetCode 724)
+
+Page: https://leet-visual-eosin.vercel.app/p/find-pivot-index
+Topic: Prefix Sum. Difficulty: Easy. Time: O(n). Space: O(1).
+
+Find the leftmost index where the numbers before it and the numbers after it add up to the same total.
+
+Example: `nums = [1, 7, 3, 6, 5, 6]`
+
+1. Add up everything once.
+2. At each number: right side = total − left side − this number. Are left and right equal?
+3. If not, add this number to the left side and step on.
+
+Key idea: Know the grand total. Then the right side is just total − left − the number itself, with no second loop.
+
+```java
+public int pivotIndex(int[] nums) {
+    int total = 0;
+    for (int x : nums) total += x;
+    int left = 0;
+    for (int i = 0; i < nums.length; i++) {
+        if (left == total - left - nums[i]) {
+            return i;
+        }
+        left += nums[i];
+    }
+    return -1;
+}
+```
+
+```python
+def pivotIndex(nums):
+    total = sum(nums)
+    left = 0
+    for i, x in enumerate(nums):
+        if left == total - left - x:
+            return i
+        left += x
+    return -1
+```
+
+## Find the Difference of Two Arrays (LeetCode 2215)
+
+Page: https://leet-visual-eosin.vercel.app/p/find-the-difference-of-two-arrays
+Topic: Hash Map / Set. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
+
+Give two lists: the distinct numbers found only in the first array, and the distinct numbers found only in the second.
+
+Example: `a = [1, 2, 3], b = [2, 4, 6]`
+
+1. Turn both lists into sets, so checking "is it there?" is instant.
+2. Keep only what the other set does not have. Do it both ways.
+
+Key idea: A set answers "is this number in there?" in one step, and it removes duplicates for free.
+
+```java
+public List<List<Integer>> findDifference(int[] a, int[] b) {
+    Set<Integer> A = new HashSet<>(), B = new HashSet<>();
+    for (int x : a) A.add(x);
+    for (int x : b) B.add(x);
+    List<Integer> onlyA = new ArrayList<>(A); onlyA.removeAll(B);
+    List<Integer> onlyB = new ArrayList<>(B); onlyB.removeAll(A);
+    return List.of(onlyA, onlyB);
+}
+```
+
+```python
+def findDifference(a, b):
+    A, B = set(a), set(b)
+    return [list(A - B), list(B - A)]
+```
+
+## Unique Number of Occurrences (LeetCode 1207)
+
+Page: https://leet-visual-eosin.vercel.app/p/unique-number-of-occurrences
+Topic: Hash Map / Set. Difficulty: Easy. Time: O(n). Space: O(n).
+
+Count how often each value appears. Is every count different from every other count?
+
+Example: `arr = [1, 2, 2, 1, 1, 3]`
+
+1. Count how often each number appears.
+2. Go through the counts. Have we seen this count before?
+3. No repeats means every count is unique.
+
+Key idea: Two layers of hashing: a map to count values, then a set to spot a repeated count.
+
+```java
+public boolean uniqueOccurrences(int[] arr) {
+    Map<Integer, Integer> count = new HashMap<>();
+    for (int x : arr) count.put(x, count.getOrDefault(x, 0) + 1);
+    Set<Integer> seen = new HashSet<>();
+    for (int c : count.values()) {
+        if (seen.contains(c)) return false;
+        seen.add(c);
+    }
+    return true;
+}
+```
+
+```python
+def uniqueOccurrences(arr):
+    count = Counter(arr)
+    seen = set()
+    for c in count.values():
+        if c in seen: return False
+        seen.add(c)
+    return True
+```
+
+## Determine if Two Strings Are Close (LeetCode 1657)
+
+Page: https://leet-visual-eosin.vercel.app/p/determine-if-two-strings-are-close
+Topic: Hash Map / Set. Difficulty: Medium. Time: O(n). Space: O(1).
+
+You may swap any two letters, or trade every copy of one letter with every copy of another. Can one string become the other?
+
+Example: `a = "cabbba", b = "abbccc"`
+
+1. Count the letters in both words.
+2. Both must use the same set of letters.
+3. Sort the counts. They must match too.
+
+Key idea: Swapping means order is irrelevant. Trading means counts can be re-assigned between letters. So compare the letter sets and the sorted counts.
+
+```java
+public boolean closeStrings(String a, String b) {
+    int[] ca = new int[26], cb = new int[26];
+    for (char c : a.toCharArray()) ca[c - 'a']++;
+    for (char c : b.toCharArray()) cb[c - 'a']++;
+    for (int i = 0; i < 26; i++) {
+        if ((ca[i] == 0) != (cb[i] == 0)) {
+            return false;
+        }
+    }
+    Arrays.sort(ca); Arrays.sort(cb);
+    return Arrays.equals(ca, cb);
+}
+```
+
+```python
+def closeStrings(a, b):
+    ca, cb = Counter(a), Counter(b)
+    if set(ca) != set(cb):
+        return False
+    return sorted(ca.values()) == sorted(cb.values())
+```
+
+## Equal Row and Column Pairs (LeetCode 2352)
+
+Page: https://leet-visual-eosin.vercel.app/p/equal-row-and-column-pairs
+Topic: Hash Map / Set. Difficulty: Medium. Time: O(n²). Space: O(n²).
+
+Count the (row, column) pairs of a square grid that hold the same numbers in the same order.
+
+Example: `grid = [[3,2,1],[1,7,6],[2,7,7]]`
+
+1. Save every row in a lookup table.
+2. Read each column top to bottom and look it up in the table.
+3. Add up the matches.
+
+Key idea: Store every row in a map as a whole tuple. Then each column is one lookup.
+
+```java
+public int equalPairs(int[][] grid) {
+    int n = grid.length;
+    Map<String, Integer> rows = new HashMap<>();
+    for (int[] r : grid) {
+        String key = Arrays.toString(r);
+        rows.put(key, rows.getOrDefault(key, 0) + 1);
+    }
+    int ans = 0;
+    for (int c = 0; c < n; c++) {
+        int[] col = new int[n];
+        for (int r = 0; r < n; r++) col[r] = grid[r][c];
+        ans += rows.getOrDefault(Arrays.toString(col), 0);
+    }
+    return ans;
+}
+```
+
+```python
+def equalPairs(grid):
+    rows = Counter(tuple(r) for r in grid)
+    ans = 0
+    for col in zip(*grid):
+        ans += rows[col]
+    return ans
+```
+
+## Removing Stars From a String (LeetCode 2390)
+
+Page: https://leet-visual-eosin.vercel.app/p/removing-stars-from-a-string
+Topic: Stack. Difficulty: Medium. Time: O(n). Space: O(n).
+
+Each star deletes itself and the closest surviving letter to its left. What text is left?
+
+Example: `s = "leet**cod*e"`
+
+1. Keep a pile of letters.
+2. A letter goes on top of the pile. A star removes the top one.
+3. What is left in the pile is the answer.
+
+Key idea: "The closest letter to the left" is whatever was added most recently. That is exactly the top of a stack.
+
+```java
+public String removeStars(String s) {
+    StringBuilder st = new StringBuilder();
+    for (char ch : s.toCharArray()) {
+        if (ch == '*') st.deleteCharAt(st.length() - 1);
+        else st.append(ch);
+    }
+    return st.toString();
+}
+```
+
+```python
+def removeStars(s):
+    st = []
+    for ch in s:
+        if ch == "*": st.pop()
+        else: st.append(ch)
+    return "".join(st)
+```
+
+## Asteroid Collision (LeetCode 735)
+
+Page: https://leet-visual-eosin.vercel.app/p/asteroid-collision
+Topic: Stack. Difficulty: Medium. Time: O(n). Space: O(n).
+
+Positive asteroids fly right, negative fly left, all at the same speed. When two meet, the smaller one explodes (both, if equal). What remains?
+
+Example: `asteroids = [8, -8, 5, 10, -12, 3]`
+
+1. Keep a pile of asteroids that are still alive.
+2. A left-flyer meets the top of the pile. The smaller one explodes.
+3. If it survives everything in its way, it joins the pile.
+
+Key idea: Only a right-mover followed by a left-mover can collide. The stack keeps the survivors, and its top is always the next thing a left-mover will hit.
+
+```java
+public int[] asteroidCollision(int[] asteroids) {
+    Stack<Integer> st = new Stack<>();
+    for (int a : asteroids) {
+        boolean alive = true;
+        while (alive && a < 0 && !st.isEmpty() && st.peek() > 0) {
+            if (st.peek() < -a) st.pop();
+            else if (st.peek() == -a) { st.pop(); alive = false; }
+            else alive = false;
+        }
+        if (alive) st.push(a);
+    }
+    int[] ans = new int[st.size()];
+    for (int i = 0; i < ans.length; i++) ans[i] = st.get(i);
+    return ans;
+}
+```
+
+```python
+def asteroidCollision(asteroids):
+    st = []
+    for a in asteroids:
+        alive = True
+        while alive and a < 0 and st and st[-1] > 0:
+            if st[-1] < -a: st.pop()
+            elif st[-1] == -a: st.pop(); alive = False
+            else: alive = False
+        if alive: st.append(a)
+    return st
+```
+
+## Decode String (LeetCode 394)
+
+Page: https://leet-visual-eosin.vercel.app/p/decode-string
+Topic: Stack. Difficulty: Medium. Time: O(output). Space: O(output).
+
+In the pattern k[text], the text inside the brackets repeats k times. Brackets can be nested. Expand the whole string.
+
+Example: `s = "3[a2[c]]"`
+
+1. Read the number: that is how many times to repeat.
+2. At "[" put your current text aside and start fresh.
+3. At "]" repeat what you just built and stick it onto the text you put aside.
+
+Key idea: An opening bracket means "pause what I was building". Push it on a stack, build the inner part, then pop and attach on the closing bracket.
+
+```java
+public String decodeString(String s) {
+    Stack<String> texts = new Stack<>();
+    Stack<Integer> counts = new Stack<>();
+    String cur = "";
+    int k = 0;
+    for (char ch : s.toCharArray()) {
+        if (Character.isDigit(ch)) k = k * 10 + (ch - '0');
+        else if (ch == '[') {
+            texts.push(cur); counts.push(k);
+            cur = ""; k = 0;
+        } else if (ch == ']') {
+            cur = texts.pop() + cur.repeat(counts.pop());
+        } else cur += ch;
+    }
+    return cur;
+}
+```
+
+```python
+def decodeString(s):
+    st = []; cur = ""; k = 0
+    for ch in s:
+        if ch.isdigit(): k = k * 10 + int(ch)
+        elif ch == "[":
+            st.append((cur, k)); cur = ""; k = 0
+        elif ch == "]":
+            prev, n = st.pop()
+            cur = prev + cur * n
+        else: cur += ch
+    return cur
+```
+
+## Number of Recent Calls (LeetCode 933)
+
+Page: https://leet-visual-eosin.vercel.app/p/number-of-recent-calls
+Topic: Queue. Difficulty: Easy. Time: O(1) amortised. Space: O(window).
+
+Requests arrive at increasing times. For each new one, report how many requests happened in the last 3000 ms, including it.
+
+Example: `ping(1), ping(100), ping(3001), ping(3002)`
+
+1. New call? Put it at the back of the line.
+2. Remove calls from the front that are too old.
+3. Count who is still in the line.
+
+Key idea: Times only go up, so old requests expire from the front in the same order they arrived. That is a queue.
+
+```java
+class RecentCounter {
+    private Deque<Integer> q = new ArrayDeque<>();
+
+    public int ping(int t) {
+        q.addLast(t);
+        while (q.peekFirst() < t - 3000) {
+            q.pollFirst();
+        }
+        return q.size();
+    }
+}
+```
+
+```python
+class RecentCounter:
+    def __init__(self):
+        self.q = deque()
+    def ping(self, t):
+        self.q.append(t)
+        while self.q[0] < t - 3000:
+            self.q.popleft()
+        return len(self.q)
+```
+
+## Dota2 Senate (LeetCode 649)
+
+Page: https://leet-visual-eosin.vercel.app/p/dota2-senate
+Topic: Queue. Difficulty: Medium. Time: O(n). Space: O(n).
+
+Senators vote in order, round after round. On their turn a senator can ban one opponent for good. Which party is left standing?
+
+Example: `senate = "RDDR"`
+
+1. Each party lines up by seat number.
+2. The first person of each line faces the other.
+3. Lower seat acts first and bans the other, then goes to the back of the line.
+
+Key idea: The best move is always to ban the next opponent due to act. Two queues of positions make "next" easy: the lower index acts first and rejoins the line for the next round.
+
+```java
+public String predictPartyVictory(String senate) {
+    int n = senate.length();
+    Deque<Integer> R = new ArrayDeque<>(), D = new ArrayDeque<>();
+    for (int i = 0; i < n; i++) {
+        if (senate.charAt(i) == 'R') R.add(i);
+        else D.add(i);
+    }
+    while (!R.isEmpty() && !D.isEmpty()) {
+        int r = R.poll(), d = D.poll();
+        if (r < d) R.add(r + n);
+        else D.add(d + n);
+    }
+    return R.isEmpty() ? "Dire" : "Radiant";
+}
+```
+
+```python
+def predictPartyVictory(senate):
+    n = len(senate)
+    R = deque(i for i, c in enumerate(senate) if c == "R")
+    D = deque(i for i, c in enumerate(senate) if c == "D")
+    while R and D:
+        r, d = R.popleft(), D.popleft()
+        if r < d: R.append(r + n)
+        else: D.append(d + n)
+    return "Radiant" if R else "Dire"
+```
+
+## Delete the Middle Node of a Linked List (LeetCode 2095)
+
+Page: https://leet-visual-eosin.vercel.app/p/delete-the-middle-node-of-a-linked-list
+Topic: Linked List. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Remove the middle node of a linked list (index ⌊n / 2⌋, counting from 0).
+
+Example: `head = 1 → 3 → 4 → 7 → 1 → 2 → 6`
+
+1. Send out two walkers. One is twice as fast.
+2. When the fast one reaches the end, the slow one is just before the middle.
+3. Link past the middle node. Gone.
+
+Key idea: A fast pointer moving two steps reaches the end when a slow pointer is halfway. Give fast a head start so slow stops one node before the middle.
+
+```java
+public ListNode deleteMiddle(ListNode head) {
+    if (head.next == null) return null;
+    ListNode slow = head, fast = head.next.next;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    slow.next = slow.next.next;
+    return head;
+}
+```
+
+```python
+def deleteMiddle(head):
+    if not head.next: return None
+    slow, fast = head, head.next.next
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    slow.next = slow.next.next
+    return head
+```
+
+## Odd Even Linked List (LeetCode 328)
+
+Page: https://leet-visual-eosin.vercel.app/p/odd-even-linked-list
+Topic: Linked List. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Regroup a linked list so the 1st, 3rd, 5th… nodes come first, followed by the 2nd, 4th, 6th…, each group in its original order.
+
+Example: `head = 1 → 2 → 3 → 4 → 5`
+
+1. Start two chains: odd positions and even positions.
+2. Each chain skips over one node to grab its next one.
+3. Hook the even chain onto the end of the odd chain.
+
+Key idea: Unzip the list into two chains by letting each node skip over its neighbour, then hook the even chain onto the end of the odd chain.
+
+```java
+public ListNode oddEvenList(ListNode head) {
+    if (head == null) return head;
+    ListNode odd = head, even = head.next;
+    ListNode evenHead = even;
+    while (even != null && even.next != null) {
+        odd.next = even.next; odd = odd.next;
+        even.next = odd.next; even = even.next;
+    }
+    odd.next = evenHead;
+    return head;
+}
+```
+
+```python
+def oddEvenList(head):
+    if not head: return head
+    odd, even = head, head.next
+    even_head = even
+    while even and even.next:
+        odd.next = even.next; odd = odd.next
+        even.next = odd.next; even = even.next
+    odd.next = even_head
+    return head
+```
+
+## Reverse Linked List (LeetCode 206)
+
+Page: https://leet-visual-eosin.vercel.app/p/reverse-linked-list
+Topic: Linked List. Difficulty: Easy. Time: O(n). Space: O(1).
+
+Reverse a singly linked list and return its new head.
+
+Example: `head = 1 → 2 → 3 → 4 → 5`
+
+1. Stand on the first node. Nothing is behind you yet.
+2. Remember the next node so you do not lose it.
+3. Turn the arrow to point backward, then step forward.
+
+Key idea: Turn one arrow around at a time. Before breaking a link, save where it pointed so the rest of the list is not lost.
+
+```java
+public ListNode reverseList(ListNode head) {
+    ListNode prev = null, cur = head;
+    while (cur != null) {
+        ListNode nxt = cur.next;
+        cur.next = prev;
+        prev = cur; cur = nxt;
+    }
+    return prev;
+}
+```
+
+```python
+def reverseList(head):
+    prev, cur = None, head
+    while cur:
+        nxt = cur.next
+        cur.next = prev
+        prev, cur = cur, nxt
+    return prev
+```
+
+## Maximum Twin Sum of a Linked List (LeetCode 2130)
+
+Page: https://leet-visual-eosin.vercel.app/p/maximum-twin-sum-of-a-linked-list
+Topic: Linked List. Difficulty: Medium. Time: O(n). Space: O(1).
+
+In an even-length list, node i is paired with node n − 1 − i. Find the largest sum of any such pair.
+
+Example: `head = 1 → 4 → 2 → 6 → 3 → 5`
+
+1. Find the middle with a slow and a fast walker.
+2. Reverse the second half.
+3. Walk both halves together, add each pair, keep the biggest.
+
+Key idea: Three familiar moves in a row: find the middle with slow/fast, reverse the second half, then walk both halves together.
+
+```java
+public int pairSum(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next; fast = fast.next.next;
+    }
+    ListNode prev = null;
+    while (slow != null) {
+        ListNode nxt = slow.next; slow.next = prev;
+        prev = slow; slow = nxt;
+    }
+    int best = 0;
+    while (prev != null) {
+        best = Math.max(best, head.val + prev.val);
+        head = head.next; prev = prev.next;
+    }
+    return best;
+}
+```
+
+```python
+def pairSum(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next; fast = fast.next.next
+    prev = None
+    while slow:
+        slow.next, prev, slow = prev, slow, slow.next
+    best = 0
+    while prev:
+        best = max(best, head.val + prev.val)
+        head = head.next; prev = prev.next
+    return best
+```
+
+## Maximum Depth of Binary Tree (LeetCode 104)
+
+Page: https://leet-visual-eosin.vercel.app/p/maximum-depth-of-binary-tree
+Topic: Binary Tree · DFS. Difficulty: Easy. Time: O(n). Space: O(height).
+
+How many nodes are on the longest path from the root down to a leaf?
+
+Example: `root = [3, 9, 20, null, null, 15, 7]`
+
+1. An empty spot has depth 0.
+2. Ask the left child and the right child how deep they go.
+3. Take the bigger answer and add 1 for yourself.
+
+Key idea: A tree is as deep as its deeper child, plus one for itself. An empty tree has depth 0.
+
+```java
+public int maxDepth(TreeNode root) {
+    if (root == null) return 0;
+    int l = maxDepth(root.left);
+    int r = maxDepth(root.right);
+    return 1 + Math.max(l, r);
+}
+```
+
+```python
+def maxDepth(root):
+    if not root: return 0
+    l = maxDepth(root.left)
+    r = maxDepth(root.right)
+    return 1 + max(l, r)
+```
+
+## Leaf-Similar Trees (LeetCode 872)
+
+Page: https://leet-visual-eosin.vercel.app/p/leaf-similar-trees
+Topic: Binary Tree · DFS. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
+
+Read the leaves of each tree from left to right. Are the two sequences identical?
+
+Example: `root1 = [1,2,3,4,5], root2 = [7,4,8,null,null,5,3]`
+
+1. Walk the tree, left side first. No children? Write that value down.
+2. Do the same for the second tree.
+3. Compare the two lists.
+
+Key idea: A depth-first walk that goes left before right meets the leaves in left-to-right order. Collect them and compare.
+
+```java
+public boolean leafSimilar(TreeNode r1, TreeNode r2) {
+    List<Integer> a = new ArrayList<>(), b = new ArrayList<>();
+    leaves(r1, a); leaves(r2, b);
+    return a.equals(b);
+}
+
+private void leaves(TreeNode node, List<Integer> out) {
+    if (node == null) return;
+    if (node.left == null && node.right == null) {
+        out.add(node.val);
+    }
+    leaves(node.left, out);
+    leaves(node.right, out);
+}
+```
+
+```python
+def leafSimilar(r1, r2):
+    def leaves(node, out):
+        if not node: return
+        if not node.left and not node.right:
+            out.append(node.val)
+        leaves(node.left, out)
+        leaves(node.right, out)
+        return out
+    return leaves(r1, []) == leaves(r2, [])
+```
+
+## Count Good Nodes in Binary Tree (LeetCode 1448)
+
+Page: https://leet-visual-eosin.vercel.app/p/count-good-nodes-in-binary-tree
+Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
+
+A node is good if nothing on the path from the root down to it has a larger value. Count the good nodes.
+
+Example: `root = [3, 1, 4, 3, null, 1, 5]`
+
+1. Walk down from the top, remembering the biggest value so far.
+2. Is this node at least that big? Then it is good.
+3. Update the biggest and continue with both children.
+
+Key idea: Carry the largest value seen so far down the path. Each node only needs to compare itself with that one number.
+
+```java
+public int goodNodes(TreeNode root) {
+    return dfs(root, Integer.MIN_VALUE);
+}
+
+private int dfs(TreeNode node, int mx) {
+    if (node == null) return 0;
+    int good = node.val >= mx ? 1 : 0;
+    mx = Math.max(mx, node.val);
+    return good + dfs(node.left, mx) + dfs(node.right, mx);
+}
+```
+
+```python
+def goodNodes(root):
+    def dfs(node, mx):
+        if not node: return 0
+        good = node.val >= mx
+        mx = max(mx, node.val)
+        return good + dfs(node.left, mx) + dfs(node.right, mx)
+    return dfs(root, -inf)
+```
+
+## Path Sum III (LeetCode 437)
+
+Page: https://leet-visual-eosin.vercel.app/p/path-sum-iii
+Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
+
+Count the downward paths whose values add up to the target. A path can start and end at any node.
+
+Example: `root = [10,5,-3,3,2,null,11,3,-2,null,1], target = 8`
+
+1. Keep a running total from the top down to here.
+2. Did we have the total (now − target) earlier? Then the piece in between adds up to target.
+3. Save this total for the nodes below. Remove it when going back up.
+
+Key idea: Keep the running sum from the root. If an earlier point on this path had sum (current − target), the stretch between there and here adds up to the target.
+
+```java
+private Map<Long, Integer> seen = new HashMap<>();
+
+public int pathSum(TreeNode root, int target) {
+    seen.put(0L, 1);
+    return dfs(root, 0L, target);
+}
+
+private int dfs(TreeNode node, long cur, int target) {
+    if (node == null) return 0;
+    cur += node.val;
+    int ans = seen.getOrDefault(cur - target, 0);
+    seen.put(cur, seen.getOrDefault(cur, 0) + 1);
+    ans += dfs(node.left, cur, target) + dfs(node.right, cur, target);
+    seen.put(cur, seen.get(cur) - 1);
+    return ans;
+}
+```
+
+```python
+def pathSum(root, target):
+    seen = Counter({0: 1})
+    def dfs(node, cur):
+        if not node: return 0
+        cur += node.val
+        ans = seen[cur - target]
+        seen[cur] += 1
+        ans += dfs(node.left, cur) + dfs(node.right, cur)
+        seen[cur] -= 1
+        return ans
+    return dfs(root, 0)
+```
+
+## Longest ZigZag Path in a Binary Tree (LeetCode 1372)
+
+Page: https://leet-visual-eosin.vercel.app/p/longest-zigzag-path-in-a-binary-tree
+Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
+
+A zigzag path alternates left and right at every step. Find the longest one, counted in edges.
+
+Example: `root = [1,1,1,null,1,null,null,null,null,1,1]`
+
+1. Each node knows how long the zigzag that reached it is.
+2. Turning the other way: +1. Going the same way again: start over.
+3. Remember the longest.
+
+Key idea: Give each node two numbers: the zigzag length if it was reached by a left step, and if by a right step. A child continues one of them and resets the other.
+
+```java
+private int best = 0;
+
+public int longestZigZag(TreeNode root) {
+    dfs(root, 0, 0);
+    return best;
+}
+
+private void dfs(TreeNode node, int left, int right) {
+    if (node == null) return;
+    best = Math.max(best, Math.max(left, right));
+    dfs(node.left, right + 1, 0);
+    dfs(node.right, 0, left + 1);
+}
+```
+
+```python
+def longestZigZag(root):
+    best = 0
+    def dfs(node, left, right):
+        nonlocal best
+        if not node: return
+        best = max(best, left, right)
+        dfs(node.left, right + 1, 0)
+        dfs(node.right, 0, left + 1)
+    dfs(root, 0, 0)
+    return best
+```
+
+## Lowest Common Ancestor of a Binary Tree (LeetCode 236)
+
+Page: https://leet-visual-eosin.vercel.app/p/lowest-common-ancestor-of-a-binary-tree
+Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
+
+Find the deepest node that has both p and q somewhere beneath it (a node counts as beneath itself).
+
+Example: `root = [3,5,1,6,2,0,8,null,null,7,4], p = 6, q = 4`
+
+1. Found p or q? Report it upward.
+2. Ask the left side and the right side what they found.
+3. Both sides found something? You are the meeting point.
+
+Key idea: Each subtree reports back p, q, or nothing. The first node that hears something from both sides is the answer.
+
+```java
+public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    if (root == null || root == p || root == q) {
+        return root;
+    }
+    TreeNode l = lowestCommonAncestor(root.left, p, q);
+    TreeNode r = lowestCommonAncestor(root.right, p, q);
+    if (l != null && r != null) return root;
+    return l != null ? l : r;
+}
+```
+
+```python
+def lowestCommonAncestor(root, p, q):
+    if not root or root is p or root is q:
+        return root
+    l = lowestCommonAncestor(root.left, p, q)
+    r = lowestCommonAncestor(root.right, p, q)
+    if l and r: return root
+    return l or r
+```
+
+## Binary Tree Right Side View (LeetCode 199)
+
+Page: https://leet-visual-eosin.vercel.app/p/binary-tree-right-side-view
+Topic: Binary Tree · BFS. Difficulty: Medium. Time: O(n). Space: O(width).
+
+Standing to the right of the tree, which nodes can you see, top to bottom?
+
+Example: `root = [1, 2, 3, 4, 5, null, null, 7]`
+
+1. Put the root in a line.
+2. The line holds one level. Its last node is the one you see from the right.
+3. Replace the line with all their children and repeat.
+
+Key idea: Process the tree one level at a time. The last node in each level is the one visible from the right.
+
+```java
+public List<Integer> rightSideView(TreeNode root) {
+    List<Integer> ans = new ArrayList<>();
+    Deque<TreeNode> q = new ArrayDeque<>();
+    if (root != null) q.add(root);
+    while (!q.isEmpty()) {
+        ans.add(q.peekLast().val);
+        for (int n = q.size(); n > 0; n--) {
+            TreeNode node = q.poll();
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+    }
+    return ans;
+}
+```
+
+```python
+def rightSideView(root):
+    ans, q = [], deque([root] if root else [])
+    while q:
+        ans.append(q[-1].val)
+        for _ in range(len(q)):
+            node = q.popleft()
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+    return ans
+```
+
+## Maximum Level Sum of a Binary Tree (LeetCode 1161)
+
+Page: https://leet-visual-eosin.vercel.app/p/maximum-level-sum-of-a-binary-tree
+Topic: Binary Tree · BFS. Difficulty: Medium. Time: O(n). Space: O(width).
+
+The root is level 1. Which level has the largest sum? On a tie, pick the smallest level.
+
+Example: `root = [1, 7, 0, 7, -8]`
+
+1. Put the root in a line.
+2. The line holds one level. Add up its values.
+3. Best sum so far? Remember this level.
+
+Key idea: Breadth-first search hands you the tree one level at a time. Add up each level as it passes through the queue.
+
+```java
+public int maxLevelSum(TreeNode root) {
+    int best = Integer.MIN_VALUE, ans = 0, level = 0;
+    Deque<TreeNode> q = new ArrayDeque<>(); q.add(root);
+    while (!q.isEmpty()) {
+        level++;
+        int s = 0;
+        for (int n = q.size(); n > 0; n--) {
+            TreeNode node = q.poll(); s += node.val;
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+        if (s > best) { best = s; ans = level; }
+    }
+    return ans;
+}
+```
+
+```python
+def maxLevelSum(root):
+    best, ans, level = -inf, 0, 0
+    q = deque([root])
+    while q:
+        level += 1
+        s = 0
+        for _ in range(len(q)):
+            node = q.popleft(); s += node.val
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        if s > best: best, ans = s, level
+    return ans
+```
+
+## Search in a Binary Search Tree (LeetCode 700)
+
+Page: https://leet-visual-eosin.vercel.app/p/search-in-a-binary-search-tree
+Topic: Binary Search Tree. Difficulty: Easy. Time: O(height). Space: O(1).
+
+Find the node holding a given value in a binary search tree.
+
+Example: `root = [8, 4, 12, 2, 6, 10, 14], val = 6`
+
+1. Start at the top.
+2. Looking for something smaller? Go left. Bigger? Go right.
+3. Stop when you find it.
+
+Key idea: In a BST everything smaller is on the left and everything larger is on the right. One comparison throws away half the tree.
+
+```java
+public TreeNode searchBST(TreeNode root, int val) {
+    while (root != null && root.val != val) {
+        root = val < root.val ? root.left : root.right;
+    }
+    return root;
+}
+```
+
+```python
+def searchBST(root, val):
+    while root and root.val != val:
+        root = root.left if val < root.val else root.right
+    return root
+```
+
+## Delete Node in a BST (LeetCode 450)
+
+Page: https://leet-visual-eosin.vercel.app/p/delete-node-in-a-bst
+Topic: Binary Search Tree. Difficulty: Medium. Time: O(height). Space: O(height).
+
+Remove the node with a given key from a binary search tree, keeping it a valid BST.
+
+Example: `root = [5, 3, 6, 2, 4, null, 7], key = 3`
+
+1. Walk left or right until you find the key.
+2. One child or none? That child takes its place.
+3. Two children? Copy in the next bigger value, then delete that one below.
+
+Key idea: A node with one child or none is easy: splice it out. With two children, copy in its successor (the smallest value on the right) and delete that one instead.
+
+```java
+public TreeNode deleteNode(TreeNode root, int key) {
+    if (root == null) return null;
+    if (key < root.val) root.left = deleteNode(root.left, key);
+    else if (key > root.val) root.right = deleteNode(root.right, key);
+    else {
+        if (root.left == null) return root.right;
+        if (root.right == null) return root.left;
+        TreeNode succ = root.right;
+        while (succ.left != null) succ = succ.left;
+        root.val = succ.val;
+        root.right = deleteNode(root.right, succ.val);
+    }
+    return root;
+}
+```
+
+```python
+def deleteNode(root, key):
+    if not root: return None
+    if key < root.val: root.left = deleteNode(root.left, key)
+    elif key > root.val: root.right = deleteNode(root.right, key)
+    else:
+        if not root.left: return root.right
+        if not root.right: return root.left
+        succ = root.right
+        while succ.left: succ = succ.left
+        root.val = succ.val
+        root.right = deleteNode(root.right, succ.val)
+    return root
+```
+
+## Keys and Rooms (LeetCode 841)
+
+Page: https://leet-visual-eosin.vercel.app/p/keys-and-rooms
+Topic: Graphs · DFS. Difficulty: Medium. Time: O(rooms + keys). Space: O(rooms).
+
+Room 0 is open. Every room holds keys to other rooms. Can you get into all of them?
+
+Example: `rooms = [[1], [2, 3], [], [0]]`
+
+1. Start in room 0.
+2. Enter a room from your to-do pile.
+3. Every key to a new room goes on the pile.
+4. Visited as many rooms as there are? Yes.
+
+Key idea: Rooms are nodes and keys are one-way edges. The question is simply: is everything reachable from node 0?
+
+```java
+public boolean canVisitAllRooms(List<List<Integer>> rooms) {
+    Set<Integer> seen = new HashSet<>(); seen.add(0);
+    Stack<Integer> stack = new Stack<>(); stack.push(0);
+    while (!stack.isEmpty()) {
+        int room = stack.pop();
+        for (int key : rooms.get(room)) {
+            if (!seen.contains(key)) {
+                seen.add(key);
+                stack.push(key);
+            }
+        }
+    }
+    return seen.size() == rooms.size();
+}
+```
+
+```python
+def canVisitAllRooms(rooms):
+    seen = {0}
+    stack = [0]
+    while stack:
+        room = stack.pop()
+        for key in rooms[room]:
+            if key not in seen:
+                seen.add(key)
+                stack.append(key)
+    return len(seen) == len(rooms)
+```
+
+## Number of Provinces (LeetCode 547)
+
+Page: https://leet-visual-eosin.vercel.app/p/number-of-provinces
+Topic: Graphs · DFS. Difficulty: Medium. Time: O(n²). Space: O(n).
+
+Cities are joined by roads. A province is a group of cities connected to each other directly or through other cities. How many provinces are there?
+
+Example: `roads: 0–1, 1–2, 3–4 (five cities)`
+
+1. From one city, visit everyone you can reach. That is one province.
+2. Find a city nobody has reached yet? That is a new province.
+3. Count how many times you had to start.
+
+Key idea: Start a search from any unvisited city and it will flood exactly one province. The number of searches you had to start is the answer.
+
+```java
+public int findCircleNum(int[][] M) {
+    int n = M.length, count = 0; boolean[] seen = new boolean[n];
+    for (int i = 0; i < n; i++) {
+        if (!seen[i]) {
+            count++;
+            dfs(M, seen, i);
+        }
+    }
+    return count;
+}
+
+private void dfs(int[][] M, boolean[] seen, int i) {
+    seen[i] = true;
+    for (int j = 0; j < M.length; j++) {
+        if (M[i][j] == 1 && !seen[j]) {
+            dfs(M, seen, j);
+        }
+    }
+}
+```
+
+```python
+def findCircleNum(M):
+    n = len(M); seen = set(); count = 0
+    def dfs(i):
+        seen.add(i)
+        for j in range(n):
+            if M[i][j] and j not in seen:
+                dfs(j)
+    for i in range(n):
+        if i not in seen:
+            count += 1
+            dfs(i)
+    return count
+```
+
+## Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)
+
+Page: https://leet-visual-eosin.vercel.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero
+Topic: Graphs · DFS. Difficulty: Medium. Time: O(n). Space: O(n).
+
+One-way roads form a tree of cities. Flip as few roads as possible so every city can drive to city 0.
+
+Example: `n = 6, roads = [[0,1],[1,3],[2,3],[4,0],[4,5]]`
+
+1. Draw every road, and note which way it points.
+2. Walk outward from city 0. A road pointing away from 0 must be flipped: +1.
+3. Add up the flips.
+
+Key idea: Walk outward from city 0, ignoring direction. Any road that points the same way you are walking points away from 0 and must be flipped.
+
+```java
+public int minReorder(int n, int[][] connections) {
+    List<List<int[]>> g = new ArrayList<>();
+    for (int i = 0; i < n; i++) g.add(new ArrayList<>());
+    for (int[] c : connections) {
+        g.get(c[0]).add(new int[] {c[1], 1});
+        g.get(c[1]).add(new int[] {c[0], 0});
+    }
+    return dfs(g, 0, -1);
+}
+
+private int dfs(List<List<int[]>> g, int u, int parent) {
+    int cost = 0;
+    for (int[] e : g.get(u)) {
+        if (e[0] != parent) {
+            cost += e[1] + dfs(g, e[0], u);
+        }
+    }
+    return cost;
+}
+```
+
+```python
+def minReorder(n, connections):
+    g = [[] for _ in range(n)]
+    for a, b in connections:
+        g[a].append((b, 1))
+        g[b].append((a, 0))
+    def dfs(u, parent):
+        cost = 0
+        for v, away in g[u]:
+            if v != parent:
+                cost += away + dfs(v, u)
+        return cost
+    return dfs(0, -1)
+```
+
+## Evaluate Division (LeetCode 399)
+
+Page: https://leet-visual-eosin.vercel.app/p/evaluate-division
+Topic: Graphs · DFS. Difficulty: Medium. Time: O(Q · (V + E)). Space: O(V + E).
+
+You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the answer cannot be worked out.
+
+Example: `a / b = 2, b / c = 3; ask a / c, c / a, a / x`
+
+1. a / b = 2 becomes a road from a to b worth 2, and back worth ½.
+2. To answer a / c, start at a.
+3. Walk to c and multiply the numbers on the roads you take.
+4. Do this for each question. No road means −1.
+
+Key idea: Treat each variable as a node and each ratio as a weighted edge (with its inverse going back). A ratio between two variables is the product of the weights along a path.
+
+```java
+private Map<String, Map<String, Double>> g = new HashMap<>();
+
+public double[] calcEquation(List<List<String>> equations, double[] values,
+                             List<List<String>> queries) {
+    for (int i = 0; i < values.length; i++) {
+        String a = equations.get(i).get(0), b = equations.get(i).get(1);
+        g.putIfAbsent(a, new HashMap<>()); g.putIfAbsent(b, new HashMap<>());
+        g.get(a).put(b, values[i]);
+        g.get(b).put(a, 1 / values[i]);
+    }
+    double[] ans = new double[queries.size()];
+    for (int i = 0; i < ans.length; i++) {
+        List<String> q = queries.get(i);
+        ans[i] = dfs(q.get(0), q.get(1), new HashSet<>());
+    }
+    return ans;
+}
+
+private double dfs(String u, String target, Set<String> seen) {
+    if (!g.containsKey(u)) return -1;
+    if (u.equals(target)) return 1;
+    seen.add(u);
+    for (String v : g.get(u).keySet()) {
+        if (!seen.contains(v)) {
+            double r = dfs(v, target, seen);
+            if (r != -1) return g.get(u).get(v) * r;
+        }
+    }
+    return -1;
+}
+```
+
+```python
+def calcEquation(equations, values, queries):
+    g = defaultdict(dict)
+    for (a, b), v in zip(equations, values):
+        g[a][b] = v; g[b][a] = 1 / v
+    def dfs(u, target, seen):
+        if u not in g: return -1
+        if u == target: return 1
+        seen.add(u)
+        for v, w in g[u].items():
+            if v not in seen:
+                r = dfs(v, target, seen)
+                if r != -1: return w * r
+        return -1
+    return [dfs(a, b, set()) for a, b in queries]
+```
+
+## Nearest Exit from Entrance in Maze (LeetCode 1926)
+
+Page: https://leet-visual-eosin.vercel.app/p/nearest-exit-from-entrance-in-maze
+Topic: Graphs · BFS. Difficulty: Medium. Time: O(rows × cols). Space: O(rows × cols).
+
+From the entrance cell of a maze, find the fewest steps to any open cell on the border (the entrance itself does not count).
+
+Example: `a 4 × 5 maze, entrance at row 3, column 2`
+
+1. Start at the entrance.
+2. Spread out one step in every direction, like water.
+3. The first time you touch the border, that is the shortest way out.
+
+Key idea: Breadth-first search explores in rings: everything 1 step away, then 2, then 3. The first border cell it touches is the nearest.
+
+```java
+public int nearestExit(char[][] maze, int[] entrance) {
+    int R = maze.length, C = maze[0].length;
+    Deque<int[]> q = new ArrayDeque<>();
+    q.add(new int[] {entrance[0], entrance[1], 0});
+    maze[entrance[0]][entrance[1]] = '+';
+    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!q.isEmpty()) {
+        int[] cur = q.poll();
+        for (int[] d : dirs) {
+            int nr = cur[0] + d[0], nc = cur[1] + d[1];
+            if (nr >= 0 && nr < R && nc >= 0 && nc < C && maze[nr][nc] == '.') {
+                if (nr == 0 || nr == R - 1 || nc == 0 || nc == C - 1) {
+                    return cur[2] + 1;
+                }
+                maze[nr][nc] = '+';
+                q.add(new int[] {nr, nc, cur[2] + 1});
+            }
+        }
+    }
+    return -1;
+}
+```
+
+```python
+def nearestExit(maze, entrance):
+    R, C = len(maze), len(maze[0])
+    q = deque([(*entrance, 0)])
+    maze[entrance[0]][entrance[1]] = "+"
+    while q:
+        r, c, d = q.popleft()
+        for dr, dc in (1,0), (-1,0), (0,1), (0,-1):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < R and 0 <= nc < C and maze[nr][nc] == ".":
+                if nr in (0, R-1) or nc in (0, C-1):
+                    return d + 1
+                maze[nr][nc] = "+"
+                q.append((nr, nc, d + 1))
+    return -1
+```
+
+## Rotting Oranges (LeetCode 994)
+
+Page: https://leet-visual-eosin.vercel.app/p/rotting-oranges
+Topic: Graphs · BFS. Difficulty: Medium. Time: O(rows × cols). Space: O(rows × cols).
+
+Every minute, a rotten orange spoils the fresh oranges directly next to it. How long until none are fresh, or is that impossible?
+
+Example: `grid = [[2,1,1],[1,1,0],[0,1,1]]`
+
+1. Find all rotten oranges and count the fresh ones.
+2. Each minute, every rotten orange spoils its neighbours.
+3. Nobody fresh left? Tell the minutes. Otherwise −1.
+
+Key idea: All rotten oranges spread at once, so start the search from all of them together. Each round of the queue is one minute.
+
+```java
+public int orangesRotting(int[][] grid) {
+    int R = grid.length, C = grid[0].length;
+    Deque<int[]> q = new ArrayDeque<>();
+    int fresh = 0;
+    for (int r = 0; r < R; r++) {
+        for (int c = 0; c < C; c++) {
+            if (grid[r][c] == 2) q.add(new int[] {r, c});
+            else if (grid[r][c] == 1) fresh++;
+        }
+    }
+    int minutes = 0;
+    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!q.isEmpty() && fresh > 0) {
+        minutes++;
+        for (int n = q.size(); n > 0; n--) {
+            int[] cur = q.poll();
+            for (int[] d : dirs) {
+                int nr = cur[0] + d[0], nc = cur[1] + d[1];
+                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] == 1) {
+                    grid[nr][nc] = 2; fresh--;
+                    q.add(new int[] {nr, nc});
+                }
+            }
+        }
+    }
+    return fresh == 0 ? minutes : -1;
+}
+```
+
+```python
+def orangesRotting(grid):
+    R, C = len(grid), len(grid[0])
+    q = deque((r, c) for r in range(R) for c in range(C) if grid[r][c] == 2)
+    fresh = sum(row.count(1) for row in grid)
+    minutes = 0
+    while q and fresh:
+        minutes += 1
+        for _ in range(len(q)):
+            r, c = q.popleft()
+            for nr, nc in (r+1,c), (r-1,c), (r,c+1), (r,c-1):
+                if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == 1:
+                    grid[nr][nc] = 2; fresh -= 1
+                    q.append((nr, nc))
+    return minutes if fresh == 0 else -1
+```
+
+## Kth Largest Element in an Array (LeetCode 215)
+
+Page: https://leet-visual-eosin.vercel.app/p/kth-largest-element-in-an-array
+Topic: Heap / Priority Queue. Difficulty: Medium. Time: O(n log k). Space: O(k).
+
+Find the k-th largest number in an unsorted array.
+
+Example: `nums = [3, 2, 1, 5, 6, 4], k = 2`
+
+1. Keep a small club with only k members.
+2. Every number may try to join.
+3. Club too big? The smallest member leaves.
+4. The smallest one still in the club is the k-th largest.
+
+Key idea: Keep a min-heap holding only the k largest numbers seen. Its smallest member, sitting at the top, is the k-th largest overall.
+
+```java
+public int findKthLargest(int[] nums, int k) {
+    PriorityQueue<Integer> heap = new PriorityQueue<>();
+    for (int x : nums) {
+        heap.add(x);
+        if (heap.size() > k) {
+            heap.poll();
+        }
+    }
+    return heap.peek();
+}
+```
+
+```python
+def findKthLargest(nums, k):
+    heap = []
+    for x in nums:
+        heappush(heap, x)
+        if len(heap) > k:
+            heappop(heap)
+    return heap[0]
+```
+
+## Smallest Number in Infinite Set (LeetCode 2336)
+
+Page: https://leet-visual-eosin.vercel.app/p/smallest-number-in-infinite-set
+Topic: Heap / Priority Queue. Difficulty: Medium. Time: O(log n) per call. Space: O(numbers added back).
+
+A set starts with every positive integer. Support two operations: remove and return the smallest, and put a number back.
+
+Example: `pop, pop, addBack(1), pop, pop`
+
+1. Keep a counter for the next unused number.
+2. Someone gave a number back? Hand that out first. Otherwise use the counter.
+3. Numbers given back go into a small heap.
+
+Key idea: The untouched numbers are always "everything from `next` upward", so a counter covers them. Only numbers that were put back need a heap.
+
+```java
+class SmallestInfiniteSet {
+    private int next = 1;
+    private PriorityQueue<Integer> heap = new PriorityQueue<>();
+    private Set<Integer> added = new HashSet<>();
+
+    public int popSmallest() {
+        if (!heap.isEmpty()) {
+            int x = heap.poll(); added.remove(x);
+            return x;
+        }
+        next++;
+        return next - 1;
+    }
+
+    public void addBack(int num) {
+        if (num < next && !added.contains(num)) {
+            heap.add(num); added.add(num);
+        }
+    }
+}
+```
+
+```python
+class SmallestInfiniteSet:
+    def __init__(self):
+        self.next = 1
+        self.heap = []; self.added = set()
+    def popSmallest(self):
+        if self.heap:
+            x = heappop(self.heap); self.added.remove(x)
+            return x
+        self.next += 1
+        return self.next - 1
+    def addBack(self, num):
+        if num < self.next and num not in self.added:
+            heappush(self.heap, num); self.added.add(num)
+```
+
+## Maximum Subsequence Score (LeetCode 2542)
+
+Page: https://leet-visual-eosin.vercel.app/p/maximum-subsequence-score
+Topic: Heap / Priority Queue. Difficulty: Medium. Time: O(n log n). Space: O(n).
+
+Pick k positions. Your score is (sum of nums1 at those positions) × (smallest nums2 at those positions). Make it as large as possible.
+
+Example: `nums1 = [1,3,3,2], nums2 = [2,1,3,4], k = 3`
+
+1. Sort pairs by nums2, biggest first. The current one is then always the minimum.
+2. Add nums1 to the heap. More than k? Throw out the smallest.
+3. Score = sum × current minimum. Keep the best.
+
+Key idea: Fix the minimum: go through pairs from the largest nums2 downward, so the current one is always the smallest so far. A min-heap keeps the best k values of nums1 to go with it.
+
+```java
+public long maxScore(int[] nums1, int[] nums2, int k) {
+    int n = nums1.length;
+    int[][] pairs = new int[n][];
+    for (int i = 0; i < n; i++) pairs[i] = new int[] {nums2[i], nums1[i]};
+    Arrays.sort(pairs, (p, q) -> q[0] - p[0]);
+    PriorityQueue<Integer> heap = new PriorityQueue<>();
+    long total = 0, best = 0;
+    for (int[] p : pairs) {
+        heap.add(p[1]); total += p[1];
+        if (heap.size() > k) {
+            total -= heap.poll();
+        }
+        if (heap.size() == k) {
+            best = Math.max(best, total * p[0]);
+        }
+    }
+    return best;
+}
+```
+
+```python
+def maxScore(nums1, nums2, k):
+    pairs = sorted(zip(nums2, nums1), reverse=True)
+    heap = []; total = best = 0
+    for mn, x in pairs:
+        heappush(heap, x); total += x
+        if len(heap) > k:
+            total -= heappop(heap)
+        if len(heap) == k:
+            best = max(best, total * mn)
+    return best
+```
+
+## Total Cost to Hire K Workers (LeetCode 2462)
+
+Page: https://leet-visual-eosin.vercel.app/p/total-cost-to-hire-k-workers
+Topic: Heap / Priority Queue. Difficulty: Medium. Time: O((k + c) log c). Space: O(c).
+
+Hire k workers one at a time. Each time, look at the first c and last c workers still waiting and take the cheapest (earliest index on a tie).
+
+Example: `costs = [17,12,10,2,7,2,11,20,8], k = 3, c = 4`
+
+1. Keep two waiting rooms: front of the line and back of the line.
+2. Fill each room up to c people.
+3. Hire the cheapest of the two rooms. On a tie, take the front.
+
+Key idea: Two min-heaps, one fed from each end of the line. After a hire, refill only the heap that lost a worker.
+
+```java
+public long totalCost(int[] costs, int k, int c) {
+    int l = 0, r = costs.length - 1;
+    PriorityQueue<Integer> left = new PriorityQueue<>();
+    PriorityQueue<Integer> right = new PriorityQueue<>();
+    long total = 0;
+    for (int round = 0; round < k; round++) {
+        while (left.size() < c && l <= r) {
+            left.add(costs[l++]);
+        }
+        while (right.size() < c && l <= r) {
+            right.add(costs[r--]);
+        }
+        int a = left.isEmpty() ? Integer.MAX_VALUE : left.peek();
+        int b = right.isEmpty() ? Integer.MAX_VALUE : right.peek();
+        if (a <= b) total += left.poll();
+        else total += right.poll();
+    }
+    return total;
+}
+```
+
+```python
+def totalCost(costs, k, c):
+    l, r = 0, len(costs) - 1
+    left, right = [], []
+    total = 0
+    for _ in range(k):
+        while len(left) < c and l <= r:
+            heappush(left, costs[l]); l += 1
+        while len(right) < c and l <= r:
+            heappush(right, costs[r]); r -= 1
+        a = left[0] if left else inf
+        b = right[0] if right else inf
+        if a <= b: total += heappop(left)
+        else: total += heappop(right)
+    return total
+```
+
+## Guess Number Higher or Lower (LeetCode 374)
+
+Page: https://leet-visual-eosin.vercel.app/p/guess-number-higher-or-lower
+Topic: Binary Search. Difficulty: Easy. Time: O(log n). Space: O(1).
+
+A number between 1 and n was picked. After each guess you are told whether the pick is higher, lower or correct. Find it.
+
+Example: `n = 10, pick = 6`
+
+1. The number is somewhere between lo and hi.
+2. Guess the middle.
+3. Too high or too low? Throw away that half and guess again.
+
+Key idea: Always guess the middle of what is still possible. Each answer rules out half of the remaining range.
+
+```java
+public int guessNumber(int n) {
+    int lo = 1, hi = n;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int g = guess(mid);
+        if (g == 0) return mid;
+        if (g < 0) hi = mid - 1;
+        else lo = mid + 1;
+    }
+    return -1;
+}
+```
+
+```python
+def guessNumber(n):
+    lo, hi = 1, n
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        g = guess(mid)
+        if g == 0: return mid
+        if g < 0: hi = mid - 1
+        else: lo = mid + 1
+```
+
+## Successful Pairs of Spells and Potions (LeetCode 2300)
+
+Page: https://leet-visual-eosin.vercel.app/p/successful-pairs-of-spells-and-potions
+Topic: Binary Search. Difficulty: Medium. Time: O((n + m) log m). Space: O(1).
+
+A spell and a potion succeed together if their product reaches a threshold. For each spell, count the potions that work with it.
+
+Example: `spells = [5, 1, 3], potions = [1, 2, 3, 4, 5], success = 7`
+
+1. Sort the potions from weak to strong.
+2. For a spell, work out the weakest potion that is enough.
+3. Find the first potion that strong by halving the list.
+4. That potion and all after it work. Count them.
+
+Key idea: Sort the potions. For one spell, every potion past a certain strength works, so binary search for the first one that does.
+
+```java
+public int[] successfulPairs(int[] spells, int[] potions, long success) {
+    Arrays.sort(potions);
+    int[] ans = new int[spells.length];
+    for (int s = 0; s < spells.length; s++) {
+        long need = (success + spells[s] - 1) / spells[s];
+        int lo = 0, hi = potions.length;
+        while (lo < hi) {
+            int mid = (lo + hi) / 2;
+            if (potions[mid] >= need) hi = mid;
+            else lo = mid + 1;
+        }
+        ans[s] = potions.length - lo;
+    }
+    return ans;
+}
+```
+
+```python
+def successfulPairs(spells, potions, success):
+    potions.sort()
+    ans = []
+    for s in spells:
+        need = ceil(success / s)
+        i = bisect_left(potions, need)
+        ans.append(len(potions) - i)
+    return ans
+```
+
+## Find Peak Element (LeetCode 162)
+
+Page: https://leet-visual-eosin.vercel.app/p/find-peak-element
+Topic: Binary Search. Difficulty: Medium. Time: O(log n). Space: O(1).
+
+Find any index whose value is greater than both neighbours. Beyond the ends counts as minus infinity.
+
+Example: `nums = [1, 2, 1, 3, 5, 6, 4]`
+
+1. Look at the whole range.
+2. Stand in the middle and look at your right neighbour.
+3. Walk uphill. There is always a peak in that direction.
+4. One spot left? That is the peak.
+
+Key idea: Look at the slope at the middle. If it is rising, a peak must exist further right; if falling, there is one at the middle or to the left. Follow the uphill side.
+
+```java
+public int findPeakElement(int[] nums) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo < hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] < nums[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+```
+
+```python
+def findPeakElement(nums):
+    lo, hi = 0, len(nums) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if nums[mid] < nums[mid + 1]: lo = mid + 1
+        else: hi = mid
+    return lo
+```
+
+## Koko Eating Bananas (LeetCode 875)
+
+Page: https://leet-visual-eosin.vercel.app/p/koko-eating-bananas
+Topic: Binary Search. Difficulty: Medium. Time: O(n log max). Space: O(1).
+
+Koko eats up to k bananas per hour from a single pile. What is the smallest k that finishes every pile within h hours?
+
+Example: `piles = [3, 6, 7, 11], h = 8`
+
+1. The speed is between 1 and the biggest pile.
+2. Try the middle speed and count the hours needed.
+3. Fast enough? Try slower. Too slow? Try faster.
+4. Where they meet is the slowest speed that works.
+
+Key idea: Binary search the answer itself. Faster speeds always finish sooner, so the speeds split cleanly into "too slow" then "fast enough".
+
+```java
+public int minEatingSpeed(int[] piles, int h) {
+    int lo = 1, hi = 0;
+    for (int p : piles) hi = Math.max(hi, p);
+    while (lo < hi) {
+        int k = (lo + hi) / 2;
+        long hours = 0;
+        for (int p : piles) hours += (p + k - 1) / k;
+        if (hours <= h) hi = k;
+        else lo = k + 1;
+    }
+    return lo;
+}
+```
+
+```python
+def minEatingSpeed(piles, h):
+    lo, hi = 1, max(piles)
+    while lo < hi:
+        k = (lo + hi) // 2
+        hours = sum(ceil(p / k) for p in piles)
+        if hours <= h: hi = k
+        else: lo = k + 1
+    return lo
+```
+
+## Letter Combinations of a Phone Number (LeetCode 17)
+
+Page: https://leet-visual-eosin.vercel.app/p/letter-combinations-of-a-phone-number
+Topic: Backtracking. Difficulty: Medium. Time: O(4ⁿ · n). Space: O(n).
+
+On a phone keypad each digit stands for a few letters. List every word the given digits could spell.
+
+Example: `digits = "23"`
+
+1. Each digit has its own letters, like on an old phone.
+2. Picked a letter for every digit? Save the word.
+3. Pick a letter, go to the next digit, come back, pick another one.
+
+Key idea: Choose a letter for the first digit, then solve the rest. When you come back, undo that choice and try the next letter. The choices form a tree, and the leaves are the answers.
+
+```java
+private static final String[] KEYS =
+    {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+private List<String> ans = new ArrayList<>();
+
+public List<String> letterCombinations(String digits) {
+    if (digits.isEmpty()) return ans;
+    bt(digits, 0, new StringBuilder());
+    return ans;
+}
+
+private void bt(String digits, int i, StringBuilder path) {
+    if (i == digits.length()) {
+        ans.add(path.toString()); return;
+    }
+    for (char ch : KEYS[digits.charAt(i) - '0'].toCharArray()) {
+        path.append(ch);
+        bt(digits, i + 1, path);
+        path.deleteCharAt(path.length() - 1);
+    }
+}
+```
+
+```python
+def letterCombinations(digits):
+    if not digits: return []
+    keys = {"2": "abc", "3": "def", "4": "ghi", "5": "jkl",
+            "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz"}
+    ans = []
+    def bt(i, path):
+        if i == len(digits):
+            ans.append(path); return
+        for ch in keys[digits[i]]:
+            bt(i + 1, path + ch)
+    bt(0, "")
+    return ans
+```
+
+## Combination Sum III (LeetCode 216)
+
+Page: https://leet-visual-eosin.vercel.app/p/combination-sum-iii
+Topic: Backtracking. Difficulty: Medium. Time: O(C(9, k)). Space: O(k).
+
+Find every set of k different digits from 1 to 9 that adds up to n.
+
+Example: `k = 3, n = 7`
+
+1. Got k numbers? Save them if nothing is left over.
+2. Next number already too big? Stop trying here.
+3. Pick a number, continue with bigger ones, then put it back.
+
+Key idea: Build the set in increasing order so no set is produced twice. Stop early when the next digit is already bigger than what is left to reach.
+
+```java
+private List<List<Integer>> ans = new ArrayList<>();
+
+public List<List<Integer>> combinationSum3(int k, int n) {
+    bt(k, 1, new ArrayList<>(), n);
+    return ans;
+}
+
+private void bt(int k, int start, List<Integer> path, int remain) {
+    if (path.size() == k) {
+        if (remain == 0) ans.add(new ArrayList<>(path));
+        return;
+    }
+    for (int x = start; x <= 9; x++) {
+        if (x > remain) break;
+        path.add(x);
+        bt(k, x + 1, path, remain - x);
+        path.remove(path.size() - 1);
+    }
+}
+```
+
+```python
+def combinationSum3(k, n):
+    ans = []
+    def bt(start, path, remain):
+        if len(path) == k:
+            if remain == 0: ans.append(path[:])
+            return
+        for x in range(start, 10):
+            if x > remain: break
+            path.append(x)
+            bt(x + 1, path, remain - x)
+            path.pop()
+    bt(1, [], n)
+    return ans
+```
+
+## N-th Tribonacci Number (LeetCode 1137)
+
+Page: https://leet-visual-eosin.vercel.app/p/n-th-tribonacci-number
+Topic: DP · 1D. Difficulty: Easy. Time: O(n). Space: O(1).
+
+The sequence starts 0, 1, 1 and each later term is the sum of the three before it. Find term n.
+
+Example: `n = 7`
+
+1. Start with 0, 1, 1.
+2. Next number = sum of the last three. Shift along by one.
+3. After n shifts, the first of the three is the answer.
+
+Key idea: Each term needs only the previous three, so nothing older has to be kept.
+
+```java
+public int tribonacci(int n) {
+    int a = 0, b = 1, c = 1;
+    for (int i = 0; i < n; i++) {
+        int next = a + b + c;
+        a = b; b = c; c = next;
+    }
+    return a;
+}
+```
+
+```python
+def tribonacci(n):
+    a, b, c = 0, 1, 1
+    for _ in range(n):
+        a, b, c = b, c, a + b + c
+    return a
+```
+
+## Min Cost Climbing Stairs (LeetCode 746)
+
+Page: https://leet-visual-eosin.vercel.app/p/min-cost-climbing-stairs
+Topic: DP · 1D. Difficulty: Easy. Time: O(n). Space: O(n).
+
+Each step has a fee you pay when you leave it. You may climb one or two steps at a time and start on step 0 or 1. What is the cheapest way past the top?
+
+Example: `cost = [1, 100, 1, 1, 1, 100, 1, 1, 100, 1]`
+
+1. You may start on step 0 or 1 for free.
+2. To reach a step, come from one or two below. Pick the cheaper way.
+3. The spot past the last step is your answer.
+
+Key idea: You arrive at step i from i − 1 or from i − 2. Take whichever arrival is cheaper, including the fee for leaving that step.
+
+```java
+public int minCostClimbingStairs(int[] cost) {
+    int n = cost.length;
+    int[] dp = new int[n + 1];
+    for (int i = 2; i <= n; i++) {
+        dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}
+```
+
+```python
+def minCostClimbingStairs(cost):
+    n = len(cost)
+    dp = [0] * (n + 1)
+    for i in range(2, n + 1):
+        dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2])
+    return dp[n]
+```
+
+## House Robber (LeetCode 198)
+
+Page: https://leet-visual-eosin.vercel.app/p/house-robber
+Topic: DP · 1D. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Each house holds some cash. Taking from two houses that are next to each other sets off the alarm. What is the most you can take?
+
+Example: `nums = [2, 7, 9, 3, 1]`
+
+1. Remember two amounts: best up to now, and best before that.
+2. At each house: skip it, or rob it and add the older amount. Take the bigger.
+3. The last amount is the answer.
+
+Key idea: At each house there are two options: skip it and keep the best so far, or take it and add the best from two houses back.
+
+```java
+public int rob(int[] nums) {
+    int prev = 0, cur = 0;
+    for (int x : nums) {
+        int next = Math.max(cur, prev + x);
+        prev = cur; cur = next;
+    }
+    return cur;
+}
+```
+
+```python
+def rob(nums):
+    prev = cur = 0
+    for x in nums:
+        prev, cur = cur, max(cur, prev + x)
+    return cur
+```
+
+## Domino and Tromino Tiling (LeetCode 790)
+
+Page: https://leet-visual-eosin.vercel.app/p/domino-and-tromino-tiling
+Topic: DP · 1D. Difficulty: Medium. Time: O(n). Space: O(n).
+
+Count the ways to tile a 2 × n board using 2 × 1 dominoes and L-shaped trominoes, in any rotation.
+
+Example: `n = 5`
+
+1. Boards of width 0, 1 and 2 are easy: 1, 1 and 2 ways.
+2. Each wider board = 2 × the previous one + the one three back.
+3. Read off the answer for n.
+
+Key idea: Working out the small cases shows a pattern: dp[i] = 2 · dp[i − 1] + dp[i − 3]. The doubling covers both straight pieces and the growing family of L-shaped fillings.
+
+```java
+public int numTilings(int n) {
+    final int MOD = 1_000_000_007;
+    long[] dp = new long[Math.max(n + 1, 3)];
+    dp[0] = 1; dp[1] = 1; dp[2] = 2;
+    for (int i = 3; i <= n; i++) {
+        dp[i] = (2 * dp[i - 1] + dp[i - 3]) % MOD;
+    }
+    return (int) dp[n];
+}
+```
+
+```python
+def numTilings(n):
+    MOD = 10**9 + 7
+    dp = [1, 1, 2] + [0] * n
+    for i in range(3, n + 1):
+        dp[i] = (2 * dp[i-1] + dp[i-3]) % MOD
+    return dp[n]
+```
+
+## Unique Paths (LeetCode 62)
+
+Page: https://leet-visual-eosin.vercel.app/p/unique-paths
+Topic: DP · Multidimensional. Difficulty: Medium. Time: O(m · n). Space: O(m · n).
+
+A robot starts in the top-left of a grid and can only move right or down. How many different routes reach the bottom-right?
+
+Example: `m = 3, n = 5`
+
+1. Along the top and the left edge there is only one way.
+2. Every other cell = ways from above + ways from the left.
+3. The bottom-right corner is the answer.
+
+Key idea: Every cell is entered from above or from the left, so its route count is the sum of those two cells.
+
+```java
+public int uniquePaths(int m, int n) {
+    int[][] dp = new int[m][n];
+    for (int[] row : dp) Arrays.fill(row, 1);
+    for (int r = 1; r < m; r++) {
+        for (int c = 1; c < n; c++) {
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+        }
+    }
+    return dp[m - 1][n - 1];
+}
+```
+
+```python
+def uniquePaths(m, n):
+    dp = [[1] * n for _ in range(m)]
+    for r in range(1, m):
+        for c in range(1, n):
+            dp[r][c] = dp[r-1][c] + dp[r][c-1]
+    return dp[m-1][n-1]
+```
+
+## Longest Common Subsequence (LeetCode 1143)
+
+Page: https://leet-visual-eosin.vercel.app/p/longest-common-subsequence
+Topic: DP · Multidimensional. Difficulty: Medium. Time: O(n · m). Space: O(n · m).
+
+Find the length of the longest sequence of letters that appears in both strings in the same order (not necessarily side by side).
+
+Example: `a = "abcde", b = "ace"`
+
+1. Make a table: one word down the side, one across the top.
+2. Letters match? Take the diagonal value and add 1.
+3. No match? Copy the bigger of the cell above and the cell to the left.
+4. The last cell is the answer.
+
+Key idea: Compare the last letters of two prefixes. If they match, extend the answer for both prefixes shortened by one. If not, drop a letter from one side or the other and keep the better result.
+
+```java
+public int longestCommonSubsequence(String a, String b) {
+    int[][] dp = new int[a.length() + 1][b.length() + 1];
+    for (int i = 1; i <= a.length(); i++) {
+        for (int j = 1; j <= b.length(); j++) {
+            if (a.charAt(i - 1) == b.charAt(j - 1)) {
+                dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+    return dp[a.length()][b.length()];
+}
+```
+
+```python
+def longestCommonSubsequence(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i-1] == b[j-1]:
+                dp[i][j] = dp[i-1][j-1] + 1
+            else:
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+    return dp[-1][-1]
+```
+
+## Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)
+
+Page: https://leet-visual-eosin.vercel.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee
+Topic: DP · Multidimensional. Difficulty: Medium. Time: O(n). Space: O(1).
+
+Buy and sell a stock as many times as you like, holding at most one share, and paying a fee on every sale. What is the best profit?
+
+Example: `prices = [1, 3, 2, 8, 4, 9], fee = 2`
+
+1. Every day you either hold a share or you do not. Track the best money for both.
+2. Sell today if that beats what you have.
+3. Buy today if that beats holding on.
+4. Finish without a share.
+
+Key idea: Each day you are in one of two states: holding a share or not. Track the best profit for both, and let each state update from the other.
+
+```java
+public int maxProfit(int[] prices, int fee) {
+    int cash = 0, hold = -prices[0];
+    for (int i = 1; i < prices.length; i++) {
+        cash = Math.max(cash, hold + prices[i] - fee);
+        hold = Math.max(hold, cash - prices[i]);
+    }
+    return cash;
+}
+```
+
+```python
+def maxProfit(prices, fee):
+    cash, hold = 0, -prices[0]
+    for p in prices[1:]:
+        cash = max(cash, hold + p - fee)
+        hold = max(hold, cash - p)
+    return cash
+```
+
+## Edit Distance (LeetCode 72)
+
+Page: https://leet-visual-eosin.vercel.app/p/edit-distance
+Topic: DP · Multidimensional. Difficulty: Medium. Time: O(n · m). Space: O(n · m).
+
+Turn one word into another using the fewest single-letter insertions, deletions and replacements.
+
+Example: `a = "horse", b = "ros"`
+
+1. Make a table. The edges mean "delete all" or "insert all".
+2. Letters match? Free: copy the diagonal.
+3. Different? Take the smallest neighbour and add 1.
+4. The last cell is the answer.
+
+Key idea: Look at the last letters of two prefixes. If equal, they cost nothing. Otherwise pay 1 and take the cheapest of the three neighbours: delete (above), insert (left) or replace (diagonal).
+
+```java
+public int minDistance(String a, String b) {
+    int[][] dp = new int[a.length() + 1][b.length() + 1];
+    for (int i = 0; i <= a.length(); i++) dp[i][0] = i;
+    for (int j = 0; j <= b.length(); j++) dp[0][j] = j;
+    for (int i = 1; i <= a.length(); i++) {
+        for (int j = 1; j <= b.length(); j++) {
+            if (a.charAt(i - 1) == b.charAt(j - 1)) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + Math.min(dp[i - 1][j - 1],
+                        Math.min(dp[i - 1][j], dp[i][j - 1]));
+            }
+        }
+    }
+    return dp[a.length()][b.length()];
+}
+```
+
+```python
+def minDistance(a, b):
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) + 1): dp[i][0] = i
+    for j in range(len(b) + 1): dp[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            if a[i-1] == b[j-1]:
+                dp[i][j] = dp[i-1][j-1]
+            else:
+                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])
+    return dp[-1][-1]
+```
+
+## Counting Bits (LeetCode 338)
+
+Page: https://leet-visual-eosin.vercel.app/p/counting-bits
+Topic: Bit Manipulation. Difficulty: Easy. Time: O(n). Space: O(n).
+
+For every number from 0 to n, count the 1s in its binary form.
+
+Example: `n = 6`
+
+1. Zero has no 1s. Start from there.
+2. Cut off the last bit: that smaller number is already solved. Add the bit you cut.
+3. Each number takes one quick step.
+
+Key idea: Dropping the last bit of i gives i >> 1, a smaller number we already solved. Add back the bit we dropped.
+
+```java
+public int[] countBits(int n) {
+    int[] ans = new int[n + 1];
+    for (int i = 1; i <= n; i++) {
+        ans[i] = ans[i >> 1] + (i & 1);
+    }
+    return ans;
+}
+```
+
+```python
+def countBits(n):
+    ans = [0] * (n + 1)
+    for i in range(1, n + 1):
+        ans[i] = ans[i >> 1] + (i & 1)
+    return ans
+```
+
+## Single Number (LeetCode 136)
+
+Page: https://leet-visual-eosin.vercel.app/p/single-number
+Topic: Bit Manipulation. Difficulty: Easy. Time: O(n). Space: O(1).
+
+Every number appears twice except one. Find the loner using constant extra memory.
+
+Example: `nums = [4, 1, 2, 1, 2]`
+
+1. Start with 0.
+2. XOR in every number. Seeing the same number twice cancels it out.
+3. Only the single one is left.
+
+Key idea: XOR cancels pairs: x ^ x = 0, and order does not matter. XOR everything and only the loner survives.
+
+```java
+public int singleNumber(int[] nums) {
+    int x = 0;
+    for (int v : nums) {
+        x ^= v;
+    }
+    return x;
+}
+```
+
+```python
+def singleNumber(nums):
+    x = 0
+    for v in nums:
+        x ^= v
+    return x
+```
+
+## Minimum Flips to Make a OR b Equal to c (LeetCode 1318)
+
+Page: https://leet-visual-eosin.vercel.app/p/minimum-flips-to-make-a-or-b-equal-to-c
+Topic: Bit Manipulation. Difficulty: Medium. Time: O(log n). Space: O(1).
+
+Flip as few bits of a and b as possible so that a OR b equals c.
+
+Example: `a = 2, b = 6, c = 5`
+
+1. Look at one bit position at a time.
+2. c wants 0: turn off every 1 in a and b.
+3. c wants 1: if a and b are both 0, turn one on.
+
+Key idea: Each bit position is independent. If c wants 0, every 1 in a or b there must go. If c wants 1, a single 1 is enough.
+
+```java
+public int minFlips(int a, int b, int c) {
+    int flips = 0;
+    while (a > 0 || b > 0 || c > 0) {
+        int x = a & 1, y = b & 1, z = c & 1;
+        if (z == 0) flips += x + y;
+        else if (x + y == 0) flips += 1;
+        a >>= 1; b >>= 1; c >>= 1;
+    }
+    return flips;
+}
+```
+
+```python
+def minFlips(a, b, c):
+    flips = 0
+    while a or b or c:
+        x, y, z = a & 1, b & 1, c & 1
+        if z == 0: flips += x + y
+        elif x + y == 0: flips += 1
+        a >>= 1; b >>= 1; c >>= 1
+    return flips
+```
+
+## Implement Trie (Prefix Tree) (LeetCode 208)
+
+Page: https://leet-visual-eosin.vercel.app/p/implement-trie-prefix-tree
+Topic: Trie. Difficulty: Medium. Time: O(word length) per call. Space: O(total letters).
+
+Build a structure that can store words, check whether a word was stored, and check whether any stored word starts with a given prefix.
+
+Example: `insert car, cat, dog; search cat; search ca; startsWith ca`
+
+1. Insert: follow the letters down. Make a node when one is missing. Mark the end.
+2. Search: follow the letters. The last one must be marked as an end.
+3. Prefix: following the letters without falling off is enough.
+
+Key idea: Words that share a beginning share a path from the root. Each node is one letter, and a flag marks where a complete word ends.
+
+```java
+class Trie {
+    private Map<Character, Trie> kids = new HashMap<>();
+    private boolean end = false;
+
+    public void insert(String word) {
+        Trie node = this;
+        for (char ch : word.toCharArray()) {
+            if (!node.kids.containsKey(ch)) node.kids.put(ch, new Trie());
+            node = node.kids.get(ch);
+        }
+        node.end = true;
+    }
+
+    private Trie walk(String s) {
+        Trie node = this;
+        for (char ch : s.toCharArray()) {
+            if (!node.kids.containsKey(ch)) return null;
+            node = node.kids.get(ch);
+        }
+        return node;
+    }
+
+    public boolean search(String word) {
+        Trie node = walk(word);
+        return node != null && node.end;
+    }
+
+    public boolean startsWith(String prefix) {
+        return walk(prefix) != null;
+    }
+}
+```
+
+```python
+class Trie:
+    def __init__(self):
+        self.kids = {}; self.end = False
+    def insert(self, word):
+        node = self
+        for ch in word:
+            node = node.kids.setdefault(ch, Trie())
+        node.end = True
+    def walk(self, s):
+        node = self
+        for ch in s:
+            if ch not in node.kids: return None
+            node = node.kids[ch]
+        return node
+    def search(self, word):
+        node = self.walk(word)
+        return bool(node and node.end)
+    def startsWith(self, prefix):
+        return self.walk(prefix) is not None
+```
+
+## Search Suggestions System (LeetCode 1268)
+
+Page: https://leet-visual-eosin.vercel.app/p/search-suggestions-system
+Topic: Trie. Difficulty: Medium. Time: O(n log n + n + m). Space: O(1) extra.
+
+As a search word is typed letter by letter, suggest up to three products that start with what has been typed, in alphabetical order.
+
+Example: `products = [mobile, mouse, moneypot, monitor, mousepad], word = "mouse"`
+
+1. Sort the products from A to Z.
+2. After each typed letter, drop products from both ends that do not match.
+3. Show the first three that are left.
+
+Key idea: In a sorted list, all words sharing a prefix sit next to each other. Two pointers squeeze in on that block as each letter is typed. (A trie works too; this is the lighter route.)
+
+```java
+public List<List<String>> suggestedProducts(String[] products, String word) {
+    Arrays.sort(products);
+    List<List<String>> ans = new ArrayList<>();
+    int l = 0, r = products.length - 1;
+    for (int i = 0; i < word.length(); i++) {
+        char ch = word.charAt(i);
+        while (l <= r && (products[l].length() <= i || products[l].charAt(i) != ch)) {
+            l++;
+        }
+        while (l <= r && (products[r].length() <= i || products[r].charAt(i) != ch)) {
+            r--;
+        }
+        List<String> row = new ArrayList<>();
+        for (int j = l; j < Math.min(l + 3, r + 1); j++) row.add(products[j]);
+        ans.add(row);
+    }
+    return ans;
+}
+```
+
+```python
+def suggestedProducts(products, word):
+    products.sort()
+    ans = []; l, r = 0, len(products) - 1
+    for i, ch in enumerate(word):
+        while l <= r and (len(products[l]) <= i or products[l][i] != ch):
+            l += 1
+        while l <= r and (len(products[r]) <= i or products[r][i] != ch):
+            r -= 1
+        ans.append(products[l:min(l + 3, r + 1)])
+    return ans
+```
+
+## Non-overlapping Intervals (LeetCode 435)
+
+Page: https://leet-visual-eosin.vercel.app/p/non-overlapping-intervals
+Topic: Intervals. Difficulty: Medium. Time: O(n log n). Space: O(1).
+
+Remove as few intervals as possible so that none of the rest overlap. Touching end-to-start is fine.
+
+Example: `intervals = [[1,2],[2,3],[3,4],[1,3]]`
+
+1. Sort by finishing time: earliest finish first.
+2. Starts after the last one ended? Keep it.
+3. Overlaps? Remove it and count it.
+
+Key idea: Sort by where each interval ends. The one that finishes earliest leaves the most room for the others, so always keep it.
+
+```java
+public int eraseOverlapIntervals(int[][] intervals) {
+    Arrays.sort(intervals, (x, y) -> Integer.compare(x[1], y[1]));
+    int end = Integer.MIN_VALUE, removed = 0;
+    for (int[] iv : intervals) {
+        if (iv[0] >= end) end = iv[1];
+        else removed++;
+    }
+    return removed;
+}
+```
+
+```python
+def eraseOverlapIntervals(intervals):
+    intervals.sort(key=lambda x: x[1])
+    end = -inf; removed = 0
+    for s, e in intervals:
+        if s >= end: end = e
+        else: removed += 1
+    return removed
+```
+
+## Minimum Number of Arrows to Burst Balloons (LeetCode 452)
+
+Page: https://leet-visual-eosin.vercel.app/p/minimum-number-of-arrows-to-burst-balloons
+Topic: Intervals. Difficulty: Medium. Time: O(n log n). Space: O(1).
+
+Balloons are spans along a wall. An arrow shot straight up at x pops every balloon covering x. What is the fewest arrows needed?
+
+Example: `points = [[10,16],[2,8],[1,6],[7,12]]`
+
+1. Sort balloons by their right edge.
+2. First unpopped balloon: shoot at its right edge.
+3. That arrow also pops every balloon it touches. Skip those.
+
+Key idea: Sort by right edge and shoot at the right edge of the first unpopped balloon. That is the last possible spot for it, so it catches as many later balloons as it can.
+
+```java
+public int findMinArrowShots(int[][] points) {
+    Arrays.sort(points, (p, q) -> Integer.compare(p[1], q[1]));
+    int arrows = 0; long x = Long.MIN_VALUE;
+    for (int[] p : points) {
+        if (p[0] > x) {
+            arrows++;
+            x = p[1];
+        }
+    }
+    return arrows;
+}
+```
+
+```python
+def findMinArrowShots(points):
+    points.sort(key=lambda p: p[1])
+    arrows = 0; x = -inf
+    for s, e in points:
+        if s > x:
+            arrows += 1
+            x = e
+    return arrows
+```
+
+## Daily Temperatures (LeetCode 739)
+
+Page: https://leet-visual-eosin.vercel.app/p/daily-temperatures
+Topic: Monotonic Stack. Difficulty: Medium. Time: O(n). Space: O(n).
+
+For each day, how many days until a warmer one? Use 0 if it never gets warmer.
+
+Example: `temps = [73, 74, 75, 71, 69, 72, 76, 73]`
+
+1. Keep a pile of days still waiting for a warmer day.
+2. Today is warmer than the top of the pile? That day has its answer. Remove it.
+3. Then today joins the pile and waits too.
+
+Key idea: Keep a stack of days still waiting for warmth. A new day settles every cooler day on top of the stack in one go.
+
+```java
+public int[] dailyTemperatures(int[] temps) {
+    int[] ans = new int[temps.length];
+    Stack<Integer> st = new Stack<>();
+    for (int i = 0; i < temps.length; i++) {
+        while (!st.isEmpty() && temps[st.peek()] < temps[i]) {
+            int j = st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+    return ans;
+}
+```
+
+```python
+def dailyTemperatures(temps):
+    ans = [0] * len(temps)
+    st = []
+    for i, t in enumerate(temps):
+        while st and temps[st[-1]] < t:
+            j = st.pop()
+            ans[j] = i - j
+        st.append(i)
+    return ans
+```
+
+## Online Stock Span (LeetCode 901)
+
+Page: https://leet-visual-eosin.vercel.app/p/online-stock-span
+Topic: Monotonic Stack. Difficulty: Medium. Time: O(1) amortised. Space: O(n).
+
+Prices arrive one day at a time. For each, report how many days in a row (ending today) the price was at or below today's.
+
+Example: `prices: 100, 80, 60, 70, 60, 75, 85`
+
+1. Today counts as 1 day.
+2. Is the price on top of the pile lower or equal? Take over its days and remove it.
+3. Put today on the pile with its total days.
+
+Key idea: A price that is beaten by today will never matter again. Pop it and absorb its span, so each stack entry stands for a whole block of days.
+
+```java
+class StockSpanner {
+    private Stack<int[]> st = new Stack<>();
+
+    public int next(int price) {
+        int span = 1;
+        while (!st.isEmpty() && st.peek()[0] <= price) {
+            span += st.pop()[1];
+        }
+        st.push(new int[] {price, span});
+        return span;
+    }
+}
+```
+
+```python
+class StockSpanner:
+    def __init__(self):
+        self.st = []
+    def next(self, price):
+        span = 1
+        while self.st and self.st[-1][0] <= price:
+            span += self.st.pop()[1]
+        self.st.append((price, span))
+        return span
+```

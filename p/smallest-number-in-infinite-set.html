@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Smallest Number in Infinite Set (LeetCode 2336) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/smallest-number-in-infinite-set">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Smallest Number in Infinite Set (LeetCode 2336) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/smallest-number-in-infinite-set">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Smallest Number in Infinite Set (LeetCode 2336)","description":"Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…","url":"https://leet-visual-eosin.vercel.app/p/smallest-number-in-infinite-set","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Smallest Number in Infinite Set","item":"https://leet-visual-eosin.vercel.app/p/smallest-number-in-infinite-set"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Heap / Priority Queue</p>
+<h1>Smallest Number in Infinite Set</h1>
+<p>LeetCode 2336 · Medium · Heap / Priority Queue · Time O(log n) per call · Space O(numbers added back)</p>
+<p>A set starts with every positive integer. Support two operations: remove and return the smallest, and put a number back.</p>
+<p>Example: <code>pop, pop, addBack(1), pop, pop</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a counter for the next unused number.</li><li>Someone gave a number back? Hand that out first. Otherwise use the counter.</li><li>Numbers given back go into a small heap.</li></ol>
+<p><strong>Remember:</strong> The untouched numbers are always &quot;everything from <code>next</code> upward&quot;, so a counter covers them. Only numbers that were put back need a heap.</p>
+<h2>Java solution</h2>
+<pre><code>class SmallestInfiniteSet {
+    private int next = 1;
+    private PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;();
+    private Set&lt;Integer&gt; added = new HashSet&lt;&gt;();
+
+    public int popSmallest() {
+        if (!heap.isEmpty()) {
+            int x = heap.poll(); added.remove(x);
+            return x;
+        }
+        next++;
+        return next - 1;
+    }
+
+    public void addBack(int num) {
+        if (num &lt; next &amp;&amp; !added.contains(num)) {
+            heap.add(num); added.add(num);
+        }
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class SmallestInfiniteSet:
+    def __init__(self):
+        self.next = 1
+        self.heap = []; self.added = set()
+    def popSmallest(self):
+        if self.heap:
+            x = heappop(self.heap); self.added.remove(x)
+            return x
+        self.next += 1
+        return self.next - 1
+    def addBack(self, num):
+        if num &lt; self.next and num not in self.added:
+            heappush(self.heap, num); self.added.add(num)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>A counter and a heap.</strong> Nothing has been removed yet, so the smallest is simply <code>next</code>.</li>
+<li><strong>popSmallest().</strong> The heap is empty. Return 1 and advance the counter.</li>
+<li><strong>popSmallest().</strong> The heap is empty. Return 2 and advance the counter.</li>
+<li><strong>addBack(1).</strong> 1 is below <code>next</code>, so it is currently missing. Put it in the heap.</li>
+<li><strong>popSmallest().</strong> The heap is not empty, and anything in it is smaller than <code>next</code>. Return 1.</li>
+<li><strong>popSmallest().</strong> The heap is empty. Return 3 and advance the counter.</li></ol>
+<p>Previous: <a href="/p/kth-largest-element-in-an-array">Kth Largest Element in an Array</a>. Next: <a href="/p/maximum-subsequence-score">Maximum Subsequence Score</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

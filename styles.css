@@ -202,3 +202,14 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 
 /* Phones: show only the easy step that is running, so the scene stays in view */
 @media (max-width: 640px) { .easy li:not(.now) { display: none; } }
+
+/* Plain-text version of each page: what crawlers, AI agents and visitors without JavaScript get.
+   With JavaScript on it stays invisible for the moment until the app takes over. */
+.js .doc { visibility: hidden; }
+.doc { max-width: 820px; margin: 0 auto; padding: 24px 0; line-height: 1.6; }
+.doc pre { overflow-x: auto; padding: 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); font: 13px/1.5 var(--mono); }
+
+.ghlink { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border: 2px solid var(--line); border-radius: 11px; background: var(--card); color: var(--ink); font-weight: 600; font-size: 14px; text-decoration: none; flex: none; }
+.ghlink:hover { border-color: var(--accent); }
+@media (max-width: 980px) { .ghlink { padding: 0 9px; } .ghlink span { display: none; } }
+@media (max-width: 640px) { .top { gap: 8px; padding: 10px 14px; } .brand span:last-child { display: none; } }

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Removing Stars From a String (LeetCode 2390) Explained Step by Step | Leet 75</title>
+  <meta name="description" content="Removing Stars From a String, animated step by step with Java and Python code. Each star deletes itself and the closest surviving letter to its left. What…">
+  <link rel="canonical" href="https://leet-visual-eosin.vercel.app/p/removing-stars-from-a-string">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Removing Stars From a String (LeetCode 2390) Explained Step by Step | Leet 75">
+  <meta property="og:description" content="Removing Stars From a String, animated step by step with Java and Python code. Each star deletes itself and the closest surviving letter to its left. What…">
+  <meta property="og:url" content="https://leet-visual-eosin.vercel.app/p/removing-stars-from-a-string">
+  <meta property="og:image" content="https://leet-visual-eosin.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Removing Stars From a String (LeetCode 2390)","description":"Removing Stars From a String, animated step by step with Java and Python code. Each star deletes itself and the closest surviving letter to its left. What…","url":"https://leet-visual-eosin.vercel.app/p/removing-stars-from-a-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://leet-visual-eosin.vercel.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://leet-visual-eosin.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://leet-visual-eosin.vercel.app/"},{"@type":"ListItem","position":2,"name":"Removing Stars From a String","item":"https://leet-visual-eosin.vercel.app/p/removing-stars-from-a-string"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/">All problems</a> / Stack</p>
+<h1>Removing Stars From a String</h1>
+<p>LeetCode 2390 · Medium · Stack · Time O(n) · Space O(n)</p>
+<p>Each star deletes itself and the closest surviving letter to its left. What text is left?</p>
+<p>Example: <code>s = &quot;leet**cod*e&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a pile of letters.</li><li>A letter goes on top of the pile. A star removes the top one.</li><li>What is left in the pile is the answer.</li></ol>
+<p><strong>Remember:</strong> &quot;The closest letter to the left&quot; is whatever was added most recently. That is exactly the top of a stack.</p>
+<h2>Java solution</h2>
+<pre><code>public String removeStars(String s) {
+    StringBuilder st = new StringBuilder();
+    for (char ch : s.toCharArray()) {
+        if (ch == '*') st.deleteCharAt(st.length() - 1);
+        else st.append(ch);
+    }
+    return st.toString();
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def removeStars(s):
+    st = []
+    for ch in s:
+        if ch == &quot;*&quot;: st.pop()
+        else: st.append(ch)
+    return &quot;&quot;.join(st)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Read left to right.</strong> Letters are pushed on a stack. A star pops one off.</li>
+<li><strong>Push &quot;l&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>Push &quot;e&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>Push &quot;e&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>Push &quot;t&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>Star.</strong> The star removes &quot;t&quot;, the most recent letter.</li>
+<li><strong>Star.</strong> The star removes &quot;e&quot;, the most recent letter.</li>
+<li><strong>Push &quot;c&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>Push &quot;o&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>Push &quot;d&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>Star.</strong> The star removes &quot;d&quot;, the most recent letter.</li>
+<li><strong>Push &quot;e&quot;.</strong> A letter goes on top of the stack.</li>
+<li><strong>What survived.</strong> The stack, bottom to top, is the answer: &quot;lecoe&quot;.</li></ol>
+<p>Previous: <a href="/p/equal-row-and-column-pairs">Equal Row and Column Pairs</a>. Next: <a href="/p/asteroid-collision">Asteroid Collision</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
