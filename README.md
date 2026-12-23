@@ -85,3 +85,7 @@ Vercel deploys every push to `main`. Page views are counted with Vercel Web Anal
 ## Note
 
 An independent study aid, not affiliated with LeetCode. Problem names refer to the LeetCode 75 study plan; the explanations are original.
+
+## License
+
+[MIT](LICENSE)
