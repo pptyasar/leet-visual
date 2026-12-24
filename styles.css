@@ -14,7 +14,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-code, kbd, pre { font-family: var(--mono); }
+code, kbd, pre { font-family: var(--mono); font-variant-ligatures: none; } /* show != as it is typed */
 code { background: var(--accent-soft); color: var(--accent); padding: .08em .38em; border-radius: 6px; font-size: .9em; }
 kbd { border: 1.5px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 0 .4em; font-size: .78em; background: var(--card); }
 h1, h2, h3, h4, p { margin: 0; }
@@ -343,3 +343,39 @@ mark { background: var(--on); color: #1d2233; border-radius: 5px; padding: 0 .22
   .spotcard { flex-wrap: wrap; gap: 12px 16px; padding: 14px 16px; }
   .spotcard .sct { flex: 1 1 100%; order: -1; } .spotcard .pics { grid-template-columns: repeat(4, auto); gap: 8px; } .spotcard .pics .pic { width: 46px; height: 28px; }
 }
+
+/* Build the code */
+.btask { font-size: 17px; margin-top: 2px; }
+.bcount { font: 700 13px var(--mono); background: var(--ok-soft); color: var(--ok); padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
+.bcode .codep { border-radius: 14px; }
+.bls { padding: 4px 8px 12px; }
+.bl { border-radius: 8px; border: 2px solid transparent; padding: 0 8px; }
+.bl pre { margin: 0; font: 13.5px/1.55 var(--mono); font-variant-ligatures: none; color: var(--codeink); white-space: pre-wrap; }
+.bl.given { opacity: .55; }
+.bl.gap i { display: inline-block; vertical-align: middle; width: min(240px, 60%); height: 18px; border: 2px dashed #3a4058; border-radius: 7px; font-style: normal; }
+.bl.gap.next i { height: 22px; border-color: var(--on); color: var(--on); font-size: 12px; line-height: 18px; padding: 0 8px; }
+.bl.last { background: rgba(69, 192, 138, .2); border-color: var(--ok); }
+.bsay { margin-top: 12px; padding: 10px 13px; min-height: 66px; border-radius: 13px; border: 2px solid var(--accent); background: var(--accent-soft); font-size: 15.5px; line-height: 1.45; }
+.bsay.bad { border-color: var(--bad); background: var(--bad-soft); } .bsay.bad b { color: var(--bad); } .bsay.bad code { background: var(--card); color: inherit; }
+.bsay.ok { min-height: 0; border-color: var(--ok); background: var(--ok-soft); } .bsay.ok b { color: var(--ok); }
+.tray { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.tray button { min-height: 44px; padding: 7px 13px; border: 2px solid var(--ink); border-radius: 11px; background: var(--card); box-shadow: 0 4px 0 var(--ink); font: 700 13.5px/1.4 var(--mono); font-variant-ligatures: none; text-align: left; }
+.tray button:hover { background: var(--on-soft); }
+.bcode > .skip { padding-top: 12px; font-size: 14px; }
+.bend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.again { position: absolute; right: 12px; top: 12px; padding: 6px 11px; border: 2px solid var(--line); border-radius: 11px; background: var(--card); font-weight: 600; font-size: 13.5px; }
+.brun { align-self: start; position: sticky; min-height: 0; }
+.build .sshow { flex: none; min-height: 0; height: clamp(230px, 100dvh - 380px, 440px); }
+.bout { display: flex; gap: 4px 30px; padding: 11px 16px; border-top: 2px solid var(--line); background: var(--card); }
+.bout small { display: block; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+.bout b { font: 700 15px var(--mono); } .bout b.ok { color: var(--ok); }
+.buildbtn { width: 100%; margin-top: 10px; background: var(--on); color: #1d2233; }
+@media (max-width: 980px) {
+  .build:not(.told) .sscene { display: flex; }
+  .build .brun { order: -1; align-self: stretch; z-index: 5; }
+  .build .shead { order: -2; }
+  .build .sshow { height: 135px; }
+  .again span { display: none; }
+  .bout { gap: 2px 18px; padding: 8px 14px; } .bout b { font-size: 13.5px; }
+}
+@media (max-width: 640px) { .bl pre { font-size: 12.5px; } .bls { padding: 2px 4px 8px; } .tray button { font-size: 13px; } .btask { font-size: 15.5px; } .bcount { padding: 4px 10px; font-size: 12px; } }

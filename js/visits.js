@@ -30,6 +30,7 @@ export function stepShown(p, step, steps, language) {
 }
 
 export const guessed = (p, step, choice, right) => send('guess_made', { lesson: p.slug, step, choice, right });
+export const codeBuilt = (p, language, misses, hints) => send('code_built', { lesson: p.slug, language, misses, hints });
 export const patternGuessed = (pattern, choice, right, clues) => send('pattern_guessed', { pattern, choice, right, clues });
 
 if (on) {

@@ -4,6 +4,8 @@ import { EASY } from './easy.js';
 import { QUIZ } from './quiz.js';
 import { SPOT, icon } from './spot.js';
 import { spotPage, spotKey } from './spot-page.js';
+import { BUILD } from './build.js';
+import { buildPage, buildKey } from './build-page.js';
 import { pageOpened, stepShown, guessed } from './visits.js';
 
 const bySlug = new Map(ALL.map((p) => [p.slug, p]));
@@ -64,7 +66,7 @@ function home() {
     </a>
     <div class="filter"><input id="q" type="search" placeholder="Filter by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>
     <div id="list">${cards()}</div>`;
-  startDemo();
+  startDemo(HOME_REEL.map((s) => stepsOf(bySlug.get(s))), 1500);
   const input = document.getElementById('q');
   input.addEventListener('input', () => { query = input.value; document.getElementById('list').innerHTML = cards(); });
   if (focusSearch) { focusSearch = false; input.focus(); input.scrollIntoView({ block: 'center' }); }
@@ -91,16 +93,18 @@ function cards() {
   return sections || '<p class="none">No problems match that filter.</p>';
 }
 
-// Plays lessons on their own, one after another, in the box with the "demo" canvas.
-function startDemo(slugs = ['container-with-most-water', 'asteroid-collision', 'daily-temperatures', 'reverse-linked-list'], pause = 1500) {
-  const reel = slugs.map((s) => stepsOf(bySlug.get(s)));
+// Plays lists of steps on their own, one after another, in the box with the "demo" canvas. once: stop at the end.
+const HOME_REEL = ['container-with-most-water', 'asteroid-collision', 'daily-temperatures', 'reverse-linked-list'];
+function startDemo(reel, pause, once) {
   let r = 0, i = 0;
   demo = new Stage(document.getElementById('demo'), { interactive: false, max: 54, hud: false });
   const put = () => { document.getElementById('demotag').textContent = reel[r][i].title; demo.show(i); };
+  if (once && demo.still) i = reel[0].length - 1;
   demo.setLesson(reel[0]); put();
   if (demo.still) return;
   demoTimer = setInterval(() => {
     if (document.hidden) return;
+    if (once && i === reel[0].length - 1) { clearInterval(demoTimer); return; }
     if (++i >= reel[r].length) { i = 0; r = (r + 1) % reel.length; demo.setLesson(reel[r]); }
     put();
   }, pause);
@@ -111,7 +115,17 @@ function startDemo(slugs = ['container-with-most-water', 'asteroid-collision', '
 function spot() {
   stop(); closeStage();
   setHead(SPOT_TITLE, '/spot');
-  spotPage(app, (slug) => { closeStage(); if (slug) startDemo([slug], 2200); });
+  spotPage(app, (slug) => { closeStage(); if (slug) startDemo([stepsOf(bySlug.get(slug))], 2200); });
+  pill();
+}
+
+// ---------- Build the code ----------
+
+const onBuild = (c) => c && location.hash === '#build' && BUILD[c.p.n];
+function build(p) {
+  stop(); closeStage(); delete app.dataset.slug;
+  setHead(`Build the code: ${p.title} | Leet 75`, `/p/${p.slug}`);
+  buildPage(app, p, lang, langSwitch(), (steps) => { closeStage(); startDemo([steps], 950, true); });
   pill();
 }
 
@@ -163,7 +177,7 @@ function lesson(p, stepNo) {
     <h3>${esc(s.title)}</h3>
     <p>${secret ? 'Look at the scene, then make your guess.' : fmt(s.text)}</p>
     ${quizHtml(p, i + 1)}
-    ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>${scoreHtml(p)}` : ''}
+    ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>${scoreHtml(p)}${BUILD[p.n] ? `<a class="btn buildbtn" href="/p/${p.slug}#build">Now build the code yourself →</a>` : ''}` : ''}
     <div class="nav"${ask ? ' hidden' : ''}>
       <button class="btn ghost" id="backBtn" type="button" ${i === 0 ? 'disabled' : ''}>← Back</button>
       ${i < n - 1
@@ -186,6 +200,7 @@ function lesson(p, stepNo) {
             <span class="badge">Time ${esc(p.time)}</span><span class="badge">Space ${esc(p.space)}</span>
             <span class="badge">${n} steps</span>
             <a class="badge link" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Try it on LeetCode ↗</a>
+            ${BUILD[p.n] ? `<a class="badge link" href="/p/${p.slug}#build">Build the code</a>` : ''}
           </div>
           <p class="ask">${fmt(p.ask)}</p>
           <p class="input"><b>Example</b> <code>${esc(p.input)}</code></p>
@@ -317,10 +332,11 @@ function countView(path, route) {
 
 function route() {
   const c = current();
-  if (c) lesson(c.p, c.step);
+  if (onBuild(c)) build(c.p);
+  else if (c) lesson(c.p, c.step);
   else { delete app.dataset.slug; if (onSpot()) spot(); else home(); }
   if (c) countView('/p/' + c.p.slug, '/p/[slug]'); else if (onSpot()) countView('/spot', '/spot'); else countView('/', '/'); // after drawing, so the page title is right
-  if (c) { const n = stepsOf(c.p).length; stepShown(c.p, Math.min(Math.max(c.step, 1), n), n, lang); }
+  if (c && !onBuild(c)) { const n = stepsOf(c.p).length; stepShown(c.p, Math.min(Math.max(c.step, 1), n), n, lang); }
 }
 
 window.addEventListener('popstate', route);
@@ -338,6 +354,7 @@ window.addEventListener('keydown', (e) => {
   const c = current();
   if (onSpot()) spotKey(e);
   if (!c) return;
+  if (onBuild(c)) { buildKey(e); return; }
   const n = stepsOf(c.p).length, asking = waitingGuess(c.p, c.step);
   if (asking && /^[1-9]$/.test(e.key)) guess(c.p, c.step, e.key - 1);
   else if (asking && e.key === 'ArrowRight') document.querySelector('.quiz').animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 180);

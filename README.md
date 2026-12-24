@@ -69,6 +69,8 @@ Then open http://localhost:4375. The analytics script only exists on Vercel, so 
 | `js/quiz.js` | The "guess the next move" questions, by problem number |
 | `js/spot.js` | "Spot the pattern": the problems, the clue words and why the other patterns fail |
 | `js/spot-page.js` | The page at `/spot` that plays them |
+| `js/build.js` | "Build the code": the mixed-up lines, the traps and the hints, by problem number |
+| `js/build-page.js` | The page at `/p/<name>#build` that plays them |
 | `js/visits.js` | Cookieless visit counts with PostHog, on the live site only |
 | `js/trace.js` | Helpers a lesson uses to record its steps |
 | `js/problems/p1.js` to `p5.js` | The 75 problems: text, Python solution, and the run that produces the steps |
