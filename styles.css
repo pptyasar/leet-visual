@@ -96,7 +96,6 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 .panel h4 { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--mute); margin-bottom: 8px; }
 .stepno { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
 .step h3 { font-size: 21px; margin: 4px 0 8px; letter-spacing: -.01em; }
-.step p { min-height: 4.6em; }
 .nav { display: flex; gap: 10px; margin-top: 14px; }
 .nav .primary { flex: 1; min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 .keys { margin-top: 12px; font-size: 12px; color: var(--mute); }
@@ -127,16 +126,18 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 /* Scene */
 .main { display: grid; gap: 12px; min-width: 0; }
 /* "The idea": one running line of thought. Plain text on purpose, so it does not look like tabs. */
-.idea { display: flex; gap: 14px; align-items: center; min-height: 42px; padding: 0 4px; }
-.idea small { flex: none; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
+.idea { display: flex; gap: 14px; align-items: flex-start; min-height: 42px; padding: 0 4px; }
+.idea small { flex: none; padding-top: 1px; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
 .idea ol { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; gap: 24px; }
 .idea li { position: relative; flex: 0 1 auto; display: flex; gap: 8px; align-items: flex-start; color: var(--mute); font-size: 14px; line-height: 1.4; transition: color .3s; }
 .idea li:not(:first-child)::before { content: "→"; position: absolute; left: -19px; color: var(--mute); }
 .idea li b { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 700 11.5px var(--mono); background: var(--dim); transition: background .3s; }
 .idea li.was b { background: var(--ok-soft); color: var(--ok); }
-.idea li.now { color: var(--ink); font-weight: 600; }
+.idea li.now { color: var(--ink); }
 .idea li.now b { background: var(--on); color: #1d2233; }
-.idea li.veiled:not(:first-child), .idea li.veiled:first-child b { display: none; }
+/* Ideas still to come keep their place, so nothing moves when they appear */
+.idea li.veiled { visibility: hidden; }
+.idea li.veiled:first-child::after { content: "How would you solve it?"; visibility: visible; position: absolute; left: 0; top: 0; font-style: italic; white-space: nowrap; }
 .stage { position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--edge); height: 430px; overflow: hidden; }
 .scroller { position: absolute; inset: 0; overflow-x: auto; overflow-y: hidden; }
 .stage canvas { display: block; cursor: grab; }
@@ -153,7 +154,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 .hint { position: absolute; right: 14px; bottom: 8px; font: 500 11px var(--mono); color: var(--mute); pointer-events: none; }
 .step h3, .step h3 + p { animation: rise .32s ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-.remember { margin-top: 8px; padding: 8px 11px; border-radius: 11px; background: var(--ok-soft); font-size: 14px !important; min-height: 0 !important; }
+.remember { margin-top: 8px; padding: 8px 11px; border-radius: 11px; background: var(--ok-soft); font-size: 14px !important; }
 .remember b { color: var(--ok); }
 .ln { transition: background .3s, border-color .3s; }
 
@@ -180,7 +181,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
   body:has(main[data-slug]) .foot { display: none; }
   main[data-slug] { flex: 1; min-height: 0; width: 100%; max-width: 1500px; padding: 12px 20px 14px; }
   .lesson { height: 100%; grid-template-columns: minmax(0, 1fr) 450px; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px 16px; }
-  .lhead { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+  .lhead { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
   .lhead .crumb { flex: 0 0 100%; margin: 0; }
   .lhead h1 { font-size: 26px; }
   .lhead .badges { margin: 0; }
@@ -188,11 +189,10 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
   .lhead .input { flex: 0 0 100%; margin: 0; font-size: 13px; }
   .main { height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
   .stage { min-height: 0; height: auto; }
-  .side { position: static; display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+  .side { grid-column: 2; grid-row: 1 / 3; position: static; display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
   .side .panel { padding: 13px 15px; }
-  .side .step { flex: none; }
   .step h3 { font-size: 19px; margin: 2px 0 6px; }
-  .step p { min-height: 3.1em; font-size: 15px; }
+  .step p { font-size: 15px; }
   .nav { margin-top: 10px; }
   .keys { margin-top: 8px; }
   .side .codep { flex: 1; min-height: 0; padding: 0; display: flex; flex-direction: column; }
@@ -202,7 +202,6 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 }
 @media (min-width: 981px) and (min-height: 600px) and (max-height: 780px) {
   .keys, .lhead .input { display: none; }
-  .step p { min-height: 2.9em; }
 }
 @media (min-width: 981px) and (min-height: 600px) and (max-height: 700px) {
   .idea li { font-size: 13px; }
@@ -211,7 +210,8 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 
 /* Phones: show only the idea that is running, so the scene stays in view */
 @media (max-width: 640px) {
-  .idea li:not(.now), .idea li:not(:first-child)::before { display: none; }
+  .idea ol { display: grid; } .idea li { grid-area: 1 / 1; } /* all in one place, so the tallest one sets the height */
+  .idea li:not(.now) { visibility: hidden; } .idea li:not(:first-child)::before { display: none; }
   /* The problem, then the scene, then how far you are. Badges and code come after. */
   main[data-slug] { padding-top: 12px; }
   .lesson { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
@@ -244,7 +244,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 /* Guess the next move, and "Think first" */
 [hidden] { display: none !important; }
 .quiz { margin-top: 10px; padding: 11px 12px 12px; border-radius: 13px; border: 2px solid var(--accent); background: var(--accent-soft); }
-.step .quiz p { min-height: 0; font-size: 15px; animation: none; }
+.step .quiz p { font-size: 15px; animation: none; }
 .quiz .qq b { color: var(--accent); margin-right: 4px; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
 .opts button { flex: 1 1 auto; min-height: 44px; padding: 7px 14px; font-weight: 700; font-size: 15px; border: 2px solid var(--ink); border-radius: 11px; background: var(--card); box-shadow: 0 3px 0 var(--ink); }
@@ -255,8 +255,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 .opts .other { opacity: .5; }
 .skip { border: 0; background: none; padding: 6px 0 0; font-size: 13px; color: var(--mute); text-decoration: underline; }
 .step .quiz .why { margin-top: 9px; }
-.step .score { min-height: 0; margin-top: 8px; font-size: 14px; }
-.idea li.veiled span { font-style: italic; opacity: .8; }
+.step .score { margin-top: 8px; font-size: 14px; }
 .cover { display: none; padding: 6px 16px 16px; color: var(--codeink); font-size: 14.5px; overflow: auto; }
 .cover ol { margin: 10px 0 0; padding-left: 20px; }
 .cover code { background: rgba(255, 255, 255, .12); color: inherit; }
@@ -268,15 +267,13 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 
 /* Small screens: the step card stays at the bottom, so Next and the questions are always in reach */
 @media (max-width: 980px) {
-  .side .step { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; max-height: 52dvh; overflow-y: auto; border-radius: 18px 18px 0 0; border-width: 2px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(0, 0, 0, .16); }
+  .side .step { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; height: var(--card-h); border-radius: 18px 18px 0 0; border-width: 2px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(0, 0, 0, .16); }
   .step h3 { font-size: 18px; margin: 0 0 3px; }
-  .step p { min-height: 2.9em; font-size: 15px; line-height: 1.45; }
+  .step p { font-size: 15px; line-height: 1.45; }
   .keys { display: none; }
   .nav { margin-top: 9px; }
 }
 @media (max-width: 640px) { .stage { height: 310px; } }
-.step:has(.quiz) > p:not(.remember) { min-height: 0; }
-.step:has(.quiz) .keys { display: none; }
 @media (max-width: 640px) and (max-height: 700px) { .stage { height: 210px; } .lhead .input { display: none; } .lhead h1 { font-size: 21px; } .lhead .ask { line-height: 1.35; font-size: 15px; } main[data-slug] { padding-top: 8px; } .lesson { gap: 5px; } }
 @media (max-width: 980px) { .stage { min-height: 0; } }
 @media (min-width: 981px) { .cover { padding: 0 16px 8px; } .coverbtns { margin-top: 8px; } .cover ol { margin-top: 6px; } }
@@ -288,11 +285,36 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
   .metric small { font-size: 10px; }
   .metric b { font-size: 13.5px; }
 }
-@media (max-width: 980px) {
-  .side .step:has(.quiz) { max-height: 57dvh; }
-  .side .step:has(.why) { max-height: 74dvh; }
-  .step .nav { position: sticky; bottom: calc(-12px - env(safe-area-inset-bottom)); margin-bottom: calc(-12px - env(safe-area-inset-bottom)); padding: 4px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--card); }
+/* The step card has one size for every step, with its buttons fixed at the bottom. Next, the code and the scene never move. */
+.side .step { --card-h: 360px; display: flex; flex-direction: column; flex: none; height: var(--card-h); }
+.cbody { flex: 1; min-height: 0; overflow-y: auto; }
+.step .nav { flex: none; }
+.side .step.tight :is(.cbody > p, .quiz p) { font-size: 14px; line-height: 1.36; }
+.side .step.tight h3 { font-size: 17px; margin: 0 0 2px; }
+.side .step.tight .quiz { padding: 6px 10px 7px; margin-top: 5px; }
+.side .step.tight :is(.opts, .why) { margin-top: 5px; }
+.side .step.tight .opts { gap: 5px; }
+.side .step.tight .opts button:disabled { min-height: 28px; padding: 1px 10px; font-size: 14px; }
+.side .step.tight .remember { margin-top: 5px; padding: 6px 10px; }
+.step:not(:has(.quiz, .remember)) h3 + p { font-size: 17px; line-height: 1.5; } /* no question: room for bigger words */
+.skipbtn { flex: 1; min-width: 0; }
+.step .playbtn { display: none; }
+.timeline .playbtn { min-width: 92px; }
+.side .step .quiz { padding: 8px 11px 10px; margin-top: 8px; } .side .step .opts { margin-top: 7px; } .side .step .why { margin-top: 7px; }
+@media (min-width: 981px) { .step .opts button { min-height: 38px; padding: 4px 12px; } .step .buildbtn { padding: 6px 16px; margin: 6px 0 5px; } }
+@media (min-width: 981px) and (min-height: 600px) { .side .step { --card-h: clamp(270px, 65%, 432px); } }
+@media (min-width: 981px) and (min-height: 600px) and (max-height: 780px) { .side .step { padding-top: 10px; padding-bottom: 11px; } .step .quiz p { font-size: 14px; line-height: 1.45; } }
+@media (min-width: 981px) and (min-height: 600px) and (max-height: 700px) { /* short laptop screens */
+  .side .step { --card-h: 67%; padding: 9px 14px; } .step .nav { margin-top: 7px; } .step .nav .btn { padding: 6px 14px; }
+  .step h3 { font-size: 17px; margin: 0 0 3px; } .step p, .step .quiz p { font-size: 14px; line-height: 1.45; } .step .opts button { min-height: 34px; font-size: 14px; } .codehead { padding: 7px 12px 3px 16px; }
 }
+@media (max-width: 980px) {
+  .side .step { --card-h: min(376px, 100dvh - 390px); }
+  .side .step.opening { height: auto; } /* step 1: leave room for the problem itself */
+  .step .playbtn { display: inline-flex; flex: none; width: 46px; padding: 0; } .step .playbtn span, .timeline .playbtn { display: none; }
+}
+@media (min-width: 641px) and (max-width: 980px) { .side .step { --card-h: 310px; } .side { order: 1; } }
+@media (max-width: 640px) and (max-height: 700px) { .side .step { --card-h: calc(100dvh - 290px); } }
 
 /* Spot the pattern */
 .pic { width: 60px; height: 36px; flex: none; fill: var(--card); stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

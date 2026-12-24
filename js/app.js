@@ -25,8 +25,8 @@ function codeLines(p, pyLines) {
 const langSwitch = () => `<span class="langs" role="group" aria-label="Code language">${Object.entries(LANGS).map(([k, v]) => `<button type="button" data-lang="${k}" class="${k === lang ? 'on' : ''}" aria-pressed="${k === lang}">${v}</button>`).join('')}</span>`;
 function paintLang() { document.getElementById('topLang').innerHTML = langSwitch(); }
 
-let timer = null, query = '', focusSearch = false;
-const stop = () => { clearInterval(timer); timer = null; };
+let playing = false, timer = null, query = '', focusSearch = false;
+const stop = () => { clearTimeout(timer); playing = false; };
 let stage = null, demo = null, demoTimer = null, speed = +localStorage.getItem('leet75.speed') || 1, codeKey = '', lastVars = {};
 function closeStage() { if (stage) stage.destroy(); if (demo) demo.destroy(); clearInterval(demoTimer); stage = demo = null; codeKey = ''; lastVars = {}; }
 
@@ -157,7 +157,7 @@ function quizHtml(p, step) {
   const got = guesses.get(p.slug + ':' + step), open = got === undefined;
   return `<div class="quiz"><p class="qq"><b>${open ? 'Your turn' : got === z.a ? '✓ Right' : got < 0 ? 'Skipped' : '✗ Not quite'}</b> ${esc(z.q)}</p>
     <div class="opts">${z.o.map((x, k) => `<button type="button" data-guess="${k}" class="${open ? '' : k === z.a ? 'right' : k === got ? 'wrong' : 'other'}" ${open ? '' : 'disabled'}>${esc(x)}</button>`).join('')}</div>
-    ${open ? '<button type="button" class="skip" data-guess="-1">Skip this question</button>' : `<p class="why" role="status">${esc(z.why)}</p>`}</div>`;
+    ${open ? '' : `<p class="why" role="status">${esc(z.why)}</p>`}</div>`;
 }
 function scoreHtml(p) {
   const all = QUIZ[p.n]; if (!all) return '';
@@ -179,23 +179,25 @@ function lesson(p, stepNo) {
   const pk = peek.get(p.slug); if (i === n - 1) pk.code = true;
   const shown = pk.code ? easy.length : Math.max(pk.hints, i ? phase + 1 : 0); // sentences of "the easy way" already uncovered
   const sameShell = app.dataset.slug === p.slug;
-  const cardHtml = `
+  const cardHtml = `<div class="cbody">
     <div class="stepno">Step ${i + 1} of ${n}</div>
     <h3>${esc(s.title)}</h3>
     <p>${secret ? 'Look at the scene, then make your guess.' : fmt(s.text)}</p>
     ${quizHtml(p, i + 1)}
     ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>${scoreHtml(p)}<a class="btn buildbtn" href="/p/${p.slug}#build">Now build the code yourself →</a>` : ''}
-    <div class="nav"${ask ? ' hidden' : ''}>
+    </div>
+    <div class="nav">
+      <button class="btn ghost playbtn" type="button"></button>
       <button class="btn ghost" id="backBtn" type="button" ${i === 0 ? 'disabled' : ''}>← Back</button>
-      ${i < n - 1
+      ${ask ? '<button class="btn ghost skipbtn" type="button" data-guess="-1">Skip this question →</button>' : i < n - 1
     ? `<button class="btn primary" id="nextBtn" type="button">${unread(p, i + 1) ? 'Start' : 'Next: ' + esc(steps[i + 1].title)} →</button>`
     : next ? `<a class="btn primary" href="/p/${next.slug}">Next problem: ${esc(next.title)} →</a>` : '<a class="btn primary" href="/">All 75 done. Back to the list</a>'}
     </div>
-    <div class="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>Space</kbd> ${timer ? 'pause' : 'play'} · <kbd>R</kbd> restart</div>`;
+    <div class="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>Space</kbd> ${playing && !ask ? 'pause' : 'play'} · <kbd>R</kbd> restart</div>`;
   const tl = steps.map((x, k) => `<a aria-label="Step ${k + 1}" class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="/p/${p.slug}#${k + 1}" title="${quiz && k > i ? 'Step ' + (k + 1) : esc(x.title)}">${k + 1}</a>`).join('');
 
   if (!sameShell) {
-    closeStage();
+    stop(); closeStage();
     app.dataset.slug = p.slug;
     app.innerHTML = `
       <div class="lesson">
@@ -213,7 +215,7 @@ function lesson(p, stepNo) {
           <p class="input"><b>Example</b> <code>${esc(p.input)}</code></p>
         </div>
         <div class="main">
-          <div class="idea"><small>The idea</small><ol id="easy">${easy.map((_, k) => `<li><b>${k + 1}</b><span></span></li>`).join('')}</ol></div>
+          <div class="idea"><small>The idea</small><ol id="easy">${easy.map((_, k) => `<li><b>${k + 1}</b><span>${fmt(easy[k][1])}</span></li>`).join('')}</ol></div>
           <div class="stage" id="stage">
             <div class="scroller"><canvas id="cv" role="img"></canvas></div>
             <div class="hud" id="hud"></div>
@@ -229,7 +231,7 @@ function lesson(p, stepNo) {
           <div class="panel codep"><div class="codehead" id="codehead"></div><div class="cover" id="cover"></div><div class="code" id="code"></div></div>
         </aside>
         <div class="timeline">
-          <button class="btn ghost small" id="playBtn" type="button"></button>
+          <button class="btn ghost small playbtn" type="button"></button>
           <div class="dots" id="dots"></div>
           <div class="pn">
             ${prev ? `<a href="/p/${prev.slug}" title="${esc(prev.title)}">← Previous problem</a>` : ''}
@@ -237,10 +239,9 @@ function lesson(p, stepNo) {
           </div>
         </div>
       </div>`;
-    document.getElementById('playBtn').addEventListener('click', () => toggle(p));
     document.getElementById('replayBtn').addEventListener('click', () => stage.replay());
     const sb = document.getElementById('speedBtn'), paint = () => { sb.textContent = speed + '×'; stage.speed = speed; };
-    sb.addEventListener('click', () => { const o = [0.5, 1, 1.5, 2]; speed = o[(o.indexOf(speed) + 1) % o.length]; localStorage.setItem('leet75.speed', speed); paint(); if (timer) { stop(); toggle(p); } });
+    sb.addEventListener('click', () => { const o = [0.5, 1, 1.5, 2]; speed = o[(o.indexOf(speed) + 1) % o.length]; localStorage.setItem('leet75.speed', speed); paint(); if (playing) route(); });
     stage = new Stage(document.getElementById('cv')); paint(); stage.setLesson(steps);
     window.scrollTo(0, 0);
   }
@@ -249,14 +250,18 @@ function lesson(p, stepNo) {
   hud(s, steps);
   [...document.getElementById('easy').children].forEach((el, k) => {
     el.className = (k === phase ? 'now' : k < phase ? 'was' : '') + (k < shown ? '' : ' veiled');
-    el.lastElementChild.innerHTML = k < shown ? fmt(easy[k][1]) : k ? '' : 'How would you solve it?';
   });
   document.querySelector('.codep').classList.toggle('covered', !pk.code);
   document.getElementById('cover').innerHTML = pk.code ? '' : `
     <p><b>Think first.</b> Try to solve it in your head before you look.</p>
     ${pk.hints ? `<ol>${easy.slice(0, pk.hints).map(([, tx]) => `<li>${fmt(tx)}</li>`).join('')}</ol>` : ''}
     <div class="coverbtns">${pk.hints < easy.length ? `<button type="button" id="hintBtn">Hint ${pk.hints + 1} of ${easy.length}</button>` : ''}<button type="button" id="codeBtn">Show the code</button></div>`;
-  document.getElementById('card').innerHTML = cardHtml;
+  const card = document.getElementById('card');
+  card.innerHTML = cardHtml;
+  card.classList.toggle('opening', !i && !card.querySelector('.quiz'));
+  const body = card.firstElementChild, long = () => body.scrollHeight > body.clientHeight;
+  card.classList.remove('tight'); card.classList.toggle('tight', long()); // too much for the card: smaller words, so all of it shows
+  if (card.querySelector('.why') && long()) body.scrollTop = body.scrollHeight;
   const box = document.getElementById('code');
   if (codeKey !== p.slug + lang) { // build once, then only move the highlight
     codeKey = p.slug + lang;
@@ -265,7 +270,11 @@ function lesson(p, stepNo) {
   }
   code.forEach((l, k) => box.children[k].classList.toggle('cur', l.cur));
   document.getElementById('dots').innerHTML = tl;
-  document.getElementById('playBtn').textContent = timer ? '❚❚ Pause' : '▶ Play';
+  document.querySelectorAll('.playbtn').forEach((b) => {
+    const on = playing && !ask;
+    b.innerHTML = on ? '❚❚<span> Pause</span>' : '▶<span> Play</span>'; b.ariaLabel = on ? 'Pause' : 'Play';
+    b.title = ask ? 'Skip the question and play on' : ''; b.onclick = () => toggle(p);
+  });
   const cur = document.querySelector('#code .cur');
   if (cur && box.scrollHeight > box.clientHeight) box.scrollTo({ top: Math.max(0, cur.offsetTop - box.clientHeight / 2), behavior: 'smooth' });
   document.getElementById('backBtn').addEventListener('click', () => go(p, i));
@@ -277,6 +286,10 @@ function lesson(p, stepNo) {
   on('codeBtn', () => { pk.code = true; route(); });
   on('againBtn', () => { for (const z of quiz) guesses.delete(p.slug + ':' + z.at); begun.delete(p.slug); go(p, 1); });
   keepSceneInView(!sameShell);
+  // Playing: move on once there was time to read. A question waits for its answer, and then the lesson plays on.
+  clearTimeout(timer);
+  const z = quizAt(p, i + 1), read = s.text.length + (z && !unread(p, i + 1) ? z.q.length + z.why.length : 0);
+  if (playing && !ask) timer = setTimeout(() => forward(p, i + 1), Math.min(Math.max(2600, 1200 + read * 25), 7000) / speed);
   if (!sameShell) { // text can still re-wrap while the page settles, so measure again
     const again = () => { if (app.dataset.slug === p.slug) keepSceneInView(true); };
     requestAnimationFrame(again); if (document.readyState !== 'complete') window.addEventListener('load', again, { once: true });
@@ -320,17 +333,14 @@ function setHead(title, path) {
   if (c) c.href = new URL(path, c.href).href;
 }
 
+// Play always moves at once: it skips an open question, and at the end it starts again from step 1.
 function toggle(p) {
-  if (timer) { stop(); route(); return; }
-  const c = current();
-  if (c && c.step >= stepsOf(p).length) go(p, 1);
-  timer = setInterval(() => {
-    const now = current();
-    if (now && waitingGuess(now.p, now.step)) { stop(); route(); return; } // the question pauses the lesson
-    if (!now || now.step >= stepsOf(now.p).length) { stop(); route(); return; }
-    forward(now.p, now.step);
-  }, 2600 / speed);
-  route();
+  const step = Math.min(Math.max(current().step, 1), stepsOf(p).length), ask = waitingGuess(p, step);
+  if (playing && !ask) { stop(); route(); return; }
+  playing = true;
+  if (ask) guess(p, step, -1);
+  else if (step === stepsOf(p).length) go(p, 1);
+  else forward(p, step);
 }
 
 // Count one page view per lesson opened, not one per step.
