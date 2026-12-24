@@ -2,7 +2,7 @@ import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE, SPOT_
 import { Stage } from './iso.js';
 import { EASY } from './easy.js';
 import { QUIZ } from './quiz.js';
-import { icon } from './spot.js';
+import { SPOT, icon } from './spot.js';
 import { spotPage, spotKey } from './spot-page.js';
 import { pageOpened, stepShown, guessed } from './visits.js';
 
@@ -59,7 +59,7 @@ function home() {
     </section>
     <a class="spotcard" href="/spot">
       <span class="pics">${['Two Pointers', 'Stack', 'Binary Tree · BFS', 'Sliding Window'].map(icon).join('')}</span>
-      <span class="sct"><b>Spot the pattern</b><span>10 short problems. Which trick solves each one? Knowing which one to use is half the work.</span></span>
+      <span class="sct"><b>Spot the pattern</b><span>${SPOT.length} short problems, 10 at a time. Which trick solves each one? Knowing which one to use is half the work.</span></span>
       <span class="btn primary">Play →</span>
     </a>
     <div class="filter"><input id="q" type="search" placeholder="Filter by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>

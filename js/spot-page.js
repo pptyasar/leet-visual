@@ -10,7 +10,7 @@ const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const 
 
 // The last answer to every question: 1 right, 0 wrong. Kept in this browser only.
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const id = (z) => z.t + '/' + z.see;
+const id = (z) => z.q.slice(0, 40);
 const known = (t, seen) => { const a = SPOT.filter((z) => z.t === t).map((z) => seen[id(z)]).filter((x) => x !== undefined); return a.length ? a.every(Boolean) : null; };
 
 // New questions first, then the ones that went wrong, and never two of the same pattern in one round.

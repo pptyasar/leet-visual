@@ -49,8 +49,7 @@ function page(meta, body) {
 
 // ---------- Lessons ----------
 
-fs.rmSync(new URL('p/', root), { recursive: true, force: true });
-fs.mkdirSync(new URL('p/', root));
+fs.mkdirSync(new URL('p/', root), { recursive: true });
 ALL.forEach((p, i) => {
   const prev = ALL[i - 1], next = ALL[i + 1], steps = stepsOf(p);
   const data = [

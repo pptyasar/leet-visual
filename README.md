@@ -4,24 +4,33 @@ See each algorithm run, one step at a time. This site turns all 75 problems of t
 
 **Live site: [www.leet-visual.app](https://www.leet-visual.app/)**
 
-[![Home page: the lesson list with an animated preview](docs/home.png)](https://www.leet-visual.app/)
+[![Container With Most Water, played step by step: water fills between two walls, and the lesson asks which wall to move](docs/water.gif)](https://www.leet-visual.app/p/container-with-most-water)
 
-Try a lesson: [Reverse Linked List](https://www.leet-visual.app/p/reverse-linked-list) · [Move Zeroes](https://www.leet-visual.app/p/move-zeroes) · [Number of Provinces](https://www.leet-visual.app/p/number-of-provinces) · [Daily Temperatures](https://www.leet-visual.app/p/daily-temperatures)
+Try a lesson: [Container With Most Water](https://www.leet-visual.app/p/container-with-most-water) · [Reverse Linked List](https://www.leet-visual.app/p/reverse-linked-list) · [Move Zeroes](https://www.leet-visual.app/p/move-zeroes) · [Number of Provinces](https://www.leet-visual.app/p/number-of-provinces) · [Daily Temperatures](https://www.leet-visual.app/p/daily-temperatures)
 
 ## Screenshots
 
 **A lesson.** The scene, the plain-English steps and the running line of code move together.
 
-[![Reverse Linked List, step 5: the second node now points back at the first](docs/lesson.png)](https://www.leet-visual.app/p/reverse-linked-list#5)
+[![Daily Temperatures: thermometers, the stack of waiting days, and the answers](docs/lesson.png)](https://www.leet-visual.app/p/daily-temperatures#7)
+
+**Spot the pattern.** Read a short problem, pick the trick that solves it, and watch it run.
+
+[![Spot the pattern: the clue words light up, a wrong pick is explained, and a sliding window runs next to it](docs/spot.png)](https://www.leet-visual.app/spot)
+
+**Home page.** All 75 lessons by topic, with your progress.
+
+[![Home page with an animated preview and the Spot the pattern card](docs/home.png)](https://www.leet-visual.app/)
 
 | Dark mode | Phone |
 | --- | --- |
-| [<img src="docs/lesson-dark.png" alt="Number of Provinces in dark mode" width="620">](https://www.leet-visual.app/p/number-of-provinces#4) | [<img src="docs/phone.png" alt="Move Zeroes on a phone" width="190">](https://www.leet-visual.app/p/move-zeroes#4) |
+| [<img src="docs/lesson-dark.png" alt="Number of Provinces in dark mode" width="620">](https://www.leet-visual.app/p/number-of-provinces#4) | [<img src="docs/phone.png" alt="Koko Eating Bananas on a phone" width="190">](https://www.leet-visual.app/p/koko-eating-bananas#3) |
 
 ## What you get
 
 - **Animated 3D scenes.** Blocks swap places, pointers slide, values fly to where they land, and links turn around. Drag with the mouse to turn the scene.
 - **Guess the next move.** Every lesson pauses two or three times and asks what happens next. The code and hints stay covered until you ask for them.
+- **Spot the pattern.** 105 short problems, 5 for each of 21 patterns. Pick the pattern, see the clue words, and learn why the others fail.
 - **Real objects.** Water fills the container, asteroids blow up, arrows pop balloons, and thermometers show the temperature. The camera moves closer when there is less to show.
 - **The easy way.** Every solution is explained in 2 to 4 plain sentences, and the one that is running lights up.
 - **Java and Python.** Switch at any time; the running line is highlighted in both. Java is the default.
@@ -83,13 +92,13 @@ If you change a Python solution, update those two files as well.
 
 ## Pages for search engines and AI agents
 
-Every lesson has its own address, such as `/p/move-zeroes`, and its full text and code are in the HTML, so it can be read without running JavaScript. After changing a lesson, or `index.html`, run:
+Every lesson has its own address, such as `/p/move-zeroes`, and its full text and code are in the HTML, so it can be read without running JavaScript. After changing a lesson, a "Spot the pattern" problem, or `index.html`, run:
 
 ```sh
 node tools/build-pages.mjs
 ```
 
-It rewrites `p/*.html`, the marked parts of `index.html`, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt`. Do not edit those by hand. If the site moves to another domain, change `SITE` at the top of that script first.
+It rewrites `p/*.html`, `spot.html`, the marked parts of `index.html`, `sitemap.xml`, `robots.txt`, `llms.txt` and `llms-full.txt`. Do not edit those by hand. If the site moves to another domain, change `SITE` at the top of that script first.
 
 ## Contributing
 
