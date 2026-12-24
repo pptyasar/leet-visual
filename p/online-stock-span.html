@@ -67,7 +67,7 @@
         return span</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Prices over time.</strong> The stack keeps prices in falling order, each with the span it covers.</li>
-<li><strong>Price 100.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
+<li><strong>Price 100.</strong> The stack is empty, so the span is just today: 1.</li>
 <li><strong>Price 80.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
 <li><strong>Price 60.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
 <li><strong>Price 70.</strong> 70 beats 60. Pop it and take over the days it covered. Span = 2.</li>

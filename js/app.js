@@ -78,7 +78,7 @@ function cards() {
       ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="/p/${p.slug}">
         <span class="num">${String(p.pos).padStart(2, '0')}</span>
         <span class="ct">${esc(p.title)}</span>
-        <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span>${QUIZ[p.n] ? '<span class="ask-tag" title="This lesson asks you to guess the next move">Quiz</span>' : ''}<span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
+        <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span><span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
       </a>`).join('') + '</div></section>';
   }
   return sections || '<p class="none">No problems match that filter.</p>';
@@ -103,7 +103,11 @@ function startDemo() {
 // Guess the next move, and "Think first". Kept in memory only: opening the page again asks again.
 const guesses = new Map(), peek = new Map(); // "slug:step" -> chosen option, slug -> { hints, code }
 const quizAt = (p, step) => (QUIZ[p.n] || []).find((x) => x.at === step);
-const waitingGuess = (p, step) => { const z = quizAt(p, step); return z && !guesses.has(p.slug + ':' + step) ? z : null; };
+const waitingGuess = (p, step) => { const z = quizAt(p, step); return z && !guesses.has(p.slug + ':' + step) && !unread(p, step) ? z : null; };
+// A question on step 1 waits for "Start", so the problem can be read first.
+const begun = new Set();
+const unread = (p, step) => step === 1 && !begun.has(p.slug) && !!quizAt(p, 1);
+const forward = (p, step) => { if (unread(p, step)) { begun.add(p.slug); route(); } else go(p, step + 1); };
 function guess(p, step, choice) { // choice -1 = skipped
   const z = waitingGuess(p, step); if (!z || choice >= z.o.length) return;
   guesses.set(p.slug + ':' + step, choice);
@@ -111,7 +115,7 @@ function guess(p, step, choice) { // choice -1 = skipped
   route();
 }
 function quizHtml(p, step) {
-  const z = quizAt(p, step); if (!z) return '';
+  const z = quizAt(p, step); if (!z || unread(p, step)) return '';
   const got = guesses.get(p.slug + ':' + step), open = got === undefined;
   return `<div class="quiz"><p class="qq"><b>${open ? 'Your turn' : got === z.a ? '✓ Right' : got < 0 ? 'Skipped' : '✗ Not quite'}</b> ${esc(z.q)}</p>
     <div class="opts">${z.o.map((x, k) => `<button type="button" data-guess="${k}" class="${open ? '' : k === z.a ? 'right' : k === got ? 'wrong' : 'other'}" ${open ? '' : 'disabled'}>${esc(x)}</button>`).join('')}</div>
@@ -146,7 +150,7 @@ function lesson(p, stepNo) {
     <div class="nav"${ask ? ' hidden' : ''}>
       <button class="btn ghost" id="backBtn" type="button" ${i === 0 ? 'disabled' : ''}>← Back</button>
       ${i < n - 1
-    ? `<button class="btn primary" id="nextBtn" type="button">Next: ${esc(steps[i + 1].title)} →</button>`
+    ? `<button class="btn primary" id="nextBtn" type="button">${unread(p, i + 1) ? 'Start' : 'Next: ' + esc(steps[i + 1].title)} →</button>`
     : next ? `<a class="btn primary" href="/p/${next.slug}">Next problem: ${esc(next.title)} →</a>` : '<a class="btn primary" href="/">All 75 done. Back to the list</a>'}
     </div>
     <div class="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>Space</kbd> ${timer ? 'pause' : 'play'} · <kbd>R</kbd> restart</div>`;
@@ -227,12 +231,12 @@ function lesson(p, stepNo) {
   if (cur && box.scrollHeight > box.clientHeight) box.scrollTo({ top: Math.max(0, cur.offsetTop - box.clientHeight / 2), behavior: 'smooth' });
   document.getElementById('backBtn').addEventListener('click', () => go(p, i));
   const nb = document.getElementById('nextBtn');
-  if (nb) nb.addEventListener('click', () => go(p, i + 2));
+  if (nb) nb.addEventListener('click', () => forward(p, i + 1));
   document.querySelectorAll('#card [data-guess]').forEach((b) => b.addEventListener('click', () => guess(p, i + 1, +b.dataset.guess)));
   const on = (id, f) => { const b = document.getElementById(id); if (b) b.addEventListener('click', f); };
   on('hintBtn', () => { pk.hints++; route(); });
   on('codeBtn', () => { pk.code = true; route(); });
-  on('againBtn', () => { for (const z of quiz) guesses.delete(p.slug + ':' + z.at); go(p, 1); });
+  on('againBtn', () => { for (const z of quiz) guesses.delete(p.slug + ':' + z.at); begun.delete(p.slug); go(p, 1); });
   keepSceneInView();
   pill();
 }
@@ -241,9 +245,9 @@ function lesson(p, stepNo) {
 function keepSceneInView() {
   const card = document.getElementById('card'), fixed = getComputedStyle(card).position === 'fixed';
   app.style.paddingBottom = fixed ? card.offsetHeight + 24 + 'px' : '';
-  if (!fixed || (current()?.step || 1) < 2) return;
+  if (!fixed || ((current()?.step || 1) < 2 && !card.querySelector('.quiz'))) return;
   const top = document.querySelector('.top').offsetHeight + 8, r = document.getElementById('stage').getBoundingClientRect();
-  if (r.top < top || r.bottom > innerHeight - card.offsetHeight) window.scrollBy({ top: r.top - top, behavior: 'smooth' });
+  if (r.top < top || r.bottom > innerHeight - card.offsetHeight) window.scrollBy({ top: r.top - top, behavior: stage.still ? 'instant' : 'smooth' });
 }
 
 // Small cards over the scene for counters and running values. A card flashes when its value changes.
@@ -275,7 +279,7 @@ function toggle(p) {
     const now = current();
     if (now && waitingGuess(now.p, now.step)) { stop(); route(); return; } // the question pauses the lesson
     if (!now || now.step >= stepsOf(now.p).length) { stop(); route(); return; }
-    go(now.p, now.step + 1);
+    forward(now.p, now.step);
   }, 2600 / speed);
   route();
 }
@@ -314,7 +318,7 @@ window.addEventListener('keydown', (e) => {
   const n = stepsOf(c.p).length, asking = waitingGuess(c.p, c.step);
   if (asking && /^[1-9]$/.test(e.key)) guess(c.p, c.step, e.key - 1);
   else if (asking && e.key === 'ArrowRight') document.querySelector('.quiz').animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 180);
-  else if (e.key === 'ArrowRight' && c.step < n) go(c.p, c.step + 1);
+  else if (e.key === 'ArrowRight' && c.step < n) forward(c.p, c.step);
   else if (e.key === 'ArrowLeft' && c.step > 1) go(c.p, c.step - 1);
   else if (e.key === ' ') { e.preventDefault(); toggle(c.p); }
   else if (e.key.toLowerCase() === 'r') go(c.p, 1);

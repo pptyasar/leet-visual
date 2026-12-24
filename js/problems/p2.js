@@ -89,7 +89,7 @@ def uniqueOccurrences(arr):
     const a = [1, 2, 2, 1, 1, 3], m = new Map(), seen = [];
     t('Count each value', 'Walk the array and tally every value in a map.', 2, arr('arr', a), map('count', m));
     a.forEach((x, i) => { m.set(x, (m.get(x) || 0) + 1); t(`See ${x}`, `${x} has now appeared ${m.get(x)} time${m.get(x) > 1 ? 's' : ''}.`, 2, arr('arr', a, { ptr: { i }, hi: { [i]: 'on' } }), map('count', m, { hi: { [x]: 'on' } })); });
-    for (const [k, c] of m) { seen.push(c); t(`Count ${c}`, `Value ${k} appears ${c} times. No other value has that count so far.`, 6, map('count', m, { hi: { [k]: 'on' } }), arr('seen counts', seen, { hi: { [seen.length - 1]: 'ok' } })); }
+    for (const [k, c] of m) { seen.push(c); t(`Count ${c}`, `Value ${k} appears ${c} time${c > 1 ? 's' : ''}. No other value has that count so far.`, 6, map('count', m, { hi: { [k]: 'on' } }), arr('seen counts', seen, { hi: { [seen.length - 1]: 'ok' } })); }
     t('All different', 'Every count was new. Answer: true.', 7, map('count', m), arr('seen counts', seen, { hi: all(seen.length, 'ok') }));
   },
 });
@@ -343,7 +343,7 @@ class StockSpanner:
       let span = 1, popped = [];
       while (st.length && st[st.length - 1][0] <= p) { const [q, s] = st.pop(); span += s; popped.push(q); }
       st.push([p, span]); out.push(span);
-      t(`Price ${p}`, popped.length ? `${p} beats ${popped.join(' and ')}. Pop ${popped.length > 1 ? 'them' : 'it'} and take over the days ${popped.length > 1 ? 'they' : 'it'} covered. Span = ${span}.` : `The price on top of the stack is higher, so the span is just today: 1.`, popped.length ? 7 : 8,
+      t(`Price ${p}`, popped.length ? `${p} beats ${popped.join(' and ')}. Pop ${popped.length > 1 ? 'them' : 'it'} and take over the days ${popped.length > 1 ? 'they' : 'it'} covered. Span = ${span}.` : `${i ? 'The price on top of the stack is higher' : 'The stack is empty'}, so the span is just today: 1.`, popped.length ? 7 : 8,
         arr('prices', P, { bars: true, trend: true, ptr: { i }, win: [i - span + 1, i], hi: rng(i - span + 1, i, 'on') }), sv(), arr('spans', out, { hi: { [i]: 'ok' } }));
     });
   },
@@ -370,7 +370,7 @@ def eraseOverlapIntervals(intervals):
     iv.sort((a, b) => a[1] - b[1]);
     t('Sort by end', 'Earliest finish first.', 2, ivals('sorted by end', iv));
     iv.forEach(([s, e], i) => {
-      if (s >= end) { end = e; hi[i] = 'ok'; t('Keep', `It starts at ${s}, after the last kept interval ended. Keep it. The line moves to ${e}.`, 5, ivals('sorted by end', iv, { hi: { ...hi }, marks: [end] }), vars({ end, removed })); }
+      if (s >= end) { end = e; hi[i] = 'ok'; t('Keep', `${i ? `It starts at ${s}, and the last one we kept has ended by then` : 'It ends first, so it leaves the most room'}. Keep it. The line moves to ${e}.`, 5, ivals('sorted by end', iv, { hi: { ...hi }, marks: [end] }), vars({ end, removed })); }
       else { removed++; hi[i] = 'bad'; t('Remove', `It starts at ${s}, before the line at ${end}. It overlaps something we kept, so it goes.`, 6, ivals('sorted by end', iv, { hi: { ...hi }, marks: [end] }), vars({ end, removed })); }
     });
     t('Fewest removals', `${removed} interval had to go.`, 7, ivals('sorted by end', iv, { hi }), vars({ removed }));
@@ -397,7 +397,7 @@ def findMinArrowShots(points):
     p.sort((a, b) => a[1] - b[1]);
     t('Sort by right edge', 'Earliest right edge first.', 2, ivals('sorted', p, { skin: 'balloon' }));
     p.forEach(([s, e], i) => {
-      if (s > x) { arrows++; x = e; marks.push(x); hi[i] = 'ok'; t('New arrow', `This balloon starts after the last arrow. Shoot a new one at its right edge, x = ${e}.`, 6, ivals('sorted', p, { skin: 'balloon', hi: { ...hi }, marks: [...marks] }), vars({ arrows, x })); }
+      if (s > x) { arrows++; x = e; marks.push(x); hi[i] = 'ok'; t('New arrow', `${i ? 'This balloon starts after the last arrow. Shoot a new one' : 'No arrow yet. Shoot one'} at its right edge, x = ${e}.`, 6, ivals('sorted', p, { skin: 'balloon', hi: { ...hi }, marks: [...marks] }), vars({ arrows, x })); }
       else { hi[i] = 'ok'; t('Already popped', `The arrow at x = ${x} passes through this balloon too.`, 5, ivals('sorted', p, { skin: 'balloon', hi: { ...hi }, marks: [...marks] }), vars({ arrows, x })); }
     });
     t('All popped', `${arrows} arrows are enough.`, 8, ivals('sorted', p, { skin: 'balloon', hi, marks }), vars({ arrows }));

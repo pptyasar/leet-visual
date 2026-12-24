@@ -21,7 +21,7 @@ Try a lesson: [Reverse Linked List](https://www.leet-visual.app/p/reverse-linked
 ## What you get
 
 - **Animated 3D scenes.** Blocks swap places, pointers slide, values fly to where they land, and links turn around. Drag with the mouse to turn the scene.
-- **Guess the next move.** In 10 lessons the animation pauses and asks what happens next. The code and hints stay covered until you ask for them.
+- **Guess the next move.** Every lesson pauses two or three times and asks what happens next. The code and hints stay covered until you ask for them.
 - **Real objects.** Water fills the container, asteroids blow up, arrows pop balloons, and thermometers show the temperature. The camera moves closer when there is less to show.
 - **The easy way.** Every solution is explained in 2 to 4 plain sentences, and the one that is running lights up.
 - **Java and Python.** Switch at any time; the running line is highlighted in both. Java is the default.
