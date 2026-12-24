@@ -237,17 +237,21 @@ function lesson(p, stepNo) {
   on('hintBtn', () => { pk.hints++; route(); });
   on('codeBtn', () => { pk.code = true; route(); });
   on('againBtn', () => { for (const z of quiz) guesses.delete(p.slug + ':' + z.at); begun.delete(p.slug); go(p, 1); });
-  keepSceneInView();
+  keepSceneInView(!sameShell);
+  if (!sameShell) { // text can still re-wrap while the page settles, so measure again
+    const again = () => { if (app.dataset.slug === p.slug) keepSceneInView(true); };
+    requestAnimationFrame(again); if (document.readyState !== 'complete') window.addEventListener('load', again, { once: true });
+  }
   pill();
 }
 
 // On phones the step card sits at the bottom of the screen. Leave room for it, and keep the scene above it.
-function keepSceneInView() {
+function keepSceneInView(opening) { // opening: jump, because a glide is cut short while the page still loads
   const card = document.getElementById('card'), fixed = getComputedStyle(card).position === 'fixed';
   app.style.paddingBottom = fixed ? card.offsetHeight + 24 + 'px' : '';
   if (!fixed || ((current()?.step || 1) < 2 && !card.querySelector('.quiz'))) return;
   const top = document.querySelector('.top').offsetHeight + 8, r = document.getElementById('stage').getBoundingClientRect();
-  if (r.top < top || r.bottom > innerHeight - card.offsetHeight) window.scrollBy({ top: r.top - top, behavior: stage.still ? 'instant' : 'smooth' });
+  if (r.top < top || r.bottom > innerHeight - card.offsetHeight) window.scrollBy({ top: r.top - top, behavior: opening || stage.still ? 'instant' : 'smooth' });
 }
 
 // Small cards over the scene for counters and running values. A card flashes when its value changes.
