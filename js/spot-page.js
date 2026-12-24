@@ -49,7 +49,7 @@ function draw() {
       <div class="panel sscene">
         ${open ? '<div class="wait"><b>?</b><p>Pick a pattern, and watch it run here.</p></div>' : `
         <div class="sshow"><canvas id="demo" role="img" aria-label="${esc(z.t)} running on ${esc(p.title)}"></canvas><span class="demotag" id="demotag"></span></div>
-        <p class="slink"><span><b>${esc(z.t)}</b> at work in “${esc(p.title)}”.</span> <a href="/p/${p.slug}">Open the lesson →</a></p>`}
+        <p class="slink"><span><b>${esc(z.t)}</b> at work in “${esc(p.title)}”.</span> <a target="_blank" href="/p/${p.slug}">Open the lesson →</a></p>`}
       </div>
     </div>`;
   app.querySelectorAll('.popts button').forEach((b) => b.addEventListener('click', () => choose(+b.dataset.k)));
@@ -92,7 +92,7 @@ function result() {
         <p>${right === round.length ? 'Perfect. You saw the trick every time.' : missed.length === 1 ? 'Just one slipped away. Watch it run once and it will stick.' : 'Watch the ones you missed run once. They come back in your next rounds.'}</p>
         <div class="heroact"><button class="btn primary" id="moreBtn" type="button">Play 10 more →</button><a class="btn ghost" href="/">All 75 lessons</a></div>
       </div>
-      ${missed.length ? `<h2>Look at these again</h2><div class="missed">${missed.map(({ z }) => `<a class="card miss" href="/p/${lesson(z).slug}">${icon(z.t)}<span class="ct">${esc(z.t)}</span><span class="mq">${clues(z.q, true)}</span><span class="go">Watch it run →</span></a>`).join('')}</div>` : ''}
+      ${missed.length ? `<h2>Look at these again</h2><div class="missed">${missed.map(({ z }) => `<a class="card miss" target="_blank" href="/p/${lesson(z).slug}">${icon(z.t)}<span class="ct">${esc(z.t)}</span><span class="mq">${clues(z.q, true)}</span><span class="go">Watch it run →</span></a>`).join('')}</div>` : ''}
       <h2>Your pattern map <span>${can} of ${PATTERNS.length} spotted</span></h2>
       <div class="pmap">${PATTERNS.map((t) => { const k = known(t, seen); return `<div class="pcell${k ? ' ok' : k === false ? ' bad' : ''}">${icon(t)}<span>${esc(t)}</span><small>${k ? '✓ spotted' : k === false ? 'try again' : 'not seen yet'}</small></div>`; }).join('')}</div>
     </div>`;

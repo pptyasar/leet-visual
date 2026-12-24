@@ -50,16 +50,16 @@ function home() {
         <h1>See each algorithm run, one step at a time.</h1>
         <p class="lede">Every problem in the LeetCode 75 study plan as a short walkthrough: the data on screen, the line of code that is running, and one plain sentence about what just happened.</p>
         <div class="heroact">
-          <a class="btn primary" href="/p/${next.slug}">${done.size ? 'Continue' : 'Start'}: ${esc(next.title)} →</a>
+          <a class="btn primary" target="_blank" href="/p/${next.slug}">${done.size ? 'Continue' : 'Start'}: ${esc(next.title)} →</a>
           ${done.size ? '<button class="btn ghost" id="resetBtn" type="button">Reset progress</button>' : ''}
         </div>
       </div>
-      <a class="herodemo" href="/p/move-zeroes" aria-label="Open the Move Zeroes lesson"><canvas id="demo"></canvas><span class="demotag" id="demotag"></span></a>
+      <a class="herodemo" target="_blank" href="/p/move-zeroes" aria-label="Open the Move Zeroes lesson"><canvas id="demo"></canvas><span class="demotag" id="demotag"></span></a>
       ${done.size ? `<div class="herobar"><div class="bar"><i style="width:${pct}%"></i></div><span>${done.size} of ${ALL.length} done</span></div>` : ''}
       <ol class="ways">
         <li><b>Watch</b> the algorithm run, step by step.</li>
         <li><b>Guess</b> the next move before you see it.</li>
-        <li><b>Build</b> the code yourself. <a href="/p/move-zeroes#build">Try one</a></li>
+        <li><b>Build</b> the code yourself. <a target="_blank" href="/p/move-zeroes#build">Try one</a></li>
         <li><b>Spot</b> which trick solves a new problem.</li>
       </ol>
     </section>
@@ -88,7 +88,7 @@ function cards() {
     if (!ps.length) continue;
     const total = ALL.filter((p) => p.topic === topic), d = total.filter((p) => done.has(p.slug)).length;
     sections += `<section class="topic"><h2>${icon(topic)}${esc(topic)} <span>${d} / ${total.length}</span></h2><div class="cards">` +
-      ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="/p/${p.slug}">
+      ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" target="_blank" href="/p/${p.slug}">
         <span class="num">${String(p.pos).padStart(2, '0')}</span>
         <span class="ct">${esc(p.title)}</span>
         <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span><span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
@@ -302,7 +302,12 @@ function hud(s, steps) {
 
 // Addresses: "/" is the list, "/p/<slug>" a lesson, "/p/<slug>#4" its fourth step.
 // Moving around inside the site swaps the content without loading a new page.
-const visit = (url) => { if (url !== location.pathname + location.hash) history.pushState(null, '', url); route(); };
+// The steps of one lesson share one place in the history, so Back leaves the lesson instead of walking through its steps.
+const visit = (url) => {
+  const sameLesson = url.split('#')[0] === location.pathname && !url.endsWith('#build') && location.hash !== '#build';
+  if (url !== location.pathname + location.hash) history[sameLesson ? 'replaceState' : 'pushState'](null, '', url);
+  route();
+};
 const go = (p, stepNo) => visit(`/p/${p.slug}${stepNo > 1 ? '#' + stepNo : ''}`);
 const onSpot = () => /^\/spot(?:\.html)?\/?$/.test(location.pathname);
 const current = () => {
@@ -347,6 +352,8 @@ function route() {
 }
 
 window.addEventListener('popstate', route);
+// Problems open in a tab of their own. When one is finished there, the list in this tab shows it.
+window.addEventListener('storage', (e) => { if (e.key !== 'leet75.done') return; if (current() || onSpot()) pill(); else home(); });
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || a.target || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
