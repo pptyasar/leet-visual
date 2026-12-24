@@ -21,7 +21,7 @@ def canVisitAllRooms(rooms):
   run(t) {
     const rooms = [[1], [2, 3], [], [0]], E = [], seen = new Set([0]), stack = [0], hi = { 0: 'on' };
     rooms.forEach((ks, i) => ks.forEach((k) => E.push([i, k])));
-    const g = (ehi = {}) => graph('rooms', [0, 1, 2, 3], E, { directed: true, hi: { ...hi }, ehi });
+    const g = (ehi = {}) => graph('rooms', [0, 1, 2, 3], E, { skin: 'room', directed: true, hi: { ...hi }, ehi });
     t('Keys are arrows', 'An arrow from A to B means room A holds the key to room B.', 2, g(), arr('stack', stack), arr('seen', [...seen]));
     while (stack.length) {
       const room = stack.pop(); hi[room] = 'ok';
@@ -174,7 +174,7 @@ def nearestExit(maze, entrance):
     const show = m.map((r) => r.map((c) => (c === '+' ? '▪' : ''))), hi = {};
     m.forEach((r, i) => r.forEach((c, j) => { if (c === '+') hi[i + ',' + j] = 'dim'; }));
     show[er][ec] = 'E'; hi[er + ',' + ec] = 'on'; m[er][ec] = '+';
-    t('The maze', 'Dark cells are walls. E is the entrance.', 3, grid('maze', show, { hi: { ...hi } }));
+    t('The maze', 'Hedges are walls. E is the entrance.', 3, grid('maze', show, { skin: 'hedge', hi: { ...hi } }));
     let frontier = [[er, ec]], d = 0, found = null;
     while (frontier.length && !found) {
       d++; const next = [];
@@ -186,7 +186,7 @@ def nearestExit(maze, entrance):
         }
       }
       if (found) hi[found.join(',')] = 'ok';
-      t(`${d} step${d > 1 ? 's' : ''} away`, found ? `One of the new cells is on the border. That is the nearest exit: ${d} steps.` : `Mark every open cell next to the previous ring. None is on the border yet.`, found ? 11 : 13, grid('maze', show, { hi: { ...hi } }), vars({ distance: d, 'queue size': next.length }));
+      t(`${d} step${d > 1 ? 's' : ''} away`, found ? `One of the new cells is on the border. That is the nearest exit: ${d} steps.` : `Mark every open cell next to the previous ring. None is on the border yet.`, found ? 11 : 13, grid('maze', show, { skin: 'hedge', hi: { ...hi } }), vars({ distance: d, 'queue size': next.length }));
       frontier = next;
     }
   },
@@ -216,14 +216,14 @@ def orangesRotting(grid):
     const g = [[2, 1, 1], [1, 1, 0], [0, 1, 1]];
     const hi = (nw = []) => { const o = {}; g.forEach((r, i) => r.forEach((v, j) => { o[i + ',' + j] = v === 2 ? 'bad' : v === 1 ? 'ok' : 'dim'; })); nw.forEach(([r, c]) => (o[r + ',' + c] = 'on')); return o; };
     let q = [[0, 0]], fresh = 6, minutes = 0;
-    t('Minute 0', '2 is rotten (red), 1 is fresh (green), 0 is an empty cell.', 4, grid('grid', g, { hi: hi() }), vars({ fresh, minutes }));
+    t('Minute 0', '1 is a fresh orange, 2 is a rotten one (brown, with flies), 0 is an empty cell.', 4, grid('grid', g, { skin: 'orange', hi: hi() }), vars({ fresh, minutes }));
     while (q.length && fresh) {
       minutes++; const next = [];
       for (const [r, c] of q) for (const [nr, nc] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) if (g[nr] && g[nr][nc] === 1) { g[nr][nc] = 2; fresh--; next.push([nr, nc]); }
-      t(`Minute ${minutes}`, `${next.length} orange${next.length > 1 ? 's' : ''} next to rotten ones went bad this minute.`, 12, grid('grid', g, { hi: hi(next) }), vars({ fresh, minutes }));
+      t(`Minute ${minutes}`, `${next.length} orange${next.length > 1 ? 's' : ''} next to rotten ones went bad this minute.`, 12, grid('grid', g, { skin: 'orange', hi: hi(next) }), vars({ fresh, minutes }));
       q = next;
     }
-    t('None fresh', `It took ${minutes} minutes. Had any fresh orange been left, the answer would be −1.`, 14, grid('grid', g, { hi: hi() }), vars({ fresh, minutes }));
+    t('None fresh', `It took ${minutes} minutes. Had any fresh orange been left, the answer would be −1.`, 14, grid('grid', g, { skin: 'orange', hi: hi() }), vars({ fresh, minutes }));
   },
 });
 
@@ -465,11 +465,11 @@ def minEatingSpeed(piles, h):
     return lo`,
   run(t) {
     const p = [3, 6, 7, 11], h = 8, speeds = Array.from({ length: 11 }, (_, i) => i + 1); let lo = 1, hi = 11; const st = {};
-    t('Search over speeds', 'The answer is somewhere between 1 and the biggest pile, 11.', 2, arr('piles', p, { bars: true }), arr('speed k', speeds, { ptr: { lo: 0, hi: 10 } }), vars({ h }));
+    t('Search over speeds', 'The answer is somewhere between 1 and the biggest pile, 11.', 2, arr('piles', p, { skin: 'banana' }), arr('speed k', speeds, { ptr: { lo: 0, hi: 10 } }), vars({ h }));
     while (lo < hi) {
       const k = (lo + hi) >> 1, per = p.map((x) => Math.ceil(x / k)), hours = per.reduce((a, b) => a + b), ok = hours <= h;
       for (let x = ok ? k : lo; x <= (ok ? hi : k); x++) st[x - 1] = ok ? 'ok' : 'bad';
-      t(`Try k = ${k}`, `Hours per pile: ${per.join(' + ')} = ${hours}. ${ok ? `That fits in ${h}, so ${k} works. Maybe something slower does too.` : `More than ${h}. Too slow, so the answer is above ${k}.`}`, ok ? 6 : 7, arr('piles', p, { bars: true }), arr('hours per pile', per), arr('speed k', speeds, { ptr: { lo: lo - 1, k: k - 1, hi: hi - 1 }, hi: { ...st } }), vars({ hours, h }));
+      t(`Try k = ${k}`, `Each gap in a pile starts a new hour. Hours per pile: ${per.join(' + ')} = ${hours}. ${ok ? `That fits in ${h}, so ${k} works. Maybe something slower does too.` : `More than ${h}. Too slow, so the answer is above ${k}.`}`, ok ? 6 : 7, arr('piles', p, { skin: 'banana', bite: k }), arr('hours per pile', per), arr('speed k', speeds, { ptr: { lo: lo - 1, k: k - 1, hi: hi - 1 }, hi: { ...st } }), vars({ hours, h }));
       if (ok) hi = k; else lo = k + 1;
     }
     t('Slowest speed that works', `The range closed on k = ${lo}.`, 8, arr('speed k', speeds, { ptr: { lo: lo - 1 }, hi: { ...st, [lo - 1]: 'on' } }), vars({ answer: lo }));

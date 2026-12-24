@@ -21,6 +21,8 @@ Try a lesson: [Reverse Linked List](https://www.leet-visual.app/p/reverse-linked
 ## What you get
 
 - **Animated 3D scenes.** Blocks swap places, pointers slide, values fly to where they land, and links turn around. Drag with the mouse to turn the scene.
+- **Guess the next move.** In 10 lessons the animation pauses and asks what happens next. The code and hints stay covered until you ask for them.
+- **Real objects.** Water fills the container, asteroids blow up, arrows pop balloons, and thermometers show the temperature. The camera moves closer when there is less to show.
 - **The easy way.** Every solution is explained in 2 to 4 plain sentences, and the one that is running lights up.
 - **Java and Python.** Switch at any time; the running line is highlighted in both. Java is the default.
 - **Your pace.** Step by hand or press Play, replay a step, and pick a speed from 0.5× to 2×.
@@ -54,6 +56,8 @@ Then open http://localhost:4375. The analytics script only exists on Vercel, so 
 | `js/catalog.js` | The ordered lesson list and shared text helpers |
 | `js/app.js` | Home page, lesson page, routing, playback, progress |
 | `js/iso.js` | Draws the 3D scene on a canvas and animates between steps |
+| `js/skins.js` | Real-looking objects for the scene: water, flowers, asteroids, oranges, bananas, houses, candies, thermometers, hills, balloons, hedges, locked rooms |
+| `js/quiz.js` | The "guess the next move" questions, by problem number |
 | `js/visits.js` | Cookieless visit counts with PostHog, on the live site only |
 | `js/trace.js` | Helpers a lesson uses to record its steps |
 | `js/problems/p1.js` to `p5.js` | The 75 problems: text, Python solution, and the run that produces the steps |

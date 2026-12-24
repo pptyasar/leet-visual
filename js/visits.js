@@ -29,6 +29,8 @@ export function stepShown(p, step, steps, language) {
   if (step === steps && !finished) send('lesson_finished', { lesson: p.slug, topic: p.topic, difficulty: p.diff, language });
 }
 
+export const guessed = (p, step, choice, right) => send('guess_made', { lesson: p.slug, step, choice, right });
+
 if (on) {
   window.addEventListener('pagehide', leave);
   const s = document.createElement('script');

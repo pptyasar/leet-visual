@@ -18,12 +18,12 @@ def largestAltitude(gain):
     return best`,
   run(t) {
     const g = [-5, 1, 5, 0, -7], alts = [0]; let alt = 0, best = 0;
-    t('Start at zero', 'The trip begins at altitude 0, which already counts as a candidate.', 2, arr('gain', g), arr('altitude', alts), vars({ alt, best }));
+    t('Start at zero', 'The trip begins at altitude 0, which already counts as a candidate.', 2, arr('gain', g), arr('altitude', alts, { skin: 'hill', hi: { 0: 'on' } }), vars({ alt, best }));
     g.forEach((x, i) => {
       alt += x; alts.push(alt); best = Math.max(best, alt);
-      t(`Leg ${i + 1}`, `${x >= 0 ? 'Climb' : 'Drop'} ${Math.abs(x)}. Altitude is now ${alt}.`, 4, arr('gain', g, { ptr: { i }, hi: { [i]: 'on' } }), arr('altitude', alts, { hi: { [alts.length - 1]: alt === best ? 'ok' : 'on' } }), vars({ alt, best }));
+      t(`Leg ${i + 1}`, `${x >= 0 ? 'Climb' : 'Drop'} ${Math.abs(x)}. Altitude is now ${alt}.`, 4, arr('gain', g, { ptr: { i }, hi: { [i]: 'on' } }), arr('altitude', alts, { skin: 'hill', hi: { [alts.length - 1]: alt === best ? 'ok' : 'on' } }), vars({ alt, best }));
     });
-    t('Highest point', `The running total peaked at ${best}.`, 6, arr('altitude', alts, { hi: { [alts.indexOf(best)]: 'ok' } }), vars({ best }));
+    t('Highest point', `The running total peaked at ${best}.`, 6, arr('altitude', alts, { skin: 'hill', hi: { [alts.indexOf(best)]: 'ok' } }), vars({ best }));
   },
 });
 
@@ -183,18 +183,18 @@ def asteroidCollision(asteroids):
     return st`,
   run(t) {
     const as = [8, -8, 5, 10, -12, 3], st = [];
-    t('A row of asteroids', 'Sign is direction, size is the absolute value.', 2, arr('asteroids', as), arr('stack', st));
+    t('A row of asteroids', 'Sign is direction, size is the absolute value.', 2, arr('asteroids', as, { skin: 'rock' }), arr('stack', st, { skin: 'rock' }));
     as.forEach((a, i) => {
       let alive = true;
       while (alive && a < 0 && st.length && st[st.length - 1] > 0) {
         const top = st[st.length - 1];
-        if (top < -a) { st.pop(); t('Top explodes', `${a} meets ${top}. The incoming one is bigger, so ${top} is destroyed and ${a} keeps flying.`, 6, arr('asteroids', as, { ptr: { i }, hi: { [i]: 'on' } }), arr('stack', st)); }
-        else if (top === -a) { st.pop(); alive = false; t('Both explode', `${a} meets ${top}. Same size, so both are gone.`, 7, arr('asteroids', as, { ptr: { i }, hi: { [i]: 'bad' } }), arr('stack', st)); }
-        else { alive = false; t('Incoming explodes', `${a} meets ${top}. The one on the stack is bigger, so ${a} is destroyed.`, 8, arr('asteroids', as, { ptr: { i }, hi: { [i]: 'bad' } }), arr('stack', st, { hi: { [st.length - 1]: 'ok' } })); }
+        if (top < -a) { st.pop(); t('Top explodes', `${a} meets ${top}. The incoming one is bigger, so ${top} is destroyed and ${a} keeps flying.`, 6, arr('asteroids', as, { skin: 'rock', ptr: { i }, hi: { [i]: 'on' } }), arr('stack', st, { skin: 'rock', boom: true })); }
+        else if (top === -a) { st.pop(); alive = false; t('Both explode', `${a} meets ${top}. Same size, so both are gone.`, 7, arr('asteroids', as, { skin: 'rock', ptr: { i }, hi: { [i]: 'bad' } }), arr('stack', st, { skin: 'rock', boom: true })); }
+        else { alive = false; t('Incoming explodes', `${a} meets ${top}. The one on the stack is bigger, so ${a} is destroyed.`, 8, arr('asteroids', as, { skin: 'rock', ptr: { i }, hi: { [i]: 'bad' } }), arr('stack', st, { skin: 'rock', hi: { [st.length - 1]: 'ok' } })); }
       }
-      if (alive) { st.push(a); t(`Push ${a}`, a > 0 ? 'A right-mover cannot hit anything already on the stack.' : 'Nothing moving right is in its way, so it survives.', 9, arr('asteroids', as, { ptr: { i }, hi: { [i]: 'on' } }), arr('stack', st, { hi: { [st.length - 1]: 'ok' } })); }
+      if (alive) { st.push(a); t(`Push ${a}`, a > 0 ? 'A right-mover cannot hit anything already on the stack.' : 'Nothing moving right is in its way, so it survives.', 9, arr('asteroids', as, { skin: 'rock', ptr: { i }, hi: { [i]: 'on' } }), arr('stack', st, { skin: 'rock', hi: { [st.length - 1]: 'ok' } })); }
     });
-    t('Survivors', 'Whatever is left on the stack will never collide.', 10, arr('stack', st, { hi: all(st.length, 'ok') }));
+    t('Survivors', 'Whatever is left on the stack will never collide.', 10, arr('stack', st, { skin: 'rock', hi: all(st.length, 'ok') }));
   },
 });
 
@@ -307,16 +307,16 @@ def dailyTemperatures(temps):
   run(t) {
     const T = [73, 74, 75, 71, 69, 72, 76, 73], ans = T.map(() => 0), st = [];
     const wait = () => Object.fromEntries(st.map((j) => [j, 'on']));
-    t('Days waiting', 'The stack holds indexes of days that have not found a warmer day yet.', 3, arr('temps', T, { bars: true }), arr('stack (day indexes)', st), arr('ans', ans));
+    t('Days waiting', 'The stack holds indexes of days that have not found a warmer day yet.', 3, arr('temps', T, { skin: 'thermo' }), arr('stack (day indexes)', st), arr('ans', ans));
     T.forEach((x, i) => {
       while (st.length && T[st[st.length - 1]] < x) {
         const j = st.pop(); ans[j] = i - j;
-        t(`Day ${j} is answered`, `${x} is warmer than day ${j}'s ${T[j]}. It waited ${i} − ${j} = ${i - j} day${i - j > 1 ? 's' : ''}.`, 7, arr('temps', T, { bars: true, ptr: { i }, hi: { ...wait(), [j]: 'ok', [i]: 'ok' } }), arr('stack (day indexes)', st), arr('ans', ans, { hi: { [j]: 'ok' } }));
+        t(`Day ${j} is answered`, `${x} is warmer than day ${j}'s ${T[j]}. It waited ${i} − ${j} = ${i - j} day${i - j > 1 ? 's' : ''}.`, 7, arr('temps', T, { skin: 'thermo', ptr: { i }, hi: { ...wait(), [j]: 'ok', [i]: 'ok' } }), arr('stack (day indexes)', st), arr('ans', ans, { hi: { [j]: 'ok' } }));
       }
       st.push(i);
-      t(`Day ${i} waits`, 'Nothing cooler is left on top, so this day joins the stack.', 8, arr('temps', T, { bars: true, ptr: { i }, hi: wait() }), arr('stack (day indexes)', st, { hi: { [st.length - 1]: 'on' } }), arr('ans', ans));
+      t(`Day ${i} waits`, 'Nothing cooler is left on top, so this day joins the stack.', 8, arr('temps', T, { skin: 'thermo', ptr: { i }, hi: wait() }), arr('stack (day indexes)', st, { hi: { [st.length - 1]: 'on' } }), arr('ans', ans));
     });
-    t('Left over', 'Days still on the stack never see a warmer day. Their answer stays 0.', 9, arr('temps', T, { bars: true, hi: Object.fromEntries(st.map((j) => [j, 'dim'])) }), arr('ans', ans, { hi: all(ans.length, 'ok') }));
+    t('Left over', 'Days still on the stack never see a warmer day. Their answer stays 0.', 9, arr('temps', T, { skin: 'thermo', hi: Object.fromEntries(st.map((j) => [j, 'dim'])) }), arr('ans', ans, { hi: all(ans.length, 'ok') }));
   },
 });
 
@@ -338,13 +338,13 @@ class StockSpanner:
   run(t) {
     const P = [100, 80, 60, 70, 60, 75, 85], st = [], out = [];
     const sv = () => arr('stack (price, span)', st.map(([p, s]) => `${p}, ${s}`), { wide: true });
-    t('Prices over time', 'The stack keeps prices in falling order, each with the span it covers.', 3, arr('prices', P, { bars: true }), sv());
+    t('Prices over time', 'The stack keeps prices in falling order, each with the span it covers.', 3, arr('prices', P, { bars: true, trend: true }), sv());
     P.forEach((p, i) => {
       let span = 1, popped = [];
       while (st.length && st[st.length - 1][0] <= p) { const [q, s] = st.pop(); span += s; popped.push(q); }
       st.push([p, span]); out.push(span);
       t(`Price ${p}`, popped.length ? `${p} beats ${popped.join(' and ')}. Pop ${popped.length > 1 ? 'them' : 'it'} and take over the days ${popped.length > 1 ? 'they' : 'it'} covered. Span = ${span}.` : `The price on top of the stack is higher, so the span is just today: 1.`, popped.length ? 7 : 8,
-        arr('prices', P, { bars: true, ptr: { i }, win: [i - span + 1, i], hi: rng(i - span + 1, i, 'on') }), sv(), arr('spans', out, { hi: { [i]: 'ok' } }));
+        arr('prices', P, { bars: true, trend: true, ptr: { i }, win: [i - span + 1, i], hi: rng(i - span + 1, i, 'on') }), sv(), arr('spans', out, { hi: { [i]: 'ok' } }));
     });
   },
 });
@@ -393,14 +393,14 @@ def findMinArrowShots(points):
     return arrows`,
   run(t) {
     const p = [[10, 16], [2, 8], [1, 6], [7, 12]]; let arrows = 0, x = -Infinity; const hi = {}, marks = [];
-    t('Balloons on a wall', 'Each bar is one balloon.', 1, ivals('balloons', p));
+    t('Balloons on a wall', 'The numbers on a balloon are where it starts and ends.', 1, ivals('balloons', p, { skin: 'balloon' }));
     p.sort((a, b) => a[1] - b[1]);
-    t('Sort by right edge', 'Earliest right edge first.', 2, ivals('sorted', p));
+    t('Sort by right edge', 'Earliest right edge first.', 2, ivals('sorted', p, { skin: 'balloon' }));
     p.forEach(([s, e], i) => {
-      if (s > x) { arrows++; x = e; marks.push(x); hi[i] = 'ok'; t('New arrow', `This balloon starts after the last arrow. Shoot a new one at its right edge, x = ${e}.`, 6, ivals('sorted', p, { hi: { ...hi }, marks: [...marks] }), vars({ arrows, x })); }
-      else { hi[i] = 'ok'; t('Already popped', `The arrow at x = ${x} passes through this balloon too.`, 5, ivals('sorted', p, { hi: { ...hi }, marks: [...marks] }), vars({ arrows, x })); }
+      if (s > x) { arrows++; x = e; marks.push(x); hi[i] = 'ok'; t('New arrow', `This balloon starts after the last arrow. Shoot a new one at its right edge, x = ${e}.`, 6, ivals('sorted', p, { skin: 'balloon', hi: { ...hi }, marks: [...marks] }), vars({ arrows, x })); }
+      else { hi[i] = 'ok'; t('Already popped', `The arrow at x = ${x} passes through this balloon too.`, 5, ivals('sorted', p, { skin: 'balloon', hi: { ...hi }, marks: [...marks] }), vars({ arrows, x })); }
     });
-    t('All popped', `${arrows} arrows are enough.`, 8, ivals('sorted', p, { hi, marks }), vars({ arrows }));
+    t('All popped', `${arrows} arrows are enough.`, 8, ivals('sorted', p, { skin: 'balloon', hi, marks }), vars({ arrows }));
   },
 });
 
@@ -466,7 +466,7 @@ def minFlips(a, b, c):
     return flips`,
   run(t) {
     const a = 2, b = 6, c = 5, W = 3; let flips = 0; const done = {};
-    const g = (col, s) => grid('bits (most significant on the left)', [[...bin(a, W)], [...bin(b, W)], [...bin(c, W)]], { rows: ['a', 'b', 'c'], hi: { ...done, ...(col == null ? {} : { ['0,' + col]: s, ['1,' + col]: s, ['2,' + col]: 'on' }) } });
+    const g = (col, s) => grid('bits', [[...bin(a, W)], [...bin(b, W)], [...bin(c, W)]], { rows: ['a', 'b', 'c'], hi: { ...done, ...(col == null ? {} : { ['0,' + col]: s, ['1,' + col]: s, ['2,' + col]: 'on' }) } });
     t('Line up the bits', 'Work on one column at a time, starting from the right.', 2, g(), vars({ flips }));
     for (let k = 0; k < W; k++) {
       const x = (a >> k) & 1, y = (b >> k) & 1, z = (c >> k) & 1, col = W - 1 - k; let add = 0, why;

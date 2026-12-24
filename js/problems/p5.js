@@ -143,12 +143,12 @@ def rob(nums):
     return cur`,
   run(t) {
     const a = [2, 7, 9, 3, 1], best = []; let prev = 0, cur = 0;
-    t('Two memories', '`cur` is the best haul using the houses so far. `prev` is the best without the latest house.', 2, arr('nums', a, { bars: true }), arr('best so far', best), vars({ prev, cur }));
+    t('Two memories', '`cur` is the best haul using the houses so far. `prev` is the best without the latest house.', 2, arr('nums', a, { skin: 'house' }), arr('best so far', best), vars({ prev, cur }));
     a.forEach((x, i) => {
       const take = prev + x, skip = cur; [prev, cur] = [cur, Math.max(skip, take)]; best.push(cur);
-      t(`House ${i}`, `Take it: ${take - x} + ${x} = ${take}. Skip it: ${skip}. ${take > skip ? 'Taking wins.' : 'Skipping wins.'}`, 4, arr('nums', a, { bars: true, ptr: { i }, hi: { [i]: take > skip ? 'ok' : 'dim' } }), arr('best so far', best, { hi: { [i]: 'ok' } }), vars({ prev, cur }));
+      t(`House ${i}`, `Take it: ${take - x} + ${x} = ${take}. Skip it: ${skip}. ${take > skip ? 'Taking wins.' : 'Skipping wins.'}`, 4, arr('nums', a, { skin: 'house', ptr: { i }, hi: { [i]: take > skip ? 'ok' : 'dim' } }), arr('best so far', best, { hi: { [i]: 'ok' } }), vars({ prev, cur }));
     });
-    t('Best haul', `The most that can be taken is ${cur}, from houses 0, 2 and 4.`, 5, arr('nums', a, { bars: true, hi: { 0: 'ok', 2: 'ok', 4: 'ok' } }), vars({ answer: cur }));
+    t('Best haul', `The most that can be taken is ${cur}, from houses 0, 2 and 4.`, 5, arr('nums', a, { skin: 'house', hi: { 0: 'ok', 2: 'ok', 4: 'ok' } }), vars({ answer: cur }));
   },
 });
 
@@ -244,13 +244,13 @@ def maxProfit(prices, fee):
     return cash`,
   run(t) {
     const P = [1, 3, 2, 8, 4, 9], fee = 2; let cash = 0, hold = -P[0];
-    t('Day 0', '`cash` is the best profit with no share in hand. `hold` is the best profit while owning one, so buying on day 0 gives −1.', 2, arr('prices', P, { bars: true, ptr: { day: 0 }, hi: { 0: 'on' } }), vars({ cash, hold, fee }));
+    t('Day 0', '`cash` is the best profit with no share in hand. `hold` is the best profit while owning one, so buying on day 0 gives −1.', 2, arr('prices', P, { bars: true, trend: true, ptr: { day: 0 }, hi: { 0: 'on' } }), vars({ cash, hold, fee }));
     for (let i = 1; i < P.length; i++) {
       const p = P[i], sell = hold + p - fee, c0 = cash; cash = Math.max(cash, sell);
       const buy = cash - p, h0 = hold; hold = Math.max(hold, buy);
-      t(`Day ${i}, price ${p}`, `Sell: ${h0} + ${p} − ${fee} = ${sell}, ${sell > c0 ? 'better than' : 'not better than'} ${c0}. Buy: ${cash} − ${p} = ${buy}, ${buy > h0 ? 'better than' : 'not better than'} ${h0}.`, sell > c0 ? 4 : 5, arr('prices', P, { bars: true, ptr: { day: i }, hi: { [i]: sell > c0 ? 'ok' : buy > h0 ? 'on' : 'dim' } }), vars({ cash, hold, fee }));
+      t(`Day ${i}, price ${p}`, `Sell: ${h0} + ${p} − ${fee} = ${sell}, ${sell > c0 ? 'better than' : 'not better than'} ${c0}. Buy: ${cash} − ${p} = ${buy}, ${buy > h0 ? 'better than' : 'not better than'} ${h0}.`, sell > c0 ? 4 : 5, arr('prices', P, { bars: true, trend: true, ptr: { day: i }, hi: { [i]: sell > c0 ? 'ok' : buy > h0 ? 'on' : 'dim' } }), vars({ cash, hold, fee }));
     }
-    t('End without a share', `Finish in the cash state: profit ${cash}. That is buy at 1, sell at 8, buy at 4, sell at 9, minus two fees.`, 6, arr('prices', P, { bars: true, hi: { 0: 'on', 3: 'ok', 4: 'on', 5: 'ok' } }), vars({ answer: cash }));
+    t('End without a share', `Finish in the cash state: profit ${cash}. That is buy at 1, sell at 8, buy at 4, sell at 9, minus two fees.`, 6, arr('prices', P, { bars: true, trend: true, hi: { 0: 'on', 3: 'ok', 4: 'on', 5: 'ok' } }), vars({ answer: cash }));
   },
 });
 

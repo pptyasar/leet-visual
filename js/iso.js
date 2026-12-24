@@ -2,9 +2,11 @@
 // alive between steps, and animates the difference: blocks slide and swap, pointers glide,
 // values fly from the cell they came from to the cell they land in.
 
+import { HEAD, SIGNED, skinHeight, drawSkin, drawWater, drawTrend, drawNumber, drawBurst, drawArrow, rockAt } from './skins.js';
+
 const DEG = Math.PI / 180;
 const THETA0 = 17 * DEG, PHI = 50 * DEG, SP = Math.sin(PHI), CP = Math.cos(PHI);
-const GAP = 0.2, HUD_H = 58;
+const GAP = 0.2, HUD_H = 58, MIN = 13.5; // MIN: smallest scale before a wide scene scrolls sideways instead
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -31,6 +33,7 @@ export function measure(steps) {
       q.lo = Math.min(q.lo, ...pv.map((v) => Math.max(v, -1)));
       q.len = Math.max(q.len, ...p.items.map((x) => x.length));
       q.pins = Math.max(q.pins, pinStack(p.ptr));
+      if (p.skin) { q.skin = p.skin; const m = p.raw.map((x) => (SIGNED.has(p.skin) ? +x : Math.abs(+x))); q.top = Math.max(q.top ?? -Infinity, ...m); q.low = Math.min(q.low ?? Infinity, ...m); q.tall = Math.max(q.tall || 0, ...m.map((x, i) => skinHeight(p.skin, x, q, p, i))); }
       if (p.bars) { q.bars = true; const m = p.raw.map((x) => Math.abs(+x) || 0); q.max = Math.max(q.max, ...m); q.min = Math.min(q.min ?? Infinity, ...m); }
       if (p.type === 'list') { q.hi = Math.max(q.hi, p.items.length); if (p.rev) q.lo = -1; }
     } else if (p.type === 'map') {
@@ -42,6 +45,7 @@ export function measure(steps) {
     } else if (p.type === 'tree') {
       q.depth = Math.max(q.depth, treeDepth(p.items)); if (p.tag && Object.keys(p.tag).length) q.tags = true;
     } else if (p.type === 'ntree') { q.depth = Math.max(q.depth, ndepth(p.root)); q.leaves = Math.max(q.leaves, leaves(p.root)); }
+    else if (p.type === 'graph') q.room = p.skin === 'room';
     else if (p.type === 'ivals') { q.rows = p.items.length; for (const [a, b] of p.items) { q.a = Math.min(q.a, a); q.b = Math.max(q.b, b); } }
   }
   for (const q of Object.values(specs)) {
@@ -49,12 +53,12 @@ export function measure(steps) {
     if (q.bars) q.base = q.min > q.max / 2 ? q.min - (q.max - q.min) * 0.35 : 0; // close values: exaggerate the difference
     if (q.type === 'array' || q.type === 'map') {
       q.pitch = q.cw + GAP; q.w = (q.hi - q.lo + 1) * q.pitch - GAP; q.d = q.type === 'map' ? 1.15 : 1.5;
-      q.rise = (q.bars ? 2 : 0.55) + (q.pins ? 0.2 + q.pins * 0.5 : 0);
+      q.rise = (q.skin ? q.tall + HEAD[q.skin] : q.bars ? 2 : 0.55) + (q.pins ? 0.2 + q.pins * 0.5 : 0);
     } else if (q.type === 'list') { q.pitch = 1.75; q.w = (q.hi - q.lo + 1) * 1.75; q.d = 1.2; q.rise = 0.6 + (q.pins ? 0.2 + q.pins * 0.5 : 0); }
     else if (q.type === 'grid') { q.pitch = q.cw + GAP; q.w = (q.cols + (q.head ? 1 : 0)) * q.pitch; q.d = (q.rows + (q.head ? 1 : 0)) * 1.2; q.rise = 1; }
-    else if (q.type === 'tree') { q.w = Math.max(2.4, 2 ** q.depth * 1.22); q.pv = q.tags ? 1.75 : 1.5; q.d = q.depth * q.pv + 1 + (q.tags ? 0.6 : 0); q.rise = 0.9; }
+    else if (q.type === 'tree') { q.w = Math.max(2.4, 2 ** q.depth * 1.22); q.pv = q.tags ? 2 : 1.5; q.d = q.depth * q.pv + 1 + (q.tags ? 0.6 : 0); q.rise = 0.9; }
     else if (q.type === 'ntree') { q.w = Math.max(2.4, q.leaves * 1.2); q.pv = 1.5; q.d = q.depth * 1.5 + 1; q.rise = 0.9; }
-    else if (q.type === 'graph') { q.w = 7; q.d = 4.9; q.rise = 0.9; }
+    else if (q.type === 'graph') { q.w = 7; q.d = q.room ? 5.6 : 4.9; q.rise = q.room ? 1.5 : 0.9; }
     else if (q.type === 'ivals') { q.sc = Math.min(1.6, 11 / (q.b - q.a)); q.w = (q.b - q.a) * q.sc + 0.6; q.d = q.rows * 1.15 + 0.6; q.rise = 1.2; }
     if (BLOCKY.has(q.type)) q.rise += 0.45;
     else q.lead = Math.min(3, 0.5 + Math.max(...wrapLabel(q.label).map((l) => l.length)) * 0.19);
@@ -141,7 +145,7 @@ export function buildScene(step, specs, mode, prevSeq = {}) {
     const k = keyOf(p), q = specs[k], { u: U, v: Vv } = pos[k], hi = p.hi || {};
     const lift = (s) => (s === 'on' || s === 'ok' ? 0.16 : s === 'bad' ? 0.08 : 0);
     if (q.label) {
-      if (BLOCKY.has(p.type)) add(k + '#l', { kind: 'label', u: U, v: Vv - 0.45, z: 0.35, lines: [q.label], align: 'center' });
+      if (BLOCKY.has(p.type)) add(k + '#l', { kind: 'label', u: U, v: Vv - 0.45, z: q.room ? 1.5 : p.type === 'grid' || p.type === 'ivals' ? 0.9 : 0.55, lines: [q.label], align: 'center' });
       else add(k + '#l', { kind: 'label', u: U - q.w / 2 - 0.35, v: Vv + 0.5, lines: wrapLabel(q.label), align: 'right' });
     }
     const pins = (ptr, at) => {
@@ -154,17 +158,21 @@ export function buildScene(step, specs, mode, prevSeq = {}) {
     if (p.type === 'array') {
       const at = (i) => U - q.w / 2 + q.cw / 2 + (i - q.lo) * q.pitch;
       const ids = identify(p.items, oldSeq(p, k)); seq[k] = { items: p.items, ids };
-      const H = (i) => (p.bars ? 0.3 + (1.6 * ((Math.abs(+p.raw[i]) || 0) - q.base)) / (q.max - q.base) : hi[i] === 'dim' ? 0.22 : 0.42);
-      if (p.win && p.win[1] >= p.win[0]) add(k + '#w', { kind: 'plate', u: (at(p.win[0]) + at(p.win[1])) / 2, v: Vv + 0.62, w: at(p.win[1]) - at(p.win[0]) + q.pitch, d: 1.75 });
+      const sk = p.skin, up = sk ? HEAD[sk] : 0, Z = (i) => (sk ? 0 : lift(hi[i]));
+      const H = (i) => (sk ? skinHeight(sk, SIGNED.has(sk) ? +p.raw[i] : Math.abs(+p.raw[i]), q, p, i) : p.bars ? 0.3 + (1.6 * ((Math.abs(+p.raw[i]) || 0) - q.base)) / (q.max - q.base) : hi[i] === 'dim' ? 0.22 : 0.42);
+      if (sk === 'water') { if (p.win) { const [l, r] = p.win; add(k + '#water', { kind: 'water', part: k, u: (at(l) + at(r)) / 2, v: Vv + 0.5, w: at(r) - at(l) - 0.34, d: 1, h: Math.min(H(l), H(r)) }); } }
+      else if (p.win && p.win[1] >= p.win[0]) add(k + '#w', { kind: 'plate', u: (at(p.win[0]) + at(p.win[1])) / 2, v: Vv + 0.62, w: at(p.win[1]) - at(p.win[0]) + q.pitch, d: 1.75 });
       p.items.forEach((x, i) => {
-        add(ids[i], { kind: 'box', part: k, u: at(i), v: Vv + 0.5, z: lift(hi[i]), w: q.cw, d: 1, h: H(i), text: x, state: hi[i] || '' });
+        add(ids[i], { kind: 'box', part: k, u: at(i), v: Vv + 0.5, z: Z(i), w: sk === 'water' ? 0.34 : q.cw, d: 1, h: H(i), text: x, state: hi[i] || '',
+          ...(sk && { skin: sk, bite: p.bite, extra: (p.extra || {})[i], fill: (+p.raw[i] - q.low) / (q.top - q.low || 1), bloom: x === '1' ? 1 : 0, size: 0.27 + (0.2 * Math.abs(+x)) / q.top }) });
         add(k + '#i' + i, { kind: 'floor', u: at(i), v: Vv + 1.28, text: String(i), size: 0.3 });
       });
+      if (p.trend) add(k + '#trend', { kind: 'trend', part: k });
       if (!p.items.length) add(k + '#e', { kind: 'ghost', u: at(0), v: Vv + 0.5, w: Math.max(1.5, q.cw), d: 1, text: 'empty' });
       const ptrVals = Object.values(p.ptr || {});
       if (p.items.length && ptrVals.some((v) => v >= p.items.length)) add(k + '#gr', { kind: 'ghost', u: at(p.items.length), v: Vv + 0.5, w: q.cw, d: 1, text: '' });
       if (ptrVals.some((v) => v < 0)) add(k + '#gl', { kind: 'ghost', u: at(-1), v: Vv + 0.5, w: q.cw, d: 1, text: '' });
-      pins(p.ptr, (i) => ({ u: at(i), v: Vv + 0.5, top: p.items[i] === undefined ? 0 : H(i) + lift(hi[i]) }));
+      pins(p.ptr, (i) => ({ u: at(i), v: Vv + 0.5, top: p.items[i] === undefined ? 0 : H(i) + Z(i) + up }));
     } else if (p.type === 'map') {
       p.entries.forEach(([a, b], i) => add(k + '#m' + a, { kind: 'box', part: k, u: U - q.w / 2 + q.cw / 2 + i * q.pitch, v: Vv + 0.5, z: lift(hi[a]), w: q.cw, d: 1, h: 0.42, text: `${a} → ${b}`, state: hi[a] || '', soft: true }));
       if (!p.entries.length) add(k + '#e', { kind: 'ghost', u: U - q.w / 2 + q.cw / 2, v: Vv + 0.5, w: Math.max(1.5, q.cw), d: 1, text: 'empty' });
@@ -174,7 +182,8 @@ export function buildScene(step, specs, mode, prevSeq = {}) {
       (p.rows || []).forEach((c, i) => add(k + '#r' + i, { kind: 'floor', u: cu(-1), v: cv(i), text: String(c), size: 0.4, strong: true }));
       p.cells.forEach((row, r) => row.forEach((x, c) => {
         const s = hi[r + ',' + c] || '', wall = x === '▪';
-        add(k + '#' + r + ',' + c, { kind: 'box', part: k, grid: true, u: cu(c), v: cv(r), z: wall ? 0 : lift(s), w: q.cw, d: 1, h: wall ? 0.75 : s === 'dim' ? 0.15 : x === '' ? 0.12 : 0.34, text: wall ? '' : String(x), state: wall ? 'wall' : s });
+        add(k + '#' + r + ',' + c, { kind: 'box', part: k, grid: true, u: cu(c), v: cv(r), z: wall ? 0 : lift(s), w: q.cw, d: 1, h: wall ? 0.75 : s === 'dim' ? 0.15 : x === '' ? 0.12 : 0.34, text: wall ? '' : String(x), state: wall ? 'wall' : s,
+          ...(p.skin === 'orange' && { skin: 'orange', z: 0, h: 0.12, rot: x === 2 ? 1 : 0 }), ...(p.skin === 'hedge' && wall && { skin: 'hedge' }) });
       }));
     } else if (p.type === 'tree') {
       const at = (i) => { const d = Math.floor(Math.log2(i + 1)); return { u: U + ((i + 1 - 2 ** d + 0.5) / 2 ** d - 0.5) * q.w, v: Vv + d * q.pv + 0.5 }; };
@@ -216,16 +225,16 @@ export function buildScene(step, specs, mode, prevSeq = {}) {
     } else if (p.type === 'graph') {
       const n = p.nodes.length, at = (i) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2; return { u: U + Math.cos(a) * 2.8, v: Vv + 2.45 + Math.sin(a) * 1.9 }; };
       p.edges.forEach(([a, b, lab], i) => { const f = at(a), t = at(b); add(k + '#e' + i, { kind: 'edge', u1: f.u, v1: f.v, u2: t.u, v2: t.v, dir: p.directed ? 1 : 0, arrow: !!p.directed, text: lab, state: (p.ehi || {})[i] || '' }); });
-      p.nodes.forEach((x, i) => { const s = hi[i] || ''; add(k + '#n' + i, { kind: 'cyl', part: k, ...at(i), z: lift(s), r: 0.52, h: 0.4, text: x, state: s }); });
+      p.nodes.forEach((x, i) => { const s = hi[i] || ''; add(k + '#n' + i, { kind: 'cyl', part: k, ...at(i), z: lift(s), r: 0.52, h: 0.4, text: x, state: s, ...(p.skin && { skin: p.skin, z: 0, open: s === 'ok' ? 1 : 0 }) }); });
     } else if (p.type === 'ivals') {
       const at = (x) => U - q.w / 2 + 0.3 + (x - q.a) * q.sc, items = p.items.map(([a, b]) => a + '–' + b), ids = identify(items, oldSeq(p, k)); seq[k] = { items, ids };
-      p.items.forEach(([a, b], i) => add(ids[i], { kind: 'box', part: k, u: (at(a) + at(b)) / 2, v: Vv + i * 1.15 + 0.4, z: lift(hi[i]), w: (b - a) * q.sc - 0.08, d: 0.78, h: 0.36, text: items[i], state: hi[i] || '' }));
+      p.items.forEach(([a, b], i) => add(ids[i], { kind: 'box', part: k, u: (at(a) + at(b)) / 2, v: Vv + i * 1.15 + 0.4, z: lift(hi[i]), w: (b - a) * q.sc - 0.08, d: 0.78, h: 0.36, text: items[i], state: hi[i] || '', ...(p.skin && { skin: p.skin, z: 0, tint: a, popped: hi[i] === 'ok' ? 1 : 0 }) }));
       for (let x = q.a; x <= q.b; x++) add(k + '#t' + x, { kind: 'floor', u: at(x), v: Vv + q.rows * 1.15 + 0.25, text: String(x), size: 0.32 });
-      (p.marks || []).forEach((m, i) => add(k + '#k' + i, { kind: 'laser', u: at(m), v: Vv - 0.2, d: q.rows * 1.15 + 0.2, h: 0.95 }));
+      (p.marks || []).forEach((m, i) => add(k + '#k' + i, { kind: 'laser', u: at(m), v: Vv - 0.2, d: q.rows * 1.15 + 0.2, h: 0.95, skin: p.skin }));
     }
   }
   const b = bounds(pos, specs);
-  return { objs, seq, cam: { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 }, b };
+  return { objs, seq, boom: parts.some((p) => p.boom), cam: { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 }, b };
 }
 
 const MODES = ['stack', 'side', 'row'];
@@ -239,6 +248,13 @@ export function chooseLayout(steps, specs, W, H) {
     }
     if (!best || S > best.S * 1.03) best = { mode, S };
   }
+  // The camera moves closer when a step shows less, unless that would make it pump in and out all lesson long.
+  const fit = steps.map((s) => {
+    const keys = s.parts.filter((p) => p.type !== 'vars').map(keyOf); if (!keys.length) return best.S;
+    const b = bounds(place(keys, specs, best.mode), specs); return Math.min(best.S * 2.2, W / (b.x1 - b.x0 + 0.6), H / (b.y1 - b.y0 + 0.5));
+  });
+  const turns = fit.filter((s, i) => i && Math.abs(s / fit[i - 1] - 1) > 0.04).length;
+  best.fit = turns > 3 ? fit.map(() => best.S) : fit;
   return best;
 }
 
@@ -246,12 +262,12 @@ export function chooseLayout(steps, specs, W, H) {
 
 const hex = (s) => { s = s.trim(); if (s.length === 4) s = '#' + [...s.slice(1)].map((c) => c + c).join(''); return [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)); };
 const rgb = (c, m = 1) => `rgb(${c.map((x) => Math.round(Math.min(255, x * m))).join(',')})`;
-const NUM = ['u', 'v', 'z', 'w', 'd', 'h', 'r', 'a', 'u1', 'v1', 'u2', 'v2', 'dir', 'arc'];
+const NUM = ['u', 'v', 'z', 'w', 'd', 'h', 'r', 'a', 'u1', 'v1', 'u2', 'v2', 'dir', 'arc', 'bloom', 'rot', 'popped', 'open'];
 
 export class Stage {
   constructor(canvas, { interactive = true, max = 84, hud = true } = {}) {
     this.cv = canvas; this.ctx = canvas.getContext('2d'); this.max = max; this.hud = hud;
-    this.theta = THETA0; this.live = new Map(); this.packets = []; this.seq = {}; this.speed = 1; this.cam = null; this.dead = false;
+    this.theta = THETA0; this.live = new Map(); this.packets = []; this.bursts = []; this.seq = {}; this.speed = 1; this.cam = null; this.dead = false;
     this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.colors();
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas.parentElement);
@@ -281,8 +297,8 @@ export class Stage {
   resize() {
     const box = this.cv.parentElement, W = box.clientWidth, H = box.clientHeight; if (!W || !H || !this.steps) return;
     const top = this.hasHud ? HUD_H : 8, best = chooseLayout(this.steps, this.specs, W - 24, H - top - 14);
-    const S = Math.min(this.max, Math.max(best.S, 22)), CW = Math.max(W, Math.ceil(W * Math.max(1, S / best.S * 0.98)) * (best.S < 22 ? 1 : 0) || W);
-    const relayout = this.mode && this.mode !== best.mode; this.mode = best.mode; this.S = S; this.top = top; this.W = CW; this.H = H;
+    const CW = best.S < MIN ? Math.ceil((W * MIN) / best.S) : W;
+    const relayout = this.mode && this.mode !== best.mode; this.mode = best.mode; this.zoom = best.fit.map((s) => Math.min(this.max, Math.max(s, MIN))); this.S = this.zoom[Math.max(0, this.idx)]; this.zoomFrom = null; this.top = top; this.W = CW; this.H = H;
     const dpr = Math.min(3, window.devicePixelRatio || 1); this.dpr = dpr;
     this.cv.width = Math.round(CW * dpr); this.cv.height = Math.round(H * dpr); this.cv.style.width = CW + 'px'; this.cv.style.height = H + 'px';
     if (relayout && this.idx >= 0) this.show(this.idx, { quiet: true });
@@ -297,8 +313,8 @@ export class Stage {
     this.seq = sc.seq; this.idx = i;
     this.sample(now);
     const dur = (instant || this.still ? 0 : 680) / this.speed; this.t0 = now; this.dur = dur; this.packets = [];
-    this.camFrom = this.cam || sc.cam; this.camTo = sc.cam; if (!this.cam) this.cam = { ...sc.cam };
-    const fresh = [], changed = [];
+    this.camFrom = this.cam || sc.cam; this.camTo = sc.cam; if (!this.cam) { this.cam = { ...sc.cam }; this.S = this.zoom[i]; } this.zoomFrom = this.S;
+    const fresh = [], changed = []; this.bursts = [];
     let n = 0;
     for (const [key, t] of sc.objs) {
       if (t.kind === 'box' || t.kind === 'cyl') t.col = this.fill(t);
@@ -309,10 +325,13 @@ export class Stage {
         if (first) { o.delay = Math.min(420, n++ * 14); if (t.kind === 'box' || t.kind === 'cyl' || t.kind === 'pin') o.from.z = t.z + 1.6; }
         else if (t.kind === 'box' || t.kind === 'cyl') { o.from.z = t.z + 1.5; fresh.push(o); }
         else if (t.kind === 'pin') o.from.z = t.z + 0.8;
+        if (t.kind === 'water') o.from.h = 0.02; // pours in
+        if (t.kind === 'laser' && t.skin) { o.from.v = t.v + t.d; o.from.d = 0.02; } // the arrow flies up
       } else {
         o.from = this.snap(o); o.isNew = false; o.delay = 0; o.gone = false;
         if (o.text !== t.text && (t.kind === 'box' || t.kind === 'cyl')) { o.oldText = o.text; o.swapAt = now + dur * 0.62; changed.push(o); }
         if (t.state && t.state !== o.state && t.state !== 'dim') o.popAt = now + dur * 0.35;
+        if (t.popped && !o.to.popped && fwd && dur) this.bursts.push({ u: t.u, v: t.v, t0: now + dur * 0.5, tint: t.tint });
         Object.assign(o, t, { u: o.u, v: o.v, z: o.z, w: o.w, d: o.d, h: o.h, r: o.r, a: o.a, u1: o.u1, v1: o.v1, u2: o.u2, v2: o.v2, dir: o.dir, arc: o.arc, col: o.col });
         o.to = t;
       }
@@ -321,6 +340,11 @@ export class Stage {
     for (const [key, o] of this.live) if (!sc.objs.has(key) && !o.gone) {
       o.from = this.snap(o); o.gone = true; o.delay = 0; const solid = o.kind === 'box' || o.kind === 'cyl';
       o.to = { ...o.from, a: 0, z: (o.z || 0) + (solid ? 1.5 : 0) };
+      if (sc.boom && o.skin === 'rock' && fwd && dur) { // hit by the incoming asteroid
+        o.to.z = o.z; o.delay = dur * 0.55; this.bursts.push({ u: o.u, v: o.v, t0: now + dur * 0.6 });
+        const s = [...this.live.values()].find((x) => x.skin === 'rock' && x.part !== o.part && (x.state === 'on' || x.state === 'bad'));
+        if (s) this.packets.push({ s, t: o, text: s.text, rock: s.size, t0: now, dur: dur * 0.65 });
+      }
     }
     if (!first && fwd && dur) this.launch([...fresh, ...changed], now, dur);
     if (!dur) this.sample(now + 1);
@@ -356,7 +380,7 @@ export class Stage {
       }
       if (o.gone && raw >= 1) this.live.delete(key);
     }
-    if (this.camTo) { const p = dur ? ease(clamp01((now - this.t0) / dur)) : 1; this.cam = { x: lerp(this.camFrom.x, this.camTo.x, p), y: lerp(this.camFrom.y, this.camTo.y, p) }; }
+    if (this.camTo) { const p = dur ? ease(clamp01((now - this.t0) / dur)) : 1; this.cam = { x: lerp(this.camFrom.x, this.camTo.x, p), y: lerp(this.camFrom.y, this.camTo.y, p) }; if (this.zoomFrom) this.S = lerp(this.zoomFrom, this.zoom[this.idx], p); }
   }
   tick(now) {
     if (this.dead) return;
@@ -412,22 +436,29 @@ export class Stage {
     solid.sort((a, b) => depth(a) - depth(b));
     for (const o of solid) (o.kind === 'box' ? this.dBox(o, now) : o.kind === 'cyl' ? this.dCyl(o, now) : this.dLaser(o));
     for (const o of objs) if (o.kind === 'edge' && o.arc) this.dEdge(o, now, calm);
+    for (const o of objs) if (o.kind === 'water') drawWater(this, o, calm ? 0 : now, solid.filter((x) => x.part === o.part));
+    for (const o of objs) if (o.kind === 'trend') drawTrend(this, o, solid.filter((x) => x.part === o.part));
+    for (const o of solid) if (o.skin) drawNumber(this, o);
     c.globalAlpha = 1;
     for (const o of objs) if (o.kind === 'label') this.dLabel(o);
     for (const o of objs) if (o.kind === 'pin') this.dPin(o, now, calm);
     this.packets = this.packets.filter((k) => now < k.t0 + k.dur);
     for (const k of this.packets) this.dPacket(k, now);
+    for (const k of this.bursts) drawBurst(this, k, now);
     c.globalAlpha = 1;
   }
   pop(o, now) { if (!o.popAt || this.still) return 0; const q = (now - o.popAt) / 340; return q > 0 && q < 1 ? Math.sin(Math.PI * q) * 0.24 : 0; }
   textOf(o, now) { return o.oldText !== undefined && now < o.swapAt ? o.oldText : o.text; }
   dShadow(o) {
+    if (o.skin === 'balloon') return;
     const c = this.ctx, k = 0.1 + Math.min(0.2, o.z * 0.12); c.globalAlpha = 0.16 * o.a;
-    if (o.kind === 'cyl') { const [x, y] = this.P(o.u + k, o.v + k); c.beginPath(); c.ellipse(x, y, o.r * this.S, o.r * SP * this.S, 0, 0, 7); c.fillStyle = '#000'; c.fill(); }
+    const r = o.skin === 'rock' ? o.size * 0.95 : o.skin === 'thermo' ? 0.32 : o.r;
+    if (r) { const [x, y] = this.P(o.u + k, o.v + k); c.beginPath(); c.ellipse(x, y, r * this.S, r * SP * this.S, 0, 0, 7); c.fillStyle = '#000'; c.fill(); }
     else { const w = o.w / 2, d = o.d / 2; this.poly([this.P(o.u - w + k, o.v - d + k), this.P(o.u + w + k, o.v - d + k), this.P(o.u + w + k, o.v + d + k), this.P(o.u - w + k, o.v + d + k)], '#000'); }
     c.globalAlpha = 1;
   }
   dBox(o, now) {
+    if (o.skin) { drawSkin(this, o, now); return; }
     const c = this.ctx, z = o.z + this.pop(o, now), w = o.w / 2, d = o.d / 2, t = z + Math.max(0.03, o.h), P = (a, b, e) => this.P(o.u + a, o.v + b, e), line = rgb(o.state === 'dim' ? this.C.line : this.C.ink), dark = o.state ? 1 : 0.97;
     c.globalAlpha = o.a; const sd = this.st >= 0 ? w : -w;
     this.poly([P(sd, -d, t), P(sd, d, t), P(sd, d, z), P(sd, -d, z)], rgb(o.col, 0.66 * dark), line);
@@ -437,6 +468,7 @@ export class Stage {
     c.globalAlpha = 1;
   }
   dCyl(o, now) {
+    if (o.skin) { drawSkin(this, o, now); return; }
     const c = this.ctx, z = o.z + this.pop(o, now), [x, yb] = this.P(o.u, o.v, z), [, yt] = this.P(o.u, o.v, z + o.h), rx = o.r * this.S, ry = rx * SP, line = rgb(o.state === 'dim' ? this.C.line : this.C.ink);
     c.globalAlpha = o.a; c.lineWidth = 1.6; c.strokeStyle = line;
     c.beginPath(); c.ellipse(x, yb, rx, ry, 0, 0, Math.PI); c.lineTo(x - rx, yt); c.ellipse(x, yt, rx, ry, 0, Math.PI, 0, true); c.closePath(); c.fillStyle = rgb(o.col, 0.76); c.fill(); c.stroke();
@@ -469,6 +501,7 @@ export class Stage {
     c.globalAlpha = o.a; if (o.text) { const [x, y] = at(0.5); this.pill(x, y - this.S * 0.28, o.text, rgb(C.card), rgb(C.accent), Math.max(10, this.S * 0.24), rgb(C.ink)); } c.globalAlpha = 1;
   }
   dLaser(o) {
+    if (o.skin) { drawArrow(this, o); return; }
     const c = this.ctx, z = o.h, q = [this.P(o.u, o.v, 0), this.P(o.u, o.v + o.d, 0), this.P(o.u, o.v + o.d, z), this.P(o.u, o.v, z)];
     c.globalAlpha = 0.22 * o.a; this.poly(q, rgb(this.C.bad)); c.globalAlpha = o.a; c.strokeStyle = rgb(this.C.bad); c.lineWidth = 2.6; c.beginPath(); c.moveTo(...q[3]); c.lineTo(...q[2]); c.lineTo(...q[1]); c.stroke(); c.globalAlpha = 1;
   }
@@ -485,6 +518,6 @@ export class Stage {
   dPacket(k, now) {
     const t = clamp01((now - k.t0) / k.dur); if (now < k.t0) return; const p = ease(t), a = k.s, b = k.t, dist = Math.hypot(b.to.u - a.u, b.to.v - a.v);
     const [x, y] = this.P(lerp(a.u, b.to.u, p), lerp(a.v, b.to.v, p), lerp(a.z + a.h, b.to.z + b.to.h, p) + Math.sin(Math.PI * p) * Math.min(1.5, 0.5 + dist * 0.2));
-    this.ctx.globalAlpha = Math.min(1, t * 6, (1 - t) * 6); this.pill(x, y, String(k.text), rgb(this.C.card), rgb(this.C.ink), Math.max(12, this.S * 0.32), rgb(this.C.accent)); this.ctx.globalAlpha = 1;
+    this.ctx.globalAlpha = Math.min(1, t * 6, (1 - t) * 6); if (k.rock) rockAt(this, x, y, k.rock * this.S, k.text, null, now); else this.pill(x, y, String(k.text), rgb(this.C.card), rgb(this.C.ink), Math.max(12, this.S * 0.32), rgb(this.C.accent)); this.ctx.globalAlpha = 1;
   }
 }

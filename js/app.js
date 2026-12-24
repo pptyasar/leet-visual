@@ -1,7 +1,8 @@
 import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE } from './catalog.js';
 import { Stage } from './iso.js';
 import { EASY } from './easy.js';
-import { pageOpened, stepShown } from './visits.js';
+import { QUIZ } from './quiz.js';
+import { pageOpened, stepShown, guessed } from './visits.js';
 
 const bySlug = new Map(ALL.map((p) => [p.slug, p]));
 
@@ -77,14 +78,14 @@ function cards() {
       ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="/p/${p.slug}">
         <span class="num">${String(p.pos).padStart(2, '0')}</span>
         <span class="ct">${esc(p.title)}</span>
-        <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span><span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
+        <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span>${QUIZ[p.n] ? '<span class="ask-tag" title="This lesson asks you to guess the next move">Quiz</span>' : ''}<span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
       </a>`).join('') + '</div></section>';
   }
   return sections || '<p class="none">No problems match that filter.</p>';
 }
 
 function startDemo() {
-  const reel = ['move-zeroes', 'reverse-linked-list', 'daily-temperatures'].map((s) => stepsOf(bySlug.get(s)));
+  const reel = ['container-with-most-water', 'asteroid-collision', 'daily-temperatures', 'reverse-linked-list'].map((s) => stepsOf(bySlug.get(s)));
   let r = 0, i = 0;
   demo = new Stage(document.getElementById('demo'), { interactive: false, max: 54, hud: false });
   const put = () => { document.getElementById('demotag').textContent = reel[r][i].title; demo.show(i); };
@@ -99,6 +100,29 @@ function startDemo() {
 
 // ---------- Lesson ----------
 
+// Guess the next move, and "Think first". Kept in memory only: opening the page again asks again.
+const guesses = new Map(), peek = new Map(); // "slug:step" -> chosen option, slug -> { hints, code }
+const quizAt = (p, step) => (QUIZ[p.n] || []).find((x) => x.at === step);
+const waitingGuess = (p, step) => { const z = quizAt(p, step); return z && !guesses.has(p.slug + ':' + step) ? z : null; };
+function guess(p, step, choice) { // choice -1 = skipped
+  const z = waitingGuess(p, step); if (!z || choice >= z.o.length) return;
+  guesses.set(p.slug + ':' + step, choice);
+  if (choice >= 0) guessed(p, step, choice, choice === z.a);
+  route();
+}
+function quizHtml(p, step) {
+  const z = quizAt(p, step); if (!z) return '';
+  const got = guesses.get(p.slug + ':' + step), open = got === undefined;
+  return `<div class="quiz"><p class="qq"><b>${open ? 'Your turn' : got === z.a ? '✓ Right' : got < 0 ? 'Skipped' : '✗ Not quite'}</b> ${esc(z.q)}</p>
+    <div class="opts">${z.o.map((x, k) => `<button type="button" data-guess="${k}" class="${open ? '' : k === z.a ? 'right' : k === got ? 'wrong' : 'other'}" ${open ? '' : 'disabled'}>${esc(x)}</button>`).join('')}</div>
+    ${open ? '<button type="button" class="skip" data-guess="-1">Skip this question</button>' : `<p class="why" role="status">${esc(z.why)}</p>`}</div>`;
+}
+function scoreHtml(p) {
+  const all = QUIZ[p.n]; if (!all) return '';
+  const right = all.filter((z) => guesses.get(p.slug + ':' + z.at) === z.a).length;
+  return `<p class="score"><b>${right} of ${all.length}</b> guesses right. <button type="button" class="skip" id="againBtn">Try them again</button></p>`;
+}
+
 function lesson(p, stepNo) {
   const steps = stepsOf(p), n = steps.length;
   const i = Math.min(Math.max(stepNo, 1), n) - 1, s = steps[i];
@@ -108,20 +132,25 @@ function lesson(p, stepNo) {
   const code = codeLines(p, lines), easy = EASY[p.n], first = Math.min(...lines);
   const phase = i === n - 1 ? easy.length - 1 : Math.max(0, easy.findIndex(([end]) => first <= end));
   const prev = ALL[p.pos - 2], next = ALL[p.pos];
+  const quiz = QUIZ[p.n], ask = waitingGuess(p, i + 1), secret = ask && ask.hide;
+  if (!peek.has(p.slug)) peek.set(p.slug, { hints: 0, code: !quiz || store.done.has(p.slug) });
+  const pk = peek.get(p.slug); if (i === n - 1) pk.code = true;
+  const shown = pk.code ? easy.length : Math.max(pk.hints, i ? phase + 1 : 0); // sentences of "the easy way" already uncovered
   const sameShell = app.dataset.slug === p.slug;
   const cardHtml = `
     <div class="stepno">Step ${i + 1} of ${n}</div>
     <h3>${esc(s.title)}</h3>
-    <p>${fmt(s.text)}</p>
-    ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>` : ''}
-    <div class="nav">
+    <p>${secret ? 'Look at the scene, then make your guess.' : fmt(s.text)}</p>
+    ${quizHtml(p, i + 1)}
+    ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>${scoreHtml(p)}` : ''}
+    <div class="nav"${ask ? ' hidden' : ''}>
       <button class="btn ghost" id="backBtn" type="button" ${i === 0 ? 'disabled' : ''}>← Back</button>
       ${i < n - 1
     ? `<button class="btn primary" id="nextBtn" type="button">Next: ${esc(steps[i + 1].title)} →</button>`
     : next ? `<a class="btn primary" href="/p/${next.slug}">Next problem: ${esc(next.title)} →</a>` : '<a class="btn primary" href="/">All 75 done. Back to the list</a>'}
     </div>
     <div class="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>Space</kbd> ${timer ? 'pause' : 'play'} · <kbd>R</kbd> restart</div>`;
-  const tl = steps.map((x, k) => `<a class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="/p/${p.slug}#${k + 1}" title="${esc(x.title)}">${k + 1}</a>`).join('');
+  const tl = steps.map((x, k) => `<a class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="/p/${p.slug}#${k + 1}" title="${quiz && k > i ? 'Step ' + (k + 1) : esc(x.title)}">${k + 1}</a>`).join('');
 
   if (!sameShell) {
     closeStage();
@@ -141,12 +170,12 @@ function lesson(p, stepNo) {
           <p class="input"><b>Example</b> <code>${esc(p.input)}</code></p>
         </div>
         <div class="main">
-          <ol class="easy" id="easy" aria-label="The easy way">${easy.map(([, tx], k) => `<li><b>${k + 1}</b><span>${fmt(tx)}</span></li>`).join('')}</ol>
+          <ol class="easy" id="easy" aria-label="The easy way">${easy.map((_, k) => `<li><b>${k + 1}</b><span></span></li>`).join('')}</ol>
           <div class="stage" id="stage">
             <div class="scroller"><canvas id="cv" role="img"></canvas></div>
             <div class="hud" id="hud"></div>
             <div class="tools">
-              <button type="button" id="replayBtn" title="Play this step again">↻ Replay step</button>
+              <button type="button" id="replayBtn" title="Play this step again" aria-label="Replay step">↻<span> Replay step</span></button>
               <button type="button" id="speedBtn" title="Animation speed"></button>
             </div>
             <span class="hint">drag to turn</span>
@@ -154,7 +183,7 @@ function lesson(p, stepNo) {
         </div>
         <aside class="side">
           <div class="panel step" id="card"></div>
-          <div class="panel codep"><div class="codehead" id="codehead"></div><div class="code" id="code"></div></div>
+          <div class="panel codep"><div class="codehead" id="codehead"></div><div class="cover" id="cover"></div><div class="code" id="code"></div></div>
         </aside>
         <div class="timeline">
           <button class="btn ghost small" id="playBtn" type="button"></button>
@@ -173,9 +202,17 @@ function lesson(p, stepNo) {
     window.scrollTo(0, 0);
   }
   if (stage.idx !== i) stage.show(i);
-  document.getElementById('cv').setAttribute('aria-label', `${s.title}. ${s.text}`);
+  document.getElementById('cv').setAttribute('aria-label', secret ? s.title : `${s.title}. ${s.text}`);
   hud(s, steps);
-  [...document.getElementById('easy').children].forEach((el, k) => { el.className = k === phase ? 'now' : k < phase ? 'was' : ''; });
+  [...document.getElementById('easy').children].forEach((el, k) => {
+    el.className = (k === phase ? 'now' : k < phase ? 'was' : '') + (k < shown ? '' : ' veiled');
+    el.lastElementChild.innerHTML = k < shown ? fmt(easy[k][1]) : k ? 'Hidden for now' : 'How would you solve it? Think for a minute first.';
+  });
+  document.querySelector('.codep').classList.toggle('covered', !pk.code);
+  document.getElementById('cover').innerHTML = pk.code ? '' : `
+    <p><b>Think first.</b> Try to solve it in your head before you look.</p>
+    ${pk.hints ? `<ol>${easy.slice(0, pk.hints).map(([, tx]) => `<li>${fmt(tx)}</li>`).join('')}</ol>` : ''}
+    <div class="coverbtns">${pk.hints < easy.length ? `<button type="button" id="hintBtn">Hint ${pk.hints + 1} of ${easy.length}</button>` : ''}<button type="button" id="codeBtn">Show the code</button></div>`;
   document.getElementById('card').innerHTML = cardHtml;
   const box = document.getElementById('code');
   if (codeKey !== p.slug + lang) { // build once, then only move the highlight
@@ -191,7 +228,22 @@ function lesson(p, stepNo) {
   document.getElementById('backBtn').addEventListener('click', () => go(p, i));
   const nb = document.getElementById('nextBtn');
   if (nb) nb.addEventListener('click', () => go(p, i + 2));
+  document.querySelectorAll('#card [data-guess]').forEach((b) => b.addEventListener('click', () => guess(p, i + 1, +b.dataset.guess)));
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.addEventListener('click', f); };
+  on('hintBtn', () => { pk.hints++; route(); });
+  on('codeBtn', () => { pk.code = true; route(); });
+  on('againBtn', () => { for (const z of quiz) guesses.delete(p.slug + ':' + z.at); go(p, 1); });
+  keepSceneInView();
   pill();
+}
+
+// On phones the step card sits at the bottom of the screen. Leave room for it, and keep the scene above it.
+function keepSceneInView() {
+  const card = document.getElementById('card'), fixed = getComputedStyle(card).position === 'fixed';
+  app.style.paddingBottom = fixed ? card.offsetHeight + 24 + 'px' : '';
+  if (!fixed || (current()?.step || 1) < 2) return;
+  const top = document.querySelector('.top').offsetHeight + 8, r = document.getElementById('stage').getBoundingClientRect();
+  if (r.top < top || r.bottom > innerHeight - card.offsetHeight) window.scrollBy({ top: r.top - top, behavior: 'smooth' });
 }
 
 // Small cards over the scene for counters and running values. A card flashes when its value changes.
@@ -221,6 +273,7 @@ function toggle(p) {
   if (c && c.step >= stepsOf(p).length) go(p, 1);
   timer = setInterval(() => {
     const now = current();
+    if (now && waitingGuess(now.p, now.step)) { stop(); route(); return; } // the question pauses the lesson
     if (!now || now.step >= stepsOf(now.p).length) { stop(); route(); return; }
     go(now.p, now.step + 1);
   }, 2600 / speed);
@@ -258,8 +311,10 @@ window.addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
   const c = current();
   if (!c) return;
-  const n = stepsOf(c.p).length;
-  if (e.key === 'ArrowRight' && c.step < n) go(c.p, c.step + 1);
+  const n = stepsOf(c.p).length, asking = waitingGuess(c.p, c.step);
+  if (asking && /^[1-9]$/.test(e.key)) guess(c.p, c.step, e.key - 1);
+  else if (asking && e.key === 'ArrowRight') document.querySelector('.quiz').animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 180);
+  else if (e.key === 'ArrowRight' && c.step < n) go(c.p, c.step + 1);
   else if (e.key === 'ArrowLeft' && c.step > 1) go(c.p, c.step - 1);
   else if (e.key === ' ') { e.preventDefault(); toggle(c.p); }
   else if (e.key.toLowerCase() === 'r') go(c.p, 1);

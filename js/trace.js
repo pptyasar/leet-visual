@@ -18,7 +18,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 export const all = (n, s) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, s]));
 export const rng = (l, r, s) => { const o = {}; for (let i = l; i <= r; i++) o[i] = s; return o; };
 
-// opts: ptr {name: idx}, hi {idx: state}, win [l, r], bars, wide
+// opts: ptr {name: idx}, hi {idx: state}, win [l, r], bars, wide, skin (real-looking objects, see skins.js)
 export const arr = (label, items, o = {}) =>
   ({ type: 'array', label, items: [...items].map((x) => String(x)), raw: [...items], ...clone(o) });
 

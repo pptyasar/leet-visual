@@ -72,11 +72,11 @@ def kidsWithCandies(candies, extra):
     return [c + extra >= best for c in candies]`,
   run(t) {
     const c = [2, 3, 5, 1, 3], extra = 3, best = Math.max(...c), ans = [];
-    t('The line-up', `Five kids, and ${extra} spare candies to hand to one of them.`, 1, arr('candies', c, { bars: true }), vars({ extra }));
-    t('Find the leader', `The most any kid holds right now is ${best}. That is the bar to reach.`, 2, arr('candies', c, { bars: true, hi: { [c.indexOf(best)]: 'on' } }), vars({ extra, best }));
+    t('The line-up', `Five kids, and ${extra} spare candies to hand to one of them.`, 1, arr('candies', c, { skin: 'candy' }), vars({ extra }));
+    t('Find the leader', `The most any kid holds right now is ${best}. That is the bar to reach.`, 2, arr('candies', c, { skin: 'candy', hi: { [c.indexOf(best)]: 'on' } }), vars({ extra, best }));
     c.forEach((x, i) => {
       const ok = x + extra >= best; ans.push(ok ? 'T' : 'F');
-      t(`Kid ${i}`, `${x} + ${extra} = ${x + extra}, which is ${ok ? 'at least' : 'below'} ${best}. ${ok ? 'This kid can lead.' : 'Not enough.'}`, 3, arr('candies', c, { bars: true, ptr: { i }, hi: { [i]: ok ? 'ok' : 'bad' } }), arr('answer', ans, { hi: { [i]: ok ? 'ok' : 'bad' } }));
+      t(`Kid ${i}`, `${x} + ${extra} = ${x + extra}, which is ${ok ? 'at least' : 'below'} ${best}. ${ok ? 'This kid can lead.' : 'Not enough.'}`, 3, arr('candies', c, { skin: 'candy', extra: { [i]: extra }, ptr: { i }, hi: { [i]: ok ? 'ok' : 'bad' } }), arr('answer', ans, { hi: { [i]: ok ? 'ok' : 'bad' } }));
     });
     t('All checked', 'One pass to find the best, one pass to compare.', 3, arr('answer', ans, { hi: Object.fromEntries(ans.map((v, i) => [i, v === 'T' ? 'ok' : 'bad'])) }));
   },
@@ -98,18 +98,18 @@ def canPlaceFlowers(bed, n):
     return n <= 0`,
   run(t) {
     const bed = [1, 0, 0, 0, 0, 1, 0, 0]; let n = 2; const planted = {};
-    t('The flowerbed', `1 is a flower, 0 is bare soil. We need room for ${n} more.`, 1, arr('bed', bed), vars({ n }));
+    t('The flowerbed', `1 is a flower, 0 is bare soil. We need room for ${n} more.`, 1, arr('bed', bed, { skin: 'flower' }), vars({ n }));
     for (let i = 0; i < bed.length; i++) {
       const left = i === 0 || bed[i - 1] === 0, right = i === bed.length - 1 || bed[i + 1] === 0;
       if (bed[i] === 0 && left && right) {
         bed[i] = 1; n--; planted[i] = 'ok';
-        t(`Plant at ${i}`, 'This plot is empty and so are both sides (the edge of the bed counts as empty). Plant here.', 6, arr('bed', bed, { ptr: { i }, hi: { ...planted } }), vars({ n }));
+        t(`Plant at ${i}`, 'This plot is empty and so are both sides (the edge of the bed counts as empty). Plant here.', 6, arr('bed', bed, { skin: 'flower', ptr: { i }, hi: { ...planted } }), vars({ n }));
       } else {
         const why = bed[i] === 1 ? 'Already a flower here.' : !left ? 'The plot on the left has a flower.' : 'The plot on the right has a flower.';
-        t(`Skip ${i}`, why, 5, arr('bed', bed, { ptr: { i }, hi: { ...planted, [i]: 'dim' } }), vars({ n }));
+        t(`Skip ${i}`, why, 5, arr('bed', bed, { skin: 'flower', ptr: { i }, hi: { ...planted, [i]: 'dim' } }), vars({ n }));
       }
     }
-    t('Enough room', `\`n\` reached ${n}, so every flower found a place. Answer: true.`, 8, arr('bed', bed, { hi: planted }), vars({ n }));
+    t('Enough room', `\`n\` reached ${n}, so every flower found a place. Answer: true.`, 8, arr('bed', bed, { skin: 'flower', hi: planted }), vars({ n }));
   },
 });
 
@@ -334,15 +334,15 @@ def maxArea(h):
     return best`,
   run(t) {
     const h = [1, 8, 6, 2, 5, 4, 8, 3, 7]; let l = 0, r = h.length - 1, best = 0, bl = 0, br = 0;
-    t('Widest first', 'Begin with the two outermost walls.', 2, arr('height', h, { bars: true, ptr: { l, r } }), vars({ best }));
+    t('Widest first', 'Begin with the two outermost walls.', 2, arr('height', h, { skin: 'water', ptr: { l, r } }), vars({ best }));
     while (l < r) {
       const area = (r - l) * Math.min(h[l], h[r]);
       if (area > best) { best = area; bl = l; br = r; }
       const moveL = h[l] < h[r];
-      t(`Width ${r - l}`, `Water = ${r - l} × min(${h[l]}, ${h[r]}) = ${area}. The ${moveL ? 'left' : 'right'} wall is the shorter one, so it moves.`, 5, arr('height', h, { bars: true, ptr: { l, r }, win: [l, r], hi: { [l]: 'on', [r]: 'on' } }), vars({ area, best }));
+      t(`Width ${r - l}`, `Water = ${r - l} × min(${h[l]}, ${h[r]}) = ${area}. ${h[l] === h[r] ? 'Both walls are equally tall, so either one may move. The code moves the right one.' : `The ${moveL ? 'left' : 'right'} wall is the shorter one, so it moves.`}`, 5, arr('height', h, { skin: 'water', ptr: { l, r }, win: [l, r], hi: { [l]: 'on', [r]: 'on' } }), vars({ area, best }));
       if (moveL) l++; else r--;
     }
-    t('Best container', `The pair at ${bl} and ${br} held the most: ${best}.`, 8, arr('height', h, { bars: true, win: [bl, br], hi: { [bl]: 'ok', [br]: 'ok' } }), vars({ best }));
+    t('Best container', `The pair at ${bl} and ${br} held the most: ${best}.`, 8, arr('height', h, { skin: 'water', win: [bl, br], hi: { [bl]: 'ok', [br]: 'ok' } }), vars({ best }));
   },
 });
 
