@@ -372,4 +372,5 @@ const art = {
   [MS]: [28, 21, 14].map((h, i) => r(6 + i * 11, 33 - h, 9, h)).join('') + r(44, 9, 9, 24, 1) + l('M38 8L31 13'),
 };
 export const PATTERNS = Object.keys(art);
+art['Array / String'] = row(14, [0]); // a topic on the home page, not a pattern to pick
 export const icon = (t) => `<svg class="pic" viewBox="0 0 60 36" aria-hidden="true">${art[t]}</svg>`;

@@ -55,7 +55,7 @@ function draw() {
   const note = g.k ? fmt(b.lines[g.k - 1][2]) + (r.state === 'error' ? ` It breaks: ${fmt(r.why)}.` : !done && isGoal(p, b, r) ? ' The answer is right for this example, but only by luck.' : '') : '';
   const gives = done ? show(r.result, lang) : r.state === 'forever' ? 'never stops' : !g.k || r.state === 'error' ? (g.k ? 'it breaks' : 'nothing yet') : r.result == null || b.calls && r.result.every((x) => x == null) ? 'nothing yet' : show(r.result, lang);
   const left = g.order.filter((id) => (typeof id === 'string' ? !done : id >= g.k));
-  const long = src.length > 15 && innerWidth > 980; // a long solution: the lines to pick from go next to it, not below it
+  const wide = innerWidth > 980; // a computer: the lines to pick from go next to the code, not below it
   const tools = `<div class="bsay ${done ? 'ok' : g.say ? g.say.kind : ''}" role="status">${done
     ? `<b>✓ You built it.</b> ${note} ${g.misses ? `${g.misses} wrong ${g.misses === 1 ? 'try' : 'tries'} on the way. Do it again and aim for none.` : 'Not one wrong try.'}`
     : g.say ? g.say.html : g.hint ? `<b>Hint.</b> ${fmt(b.lines[g.k][1])}` : g.k ? `<b>Good.</b> ${note}` : '<b>Your turn.</b> Which line comes first? Two of these do not belong.'}</div>
@@ -63,19 +63,19 @@ function draw() {
     : `<div class="tray">${left.map((id) => `<button type="button" data-id="${id}">${esc(textOf(id, src))}</button>`).join('')}</div>
         <button type="button" class="skip" id="bHint">${g.hint ? 'Put the line in for me' : 'Give me a hint'}</button>`}`;
   app.innerHTML = `
-    <div class="spot build${long ? ' long' : ''}">
+    <div class="spot build${wide ? ' wide' : ''}">
       <div class="shead">
-        <div><p class="crumb"><a href="/p/${p.slug}">← Back to the lesson</a></p><h1>Build the code: ${esc(p.title)}</h1><p class="btask">${fmt(p.ask)} <span>For example: <code>${esc(p.input)}</code></span></p></div>
+        <div class="btitle"><p class="crumb"><a href="/p/${p.slug}">← Back to the lesson</a></p><h1>Build the code: ${esc(p.title)}</h1><p class="btask">${fmt(p.ask)} <span>For example: <code>${esc(p.input)}</code></span></p></div>
         <span class="bcount">${g.k} of ${b.lines.length} lines</span>
       </div>
       <div class="panel bcode">
         <div class="codep"><div class="codehead"><h4>Your code</h4>${langs}</div><div class="bls">${code}</div></div>
-        ${long ? '' : tools}
+        ${wide ? '' : tools}
       </div>
       <div class="panel sscene brun">
         <div class="sshow"><canvas id="demo" role="img" aria-label="Your code running"></canvas><div class="btop"><span class="demotag" id="demotag"></span><span id="bVars"></span></div><button type="button" class="again" id="bRun" aria-label="Run it again">↻<span> Run again</span></button></div>
         <div class="bout"><span><small>Your code gives</small><b class="${done ? 'ok' : ''}" id="bGives">${esc(gives)}</b></span><span><small>We want</small><b>${esc(show(goal, lang))}</b></span></div>
-        ${long ? `<div class="bpick">${tools}</div>` : ''}
+        ${wide ? `<div class="bpick">${tools}</div>` : ''}
       </div>
     </div>`;
   app.querySelectorAll('.tray button').forEach((el) => el.addEventListener('click', () => pick(el)));
@@ -83,7 +83,7 @@ function draw() {
   on('bRun', run);
   on('bAgain', () => { games.set(p.slug, now.g = fresh(b)); draw(); });
   on('bHint', () => { g.hints++; g.say = null; if (g.hint) place(); else { g.hint = true; draw(); } });
-  if (long) { // the scene takes the room the lines leave free
+  if (wide) { // the scene takes the room the lines leave free
     const scene = app.querySelector('.sshow'), rest = app.querySelector('.brun').offsetHeight - scene.offsetHeight, start = app.querySelector('.bcode').getBoundingClientRect().top + scrollY;
     scene.style.height = Math.max(134, Math.min(400, innerHeight - start - rest - 34)) + 'px';
   }

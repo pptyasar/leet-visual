@@ -31,14 +31,14 @@ let stage = null, demo = null, demoTimer = null, speed = +localStorage.getItem('
 function closeStage() { if (stage) stage.destroy(); if (demo) demo.destroy(); clearInterval(demoTimer); stage = demo = null; codeKey = ''; lastVars = {}; }
 
 function pill() {
-  const n = store.done.size;
-  document.getElementById('progressPill').textContent = `${n} / ${ALL.length} done`;
+  const n = store.done.size, el = document.getElementById('progressPill');
+  el.textContent = `${n} / ${ALL.length} done`; el.hidden = !n; // nothing to show yet for a new visitor
 }
 
 // ---------- Home ----------
 
 function home() {
-  stop(); closeStage();
+  stop(); closeStage(); app.dataset.page = 'home';
   setHead(HOME_TITLE, '/');
   const done = store.done;
   const next = ALL.find((p) => !done.has(p.slug)) || ALL[0];
@@ -55,14 +55,20 @@ function home() {
         </div>
       </div>
       <a class="herodemo" href="/p/move-zeroes" aria-label="Open the Move Zeroes lesson"><canvas id="demo"></canvas><span class="demotag" id="demotag"></span></a>
-      <div class="herobar"><div class="bar"><i style="width:${pct}%"></i></div><span>${done.size} of ${ALL.length} done</span></div>
+      ${done.size ? `<div class="herobar"><div class="bar"><i style="width:${pct}%"></i></div><span>${done.size} of ${ALL.length} done</span></div>` : ''}
+      <ol class="ways">
+        <li><b>Watch</b> the algorithm run, step by step.</li>
+        <li><b>Guess</b> the next move before you see it.</li>
+        <li><b>Build</b> the code yourself. <a href="/p/move-zeroes#build">Try one</a></li>
+        <li><b>Spot</b> which trick solves a new problem.</li>
+      </ol>
     </section>
     <a class="spotcard" href="/spot">
       <span class="pics">${['Two Pointers', 'Stack', 'Binary Tree · BFS', 'Sliding Window'].map(icon).join('')}</span>
       <span class="sct"><b>Spot the pattern</b><span>${SPOT.length} short problems, 10 at a time. Which trick solves each one? Knowing which one to use is half the work.</span></span>
       <span class="btn primary">Play →</span>
     </a>
-    <div class="filter"><input id="q" type="search" placeholder="Filter by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>
+    <div class="filter"><input id="q" type="search" aria-label="Search problems" placeholder="Search by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>
     <div id="list">${cards()}</div>`;
   startDemo(HOME_REEL.map((s) => stepsOf(bySlug.get(s))), 1500);
   const input = document.getElementById('q');
@@ -81,14 +87,14 @@ function cards() {
     const ps = ALL.filter((p) => p.topic === topic && match(p));
     if (!ps.length) continue;
     const total = ALL.filter((p) => p.topic === topic), d = total.filter((p) => done.has(p.slug)).length;
-    sections += `<section class="topic"><h2>${esc(topic)} <span>${d} / ${total.length}</span></h2><div class="cards">` +
+    sections += `<section class="topic"><h2>${icon(topic)}${esc(topic)} <span>${d} / ${total.length}</span></h2><div class="cards">` +
       ps.map((p) => `<a class="card${done.has(p.slug) ? ' done' : ''}" href="/p/${p.slug}">
         <span class="num">${String(p.pos).padStart(2, '0')}</span>
         <span class="ct">${esc(p.title)}</span>
         <span class="meta"><span class="diff ${p.diff.toLowerCase()}">${p.diff}</span><span class="tick">${done.has(p.slug) ? '✓ done' : '#' + p.n}</span></span>
       </a>`).join('') + '</div></section>';
   }
-  return sections || '<p class="none">No problems match that filter.</p>';
+  return sections || '<p class="none">No problems match that search.</p>';
 }
 
 // Plays lists of steps on their own, one after another, in the box with the "demo" canvas. once: stop at the end.
@@ -186,7 +192,7 @@ function lesson(p, stepNo) {
     : next ? `<a class="btn primary" href="/p/${next.slug}">Next problem: ${esc(next.title)} →</a>` : '<a class="btn primary" href="/">All 75 done. Back to the list</a>'}
     </div>
     <div class="keys"><kbd>←</kbd><kbd>→</kbd> step · <kbd>Space</kbd> ${timer ? 'pause' : 'play'} · <kbd>R</kbd> restart</div>`;
-  const tl = steps.map((x, k) => `<a class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="/p/${p.slug}#${k + 1}" title="${quiz && k > i ? 'Step ' + (k + 1) : esc(x.title)}">${k + 1}</a>`).join('');
+  const tl = steps.map((x, k) => `<a aria-label="Step ${k + 1}" class="dot${k === i ? ' cur' : k < i ? ' past' : ''}" href="/p/${p.slug}#${k + 1}" title="${quiz && k > i ? 'Step ' + (k + 1) : esc(x.title)}">${k + 1}</a>`).join('');
 
   if (!sameShell) {
     closeStage();
@@ -207,7 +213,7 @@ function lesson(p, stepNo) {
           <p class="input"><b>Example</b> <code>${esc(p.input)}</code></p>
         </div>
         <div class="main">
-          <ol class="easy" id="easy" aria-label="The easy way">${easy.map((_, k) => `<li><b>${k + 1}</b><span></span></li>`).join('')}</ol>
+          <div class="idea"><small>The idea</small><ol id="easy">${easy.map((_, k) => `<li><b>${k + 1}</b><span></span></li>`).join('')}</ol></div>
           <div class="stage" id="stage">
             <div class="scroller"><canvas id="cv" role="img"></canvas></div>
             <div class="hud" id="hud"></div>
@@ -226,8 +232,8 @@ function lesson(p, stepNo) {
           <button class="btn ghost small" id="playBtn" type="button"></button>
           <div class="dots" id="dots"></div>
           <div class="pn">
-            ${prev ? `<a href="/p/${prev.slug}" title="${esc(prev.title)}">← Prev</a>` : ''}
-            ${next ? `<a href="/p/${next.slug}" title="${esc(next.title)}">Next →</a>` : ''}
+            ${prev ? `<a href="/p/${prev.slug}" title="${esc(prev.title)}">← Previous problem</a>` : ''}
+            ${next ? `<a href="/p/${next.slug}" title="${esc(next.title)}">Next problem →</a>` : ''}
           </div>
         </div>
       </div>`;
@@ -243,7 +249,7 @@ function lesson(p, stepNo) {
   hud(s, steps);
   [...document.getElementById('easy').children].forEach((el, k) => {
     el.className = (k === phase ? 'now' : k < phase ? 'was' : '') + (k < shown ? '' : ' veiled');
-    el.lastElementChild.innerHTML = k < shown ? fmt(easy[k][1]) : k ? 'Hidden for now' : 'How would you solve it? Think for a minute first.';
+    el.lastElementChild.innerHTML = k < shown ? fmt(easy[k][1]) : k ? '' : 'How would you solve it?';
   });
   document.querySelector('.codep').classList.toggle('covered', !pk.code);
   document.getElementById('cover').innerHTML = pk.code ? '' : `
@@ -332,7 +338,7 @@ function countView(path, route) {
 }
 
 function route() {
-  const c = current();
+  const c = current(); delete app.dataset.page;
   if (onBuild(c)) build(c.p);
   else if (c) lesson(c.p, c.step);
   else { delete app.dataset.slug; if (onSpot()) spot(); else home(); }
