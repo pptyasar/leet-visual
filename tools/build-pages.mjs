@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE } from '../js/catalog.js';
 import { EASY } from '../js/easy.js';
 
-const SITE = 'https://leet-visual-eosin.vercel.app'; // change this if the site moves to its own domain
+const SITE = 'https://www.leet-visual.app'; // change this if the site moves to another domain
 const root = new URL('../', import.meta.url);
 const write = (f, s) => fs.writeFileSync(new URL(f, root), s);
 const url = (p) => `${SITE}/p/${p.slug}`;

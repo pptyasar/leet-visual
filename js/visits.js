@@ -3,9 +3,9 @@
 // Runs only on the live site, without cookies, so forks and local runs send nothing.
 const KEY = 'phc_ByUF7yH8BtTqY5h2m8iMf2xxfdB8zShRBDayaMpCpZNx'; // the project's public key (phc_...).
 const HOST = 'https://us.i.posthog.com'; // EU projects: https://eu.i.posthog.com
-const SITE_HOST = 'leet-visual-eosin.vercel.app';
+const SITE_HOSTS = ['www.leet-visual.app', 'leet-visual-eosin.vercel.app'];
 
-const on = KEY && location.hostname === SITE_HOST;
+const on = KEY && SITE_HOSTS.includes(location.hostname);
 let ph = null, waiting = [], open = null; // open = the lesson on screen
 
 function send(event, props = {}, options) {

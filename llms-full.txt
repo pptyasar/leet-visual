@@ -6,7 +6,7 @@ Each lesson has a short plain-English explanation, a Java and a Python solution,
 
 ## Merge Strings Alternately (LeetCode 1768)
 
-Page: https://leet-visual-eosin.vercel.app/p/merge-strings-alternately
+Page: https://www.leet-visual.app/p/merge-strings-alternately
 Topic: Array / String. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
 
 Weave two words together, taking one letter from each in turn. Whatever is left of the longer word goes on the end.
@@ -45,7 +45,7 @@ def mergeAlternately(a, b):
 
 ## Greatest Common Divisor of Strings (LeetCode 1071)
 
-Page: https://leet-visual-eosin.vercel.app/p/greatest-common-divisor-of-strings
+Page: https://www.leet-visual.app/p/greatest-common-divisor-of-strings
 Topic: Array / String. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
 
 Find the longest piece of text that, repeated some number of times, builds both strings exactly.
@@ -82,7 +82,7 @@ def gcdOfStrings(s, t):
 
 ## Kids With the Greatest Number of Candies (LeetCode 1431)
 
-Page: https://leet-visual-eosin.vercel.app/p/kids-with-the-greatest-number-of-candies
+Page: https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies
 Topic: Array / String. Difficulty: Easy. Time: O(n). Space: O(n).
 
 Each kid has some candies. For each kid, say whether giving them all the extra candies would put them in first place (ties count).
@@ -112,7 +112,7 @@ def kidsWithCandies(candies, extra):
 
 ## Can Place Flowers (LeetCode 605)
 
-Page: https://leet-visual-eosin.vercel.app/p/can-place-flowers
+Page: https://www.leet-visual.app/p/can-place-flowers
 Topic: Array / String. Difficulty: Easy. Time: O(n). Space: O(1).
 
 A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next to each other. Can n more be planted?
@@ -152,7 +152,7 @@ def canPlaceFlowers(bed, n):
 
 ## Reverse Vowels of a String (LeetCode 345)
 
-Page: https://leet-visual-eosin.vercel.app/p/reverse-vowels-of-a-string
+Page: https://www.leet-visual.app/p/reverse-vowels-of-a-string
 Topic: Array / String. Difficulty: Easy. Time: O(n). Space: O(n).
 
 Reverse only the vowels of a string. Every consonant stays exactly where it is.
@@ -196,7 +196,7 @@ def reverseVowels(s):
 
 ## Reverse Words in a String (LeetCode 151)
 
-Page: https://leet-visual-eosin.vercel.app/p/reverse-words-in-a-string
+Page: https://www.leet-visual.app/p/reverse-words-in-a-string
 Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(n).
 
 Put the words of a sentence in reverse order, with exactly one space between them and none at the ends.
@@ -226,7 +226,7 @@ def reverseWords(s):
 
 ## Product of Array Except Self (LeetCode 238)
 
-Page: https://leet-visual-eosin.vercel.app/p/product-of-array-except-self
+Page: https://www.leet-visual.app/p/product-of-array-except-self
 Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(1) extra.
 
 For each position, give the product of every other number in the array. No division allowed.
@@ -272,7 +272,7 @@ def productExceptSelf(nums):
 
 ## Increasing Triplet Subsequence (LeetCode 334)
 
-Page: https://leet-visual-eosin.vercel.app/p/increasing-triplet-subsequence
+Page: https://www.leet-visual.app/p/increasing-triplet-subsequence
 Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Is there any i < j < k with nums[i] < nums[j] < nums[k]? The three need not be next to each other.
@@ -309,7 +309,7 @@ def increasingTriplet(nums):
 
 ## String Compression (LeetCode 443)
 
-Page: https://leet-visual-eosin.vercel.app/p/string-compression
+Page: https://www.leet-visual.app/p/string-compression
 Topic: Array / String. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Compress runs of repeated characters in place: write the character, then the run length if it is more than 1. Return the new length.
@@ -359,7 +359,7 @@ def compress(chars):
 
 ## Move Zeroes (LeetCode 283)
 
-Page: https://leet-visual-eosin.vercel.app/p/move-zeroes
+Page: https://www.leet-visual.app/p/move-zeroes
 Topic: Two Pointers. Difficulty: Easy. Time: O(n). Space: O(1).
 
 Shift every 0 to the end of the array in place, keeping the other numbers in their original order.
@@ -395,7 +395,7 @@ def moveZeroes(nums):
 
 ## Is Subsequence (LeetCode 392)
 
-Page: https://leet-visual-eosin.vercel.app/p/is-subsequence
+Page: https://www.leet-visual.app/p/is-subsequence
 Topic: Two Pointers. Difficulty: Easy. Time: O(m). Space: O(1).
 
 Can s be made from t by deleting some letters of t without reordering the rest?
@@ -431,7 +431,7 @@ def isSubsequence(s, t):
 
 ## Container With Most Water (LeetCode 11)
 
-Page: https://leet-visual-eosin.vercel.app/p/container-with-most-water
+Page: https://www.leet-visual.app/p/container-with-most-water
 Topic: Two Pointers. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Pick two vertical lines to form a container with the x-axis. Find the most water any pair can hold.
@@ -470,7 +470,7 @@ def maxArea(h):
 
 ## Max Number of K-Sum Pairs (LeetCode 1679)
 
-Page: https://leet-visual-eosin.vercel.app/p/max-number-of-k-sum-pairs
+Page: https://www.leet-visual.app/p/max-number-of-k-sum-pairs
 Topic: Two Pointers. Difficulty: Medium. Time: O(n log n). Space: O(1).
 
 In one move, remove two numbers that add up to k. How many moves can be made?
@@ -515,7 +515,7 @@ def maxOperations(nums, k):
 
 ## Maximum Average Subarray I (LeetCode 643)
 
-Page: https://leet-visual-eosin.vercel.app/p/maximum-average-subarray-i
+Page: https://www.leet-visual.app/p/maximum-average-subarray-i
 Topic: Sliding Window. Difficulty: Easy. Time: O(n). Space: O(1).
 
 Among all runs of exactly k neighbouring numbers, find the highest average.
@@ -553,7 +553,7 @@ def findMaxAverage(nums, k):
 
 ## Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)
 
-Page: https://leet-visual-eosin.vercel.app/p/maximum-number-of-vowels-in-a-substring-of-given-length
+Page: https://www.leet-visual.app/p/maximum-number-of-vowels-in-a-substring-of-given-length
 Topic: Sliding Window. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Find the largest number of vowels in any substring of length k.
@@ -594,7 +594,7 @@ def maxVowels(s, k):
 
 ## Max Consecutive Ones III (LeetCode 1004)
 
-Page: https://leet-visual-eosin.vercel.app/p/max-consecutive-ones-iii
+Page: https://www.leet-visual.app/p/max-consecutive-ones-iii
 Topic: Sliding Window. Difficulty: Medium. Time: O(n). Space: O(1).
 
 You may flip at most k zeros to ones. What is the longest run of ones you can end up with?
@@ -636,7 +636,7 @@ def longestOnes(nums, k):
 
 ## Longest Subarray of 1's After Deleting One Element (LeetCode 1493)
 
-Page: https://leet-visual-eosin.vercel.app/p/longest-subarray-of-1s-after-deleting-one-element
+Page: https://www.leet-visual.app/p/longest-subarray-of-1s-after-deleting-one-element
 Topic: Sliding Window. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Delete exactly one element. What is the longest run of ones left behind?
@@ -678,7 +678,7 @@ def longestSubarray(nums):
 
 ## Find the Highest Altitude (LeetCode 1732)
 
-Page: https://leet-visual-eosin.vercel.app/p/find-the-highest-altitude
+Page: https://www.leet-visual.app/p/find-the-highest-altitude
 Topic: Prefix Sum. Difficulty: Easy. Time: O(n). Space: O(1).
 
 A biker starts at altitude 0. Each number is the climb (or drop) to the next point. What is the highest point reached?
@@ -713,7 +713,7 @@ def largestAltitude(gain):
 
 ## Find Pivot Index (LeetCode 724)
 
-Page: https://leet-visual-eosin.vercel.app/p/find-pivot-index
+Page: https://www.leet-visual.app/p/find-pivot-index
 Topic: Prefix Sum. Difficulty: Easy. Time: O(n). Space: O(1).
 
 Find the leftmost index where the numbers before it and the numbers after it add up to the same total.
@@ -754,7 +754,7 @@ def pivotIndex(nums):
 
 ## Find the Difference of Two Arrays (LeetCode 2215)
 
-Page: https://leet-visual-eosin.vercel.app/p/find-the-difference-of-two-arrays
+Page: https://www.leet-visual.app/p/find-the-difference-of-two-arrays
 Topic: Hash Map / Set. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
 
 Give two lists: the distinct numbers found only in the first array, and the distinct numbers found only in the second.
@@ -785,7 +785,7 @@ def findDifference(a, b):
 
 ## Unique Number of Occurrences (LeetCode 1207)
 
-Page: https://leet-visual-eosin.vercel.app/p/unique-number-of-occurrences
+Page: https://www.leet-visual.app/p/unique-number-of-occurrences
 Topic: Hash Map / Set. Difficulty: Easy. Time: O(n). Space: O(n).
 
 Count how often each value appears. Is every count different from every other count?
@@ -823,7 +823,7 @@ def uniqueOccurrences(arr):
 
 ## Determine if Two Strings Are Close (LeetCode 1657)
 
-Page: https://leet-visual-eosin.vercel.app/p/determine-if-two-strings-are-close
+Page: https://www.leet-visual.app/p/determine-if-two-strings-are-close
 Topic: Hash Map / Set. Difficulty: Medium. Time: O(n). Space: O(1).
 
 You may swap any two letters, or trade every copy of one letter with every copy of another. Can one string become the other?
@@ -861,7 +861,7 @@ def closeStrings(a, b):
 
 ## Equal Row and Column Pairs (LeetCode 2352)
 
-Page: https://leet-visual-eosin.vercel.app/p/equal-row-and-column-pairs
+Page: https://www.leet-visual.app/p/equal-row-and-column-pairs
 Topic: Hash Map / Set. Difficulty: Medium. Time: O(n²). Space: O(n²).
 
 Count the (row, column) pairs of a square grid that hold the same numbers in the same order.
@@ -903,7 +903,7 @@ def equalPairs(grid):
 
 ## Removing Stars From a String (LeetCode 2390)
 
-Page: https://leet-visual-eosin.vercel.app/p/removing-stars-from-a-string
+Page: https://www.leet-visual.app/p/removing-stars-from-a-string
 Topic: Stack. Difficulty: Medium. Time: O(n). Space: O(n).
 
 Each star deletes itself and the closest surviving letter to its left. What text is left?
@@ -938,7 +938,7 @@ def removeStars(s):
 
 ## Asteroid Collision (LeetCode 735)
 
-Page: https://leet-visual-eosin.vercel.app/p/asteroid-collision
+Page: https://www.leet-visual.app/p/asteroid-collision
 Topic: Stack. Difficulty: Medium. Time: O(n). Space: O(n).
 
 Positive asteroids fly right, negative fly left, all at the same speed. When two meet, the smaller one explodes (both, if equal). What remains?
@@ -984,7 +984,7 @@ def asteroidCollision(asteroids):
 
 ## Decode String (LeetCode 394)
 
-Page: https://leet-visual-eosin.vercel.app/p/decode-string
+Page: https://www.leet-visual.app/p/decode-string
 Topic: Stack. Difficulty: Medium. Time: O(output). Space: O(output).
 
 In the pattern k[text], the text inside the brackets repeats k times. Brackets can be nested. Expand the whole string.
@@ -1032,7 +1032,7 @@ def decodeString(s):
 
 ## Number of Recent Calls (LeetCode 933)
 
-Page: https://leet-visual-eosin.vercel.app/p/number-of-recent-calls
+Page: https://www.leet-visual.app/p/number-of-recent-calls
 Topic: Queue. Difficulty: Easy. Time: O(1) amortised. Space: O(window).
 
 Requests arrive at increasing times. For each new one, report how many requests happened in the last 3000 ms, including it.
@@ -1072,7 +1072,7 @@ class RecentCounter:
 
 ## Dota2 Senate (LeetCode 649)
 
-Page: https://leet-visual-eosin.vercel.app/p/dota2-senate
+Page: https://www.leet-visual.app/p/dota2-senate
 Topic: Queue. Difficulty: Medium. Time: O(n). Space: O(n).
 
 Senators vote in order, round after round. On their turn a senator can ban one opponent for good. Which party is left standing?
@@ -1116,7 +1116,7 @@ def predictPartyVictory(senate):
 
 ## Delete the Middle Node of a Linked List (LeetCode 2095)
 
-Page: https://leet-visual-eosin.vercel.app/p/delete-the-middle-node-of-a-linked-list
+Page: https://www.leet-visual.app/p/delete-the-middle-node-of-a-linked-list
 Topic: Linked List. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Remove the middle node of a linked list (index ⌊n / 2⌋, counting from 0).
@@ -1155,7 +1155,7 @@ def deleteMiddle(head):
 
 ## Odd Even Linked List (LeetCode 328)
 
-Page: https://leet-visual-eosin.vercel.app/p/odd-even-linked-list
+Page: https://www.leet-visual.app/p/odd-even-linked-list
 Topic: Linked List. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Regroup a linked list so the 1st, 3rd, 5th… nodes come first, followed by the 2nd, 4th, 6th…, each group in its original order.
@@ -1196,7 +1196,7 @@ def oddEvenList(head):
 
 ## Reverse Linked List (LeetCode 206)
 
-Page: https://leet-visual-eosin.vercel.app/p/reverse-linked-list
+Page: https://www.leet-visual.app/p/reverse-linked-list
 Topic: Linked List. Difficulty: Easy. Time: O(n). Space: O(1).
 
 Reverse a singly linked list and return its new head.
@@ -1233,7 +1233,7 @@ def reverseList(head):
 
 ## Maximum Twin Sum of a Linked List (LeetCode 2130)
 
-Page: https://leet-visual-eosin.vercel.app/p/maximum-twin-sum-of-a-linked-list
+Page: https://www.leet-visual.app/p/maximum-twin-sum-of-a-linked-list
 Topic: Linked List. Difficulty: Medium. Time: O(n). Space: O(1).
 
 In an even-length list, node i is paired with node n − 1 − i. Find the largest sum of any such pair.
@@ -1283,7 +1283,7 @@ def pairSum(head):
 
 ## Maximum Depth of Binary Tree (LeetCode 104)
 
-Page: https://leet-visual-eosin.vercel.app/p/maximum-depth-of-binary-tree
+Page: https://www.leet-visual.app/p/maximum-depth-of-binary-tree
 Topic: Binary Tree · DFS. Difficulty: Easy. Time: O(n). Space: O(height).
 
 How many nodes are on the longest path from the root down to a leaf?
@@ -1315,7 +1315,7 @@ def maxDepth(root):
 
 ## Leaf-Similar Trees (LeetCode 872)
 
-Page: https://leet-visual-eosin.vercel.app/p/leaf-similar-trees
+Page: https://www.leet-visual.app/p/leaf-similar-trees
 Topic: Binary Tree · DFS. Difficulty: Easy. Time: O(n + m). Space: O(n + m).
 
 Read the leaves of each tree from left to right. Are the two sequences identical?
@@ -1359,7 +1359,7 @@ def leafSimilar(r1, r2):
 
 ## Count Good Nodes in Binary Tree (LeetCode 1448)
 
-Page: https://leet-visual-eosin.vercel.app/p/count-good-nodes-in-binary-tree
+Page: https://www.leet-visual.app/p/count-good-nodes-in-binary-tree
 Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
 
 A node is good if nothing on the path from the root down to it has a larger value. Count the good nodes.
@@ -1397,7 +1397,7 @@ def goodNodes(root):
 
 ## Path Sum III (LeetCode 437)
 
-Page: https://leet-visual-eosin.vercel.app/p/path-sum-iii
+Page: https://www.leet-visual.app/p/path-sum-iii
 Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
 
 Count the downward paths whose values add up to the target. A path can start and end at any node.
@@ -1445,7 +1445,7 @@ def pathSum(root, target):
 
 ## Longest ZigZag Path in a Binary Tree (LeetCode 1372)
 
-Page: https://leet-visual-eosin.vercel.app/p/longest-zigzag-path-in-a-binary-tree
+Page: https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree
 Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
 
 A zigzag path alternates left and right at every step. Find the longest one, counted in edges.
@@ -1489,7 +1489,7 @@ def longestZigZag(root):
 
 ## Lowest Common Ancestor of a Binary Tree (LeetCode 236)
 
-Page: https://leet-visual-eosin.vercel.app/p/lowest-common-ancestor-of-a-binary-tree
+Page: https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree
 Topic: Binary Tree · DFS. Difficulty: Medium. Time: O(n). Space: O(height).
 
 Find the deepest node that has both p and q somewhere beneath it (a node counts as beneath itself).
@@ -1526,7 +1526,7 @@ def lowestCommonAncestor(root, p, q):
 
 ## Binary Tree Right Side View (LeetCode 199)
 
-Page: https://leet-visual-eosin.vercel.app/p/binary-tree-right-side-view
+Page: https://www.leet-visual.app/p/binary-tree-right-side-view
 Topic: Binary Tree · BFS. Difficulty: Medium. Time: O(n). Space: O(width).
 
 Standing to the right of the tree, which nodes can you see, top to bottom?
@@ -1570,7 +1570,7 @@ def rightSideView(root):
 
 ## Maximum Level Sum of a Binary Tree (LeetCode 1161)
 
-Page: https://leet-visual-eosin.vercel.app/p/maximum-level-sum-of-a-binary-tree
+Page: https://www.leet-visual.app/p/maximum-level-sum-of-a-binary-tree
 Topic: Binary Tree · BFS. Difficulty: Medium. Time: O(n). Space: O(width).
 
 The root is level 1. Which level has the largest sum? On a tie, pick the smallest level.
@@ -1618,7 +1618,7 @@ def maxLevelSum(root):
 
 ## Search in a Binary Search Tree (LeetCode 700)
 
-Page: https://leet-visual-eosin.vercel.app/p/search-in-a-binary-search-tree
+Page: https://www.leet-visual.app/p/search-in-a-binary-search-tree
 Topic: Binary Search Tree. Difficulty: Easy. Time: O(height). Space: O(1).
 
 Find the node holding a given value in a binary search tree.
@@ -1649,7 +1649,7 @@ def searchBST(root, val):
 
 ## Delete Node in a BST (LeetCode 450)
 
-Page: https://leet-visual-eosin.vercel.app/p/delete-node-in-a-bst
+Page: https://www.leet-visual.app/p/delete-node-in-a-bst
 Topic: Binary Search Tree. Difficulty: Medium. Time: O(height). Space: O(height).
 
 Remove the node with a given key from a binary search tree, keeping it a valid BST.
@@ -1696,7 +1696,7 @@ def deleteNode(root, key):
 
 ## Keys and Rooms (LeetCode 841)
 
-Page: https://leet-visual-eosin.vercel.app/p/keys-and-rooms
+Page: https://www.leet-visual.app/p/keys-and-rooms
 Topic: Graphs · DFS. Difficulty: Medium. Time: O(rooms + keys). Space: O(rooms).
 
 Room 0 is open. Every room holds keys to other rooms. Can you get into all of them?
@@ -1742,7 +1742,7 @@ def canVisitAllRooms(rooms):
 
 ## Number of Provinces (LeetCode 547)
 
-Page: https://leet-visual-eosin.vercel.app/p/number-of-provinces
+Page: https://www.leet-visual.app/p/number-of-provinces
 Topic: Graphs · DFS. Difficulty: Medium. Time: O(n²). Space: O(n).
 
 Cities are joined by roads. A province is a group of cities connected to each other directly or through other cities. How many provinces are there?
@@ -1794,7 +1794,7 @@ def findCircleNum(M):
 
 ## Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)
 
-Page: https://leet-visual-eosin.vercel.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero
+Page: https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero
 Topic: Graphs · DFS. Difficulty: Medium. Time: O(n). Space: O(n).
 
 One-way roads form a tree of cities. Flip as few roads as possible so every city can drive to city 0.
@@ -1846,7 +1846,7 @@ def minReorder(n, connections):
 
 ## Evaluate Division (LeetCode 399)
 
-Page: https://leet-visual-eosin.vercel.app/p/evaluate-division
+Page: https://www.leet-visual.app/p/evaluate-division
 Topic: Graphs · DFS. Difficulty: Medium. Time: O(Q · (V + E)). Space: O(V + E).
 
 You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the answer cannot be worked out.
@@ -1912,7 +1912,7 @@ def calcEquation(equations, values, queries):
 
 ## Nearest Exit from Entrance in Maze (LeetCode 1926)
 
-Page: https://leet-visual-eosin.vercel.app/p/nearest-exit-from-entrance-in-maze
+Page: https://www.leet-visual.app/p/nearest-exit-from-entrance-in-maze
 Topic: Graphs · BFS. Difficulty: Medium. Time: O(rows × cols). Space: O(rows × cols).
 
 From the entrance cell of a maze, find the fewest steps to any open cell on the border (the entrance itself does not count).
@@ -1968,7 +1968,7 @@ def nearestExit(maze, entrance):
 
 ## Rotting Oranges (LeetCode 994)
 
-Page: https://leet-visual-eosin.vercel.app/p/rotting-oranges
+Page: https://www.leet-visual.app/p/rotting-oranges
 Topic: Graphs · BFS. Difficulty: Medium. Time: O(rows × cols). Space: O(rows × cols).
 
 Every minute, a rotten orange spoils the fresh oranges directly next to it. How long until none are fresh, or is that impossible?
@@ -2030,7 +2030,7 @@ def orangesRotting(grid):
 
 ## Kth Largest Element in an Array (LeetCode 215)
 
-Page: https://leet-visual-eosin.vercel.app/p/kth-largest-element-in-an-array
+Page: https://www.leet-visual.app/p/kth-largest-element-in-an-array
 Topic: Heap / Priority Queue. Difficulty: Medium. Time: O(n log k). Space: O(k).
 
 Find the k-th largest number in an unsorted array.
@@ -2069,7 +2069,7 @@ def findKthLargest(nums, k):
 
 ## Smallest Number in Infinite Set (LeetCode 2336)
 
-Page: https://leet-visual-eosin.vercel.app/p/smallest-number-in-infinite-set
+Page: https://www.leet-visual.app/p/smallest-number-in-infinite-set
 Topic: Heap / Priority Queue. Difficulty: Medium. Time: O(log n) per call. Space: O(numbers added back).
 
 A set starts with every positive integer. Support two operations: remove and return the smallest, and put a number back.
@@ -2123,7 +2123,7 @@ class SmallestInfiniteSet:
 
 ## Maximum Subsequence Score (LeetCode 2542)
 
-Page: https://leet-visual-eosin.vercel.app/p/maximum-subsequence-score
+Page: https://www.leet-visual.app/p/maximum-subsequence-score
 Topic: Heap / Priority Queue. Difficulty: Medium. Time: O(n log n). Space: O(n).
 
 Pick k positions. Your score is (sum of nums1 at those positions) × (smallest nums2 at those positions). Make it as large as possible.
@@ -2172,7 +2172,7 @@ def maxScore(nums1, nums2, k):
 
 ## Total Cost to Hire K Workers (LeetCode 2462)
 
-Page: https://leet-visual-eosin.vercel.app/p/total-cost-to-hire-k-workers
+Page: https://www.leet-visual.app/p/total-cost-to-hire-k-workers
 Topic: Heap / Priority Queue. Difficulty: Medium. Time: O((k + c) log c). Space: O(c).
 
 Hire k workers one at a time. Each time, look at the first c and last c workers still waiting and take the cheapest (earliest index on a tie).
@@ -2226,7 +2226,7 @@ def totalCost(costs, k, c):
 
 ## Guess Number Higher or Lower (LeetCode 374)
 
-Page: https://leet-visual-eosin.vercel.app/p/guess-number-higher-or-lower
+Page: https://www.leet-visual.app/p/guess-number-higher-or-lower
 Topic: Binary Search. Difficulty: Easy. Time: O(log n). Space: O(1).
 
 A number between 1 and n was picked. After each guess you are told whether the pick is higher, lower or correct. Find it.
@@ -2266,7 +2266,7 @@ def guessNumber(n):
 
 ## Successful Pairs of Spells and Potions (LeetCode 2300)
 
-Page: https://leet-visual-eosin.vercel.app/p/successful-pairs-of-spells-and-potions
+Page: https://www.leet-visual.app/p/successful-pairs-of-spells-and-potions
 Topic: Binary Search. Difficulty: Medium. Time: O((n + m) log m). Space: O(1).
 
 A spell and a potion succeed together if their product reaches a threshold. For each spell, count the potions that work with it.
@@ -2311,7 +2311,7 @@ def successfulPairs(spells, potions, success):
 
 ## Find Peak Element (LeetCode 162)
 
-Page: https://leet-visual-eosin.vercel.app/p/find-peak-element
+Page: https://www.leet-visual.app/p/find-peak-element
 Topic: Binary Search. Difficulty: Medium. Time: O(log n). Space: O(1).
 
 Find any index whose value is greater than both neighbours. Beyond the ends counts as minus infinity.
@@ -2349,7 +2349,7 @@ def findPeakElement(nums):
 
 ## Koko Eating Bananas (LeetCode 875)
 
-Page: https://leet-visual-eosin.vercel.app/p/koko-eating-bananas
+Page: https://www.leet-visual.app/p/koko-eating-bananas
 Topic: Binary Search. Difficulty: Medium. Time: O(n log max). Space: O(1).
 
 Koko eats up to k bananas per hour from a single pile. What is the smallest k that finishes every pile within h hours?
@@ -2391,7 +2391,7 @@ def minEatingSpeed(piles, h):
 
 ## Letter Combinations of a Phone Number (LeetCode 17)
 
-Page: https://leet-visual-eosin.vercel.app/p/letter-combinations-of-a-phone-number
+Page: https://www.leet-visual.app/p/letter-combinations-of-a-phone-number
 Topic: Backtracking. Difficulty: Medium. Time: O(4ⁿ · n). Space: O(n).
 
 On a phone keypad each digit stands for a few letters. List every word the given digits could spell.
@@ -2444,7 +2444,7 @@ def letterCombinations(digits):
 
 ## Combination Sum III (LeetCode 216)
 
-Page: https://leet-visual-eosin.vercel.app/p/combination-sum-iii
+Page: https://www.leet-visual.app/p/combination-sum-iii
 Topic: Backtracking. Difficulty: Medium. Time: O(C(9, k)). Space: O(k).
 
 Find every set of k different digits from 1 to 9 that adds up to n.
@@ -2497,7 +2497,7 @@ def combinationSum3(k, n):
 
 ## N-th Tribonacci Number (LeetCode 1137)
 
-Page: https://leet-visual-eosin.vercel.app/p/n-th-tribonacci-number
+Page: https://www.leet-visual.app/p/n-th-tribonacci-number
 Topic: DP · 1D. Difficulty: Easy. Time: O(n). Space: O(1).
 
 The sequence starts 0, 1, 1 and each later term is the sum of the three before it. Find term n.
@@ -2531,7 +2531,7 @@ def tribonacci(n):
 
 ## Min Cost Climbing Stairs (LeetCode 746)
 
-Page: https://leet-visual-eosin.vercel.app/p/min-cost-climbing-stairs
+Page: https://www.leet-visual.app/p/min-cost-climbing-stairs
 Topic: DP · 1D. Difficulty: Easy. Time: O(n). Space: O(n).
 
 Each step has a fee you pay when you leave it. You may climb one or two steps at a time and start on step 0 or 1. What is the cheapest way past the top?
@@ -2566,7 +2566,7 @@ def minCostClimbingStairs(cost):
 
 ## House Robber (LeetCode 198)
 
-Page: https://leet-visual-eosin.vercel.app/p/house-robber
+Page: https://www.leet-visual.app/p/house-robber
 Topic: DP · 1D. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Each house holds some cash. Taking from two houses that are next to each other sets off the alarm. What is the most you can take?
@@ -2600,7 +2600,7 @@ def rob(nums):
 
 ## Domino and Tromino Tiling (LeetCode 790)
 
-Page: https://leet-visual-eosin.vercel.app/p/domino-and-tromino-tiling
+Page: https://www.leet-visual.app/p/domino-and-tromino-tiling
 Topic: DP · 1D. Difficulty: Medium. Time: O(n). Space: O(n).
 
 Count the ways to tile a 2 × n board using 2 × 1 dominoes and L-shaped trominoes, in any rotation.
@@ -2636,7 +2636,7 @@ def numTilings(n):
 
 ## Unique Paths (LeetCode 62)
 
-Page: https://leet-visual-eosin.vercel.app/p/unique-paths
+Page: https://www.leet-visual.app/p/unique-paths
 Topic: DP · Multidimensional. Difficulty: Medium. Time: O(m · n). Space: O(m · n).
 
 A robot starts in the top-left of a grid and can only move right or down. How many different routes reach the bottom-right?
@@ -2673,7 +2673,7 @@ def uniquePaths(m, n):
 
 ## Longest Common Subsequence (LeetCode 1143)
 
-Page: https://leet-visual-eosin.vercel.app/p/longest-common-subsequence
+Page: https://www.leet-visual.app/p/longest-common-subsequence
 Topic: DP · Multidimensional. Difficulty: Medium. Time: O(n · m). Space: O(n · m).
 
 Find the length of the longest sequence of letters that appears in both strings in the same order (not necessarily side by side).
@@ -2717,7 +2717,7 @@ def longestCommonSubsequence(a, b):
 
 ## Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)
 
-Page: https://leet-visual-eosin.vercel.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee
+Page: https://www.leet-visual.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee
 Topic: DP · Multidimensional. Difficulty: Medium. Time: O(n). Space: O(1).
 
 Buy and sell a stock as many times as you like, holding at most one share, and paying a fee on every sale. What is the best profit?
@@ -2753,7 +2753,7 @@ def maxProfit(prices, fee):
 
 ## Edit Distance (LeetCode 72)
 
-Page: https://leet-visual-eosin.vercel.app/p/edit-distance
+Page: https://www.leet-visual.app/p/edit-distance
 Topic: DP · Multidimensional. Difficulty: Medium. Time: O(n · m). Space: O(n · m).
 
 Turn one word into another using the fewest single-letter insertions, deletions and replacements.
@@ -2802,7 +2802,7 @@ def minDistance(a, b):
 
 ## Counting Bits (LeetCode 338)
 
-Page: https://leet-visual-eosin.vercel.app/p/counting-bits
+Page: https://www.leet-visual.app/p/counting-bits
 Topic: Bit Manipulation. Difficulty: Easy. Time: O(n). Space: O(n).
 
 For every number from 0 to n, count the 1s in its binary form.
@@ -2835,7 +2835,7 @@ def countBits(n):
 
 ## Single Number (LeetCode 136)
 
-Page: https://leet-visual-eosin.vercel.app/p/single-number
+Page: https://www.leet-visual.app/p/single-number
 Topic: Bit Manipulation. Difficulty: Easy. Time: O(n). Space: O(1).
 
 Every number appears twice except one. Find the loner using constant extra memory.
@@ -2868,7 +2868,7 @@ def singleNumber(nums):
 
 ## Minimum Flips to Make a OR b Equal to c (LeetCode 1318)
 
-Page: https://leet-visual-eosin.vercel.app/p/minimum-flips-to-make-a-or-b-equal-to-c
+Page: https://www.leet-visual.app/p/minimum-flips-to-make-a-or-b-equal-to-c
 Topic: Bit Manipulation. Difficulty: Medium. Time: O(log n). Space: O(1).
 
 Flip as few bits of a and b as possible so that a OR b equals c.
@@ -2907,7 +2907,7 @@ def minFlips(a, b, c):
 
 ## Implement Trie (Prefix Tree) (LeetCode 208)
 
-Page: https://leet-visual-eosin.vercel.app/p/implement-trie-prefix-tree
+Page: https://www.leet-visual.app/p/implement-trie-prefix-tree
 Topic: Trie. Difficulty: Medium. Time: O(word length) per call. Space: O(total letters).
 
 Build a structure that can store words, check whether a word was stored, and check whether any stored word starts with a given prefix.
@@ -2978,7 +2978,7 @@ class Trie:
 
 ## Search Suggestions System (LeetCode 1268)
 
-Page: https://leet-visual-eosin.vercel.app/p/search-suggestions-system
+Page: https://www.leet-visual.app/p/search-suggestions-system
 Topic: Trie. Difficulty: Medium. Time: O(n log n + n + m). Space: O(1) extra.
 
 As a search word is typed letter by letter, suggest up to three products that start with what has been typed, in alphabetical order.
@@ -3027,7 +3027,7 @@ def suggestedProducts(products, word):
 
 ## Non-overlapping Intervals (LeetCode 435)
 
-Page: https://leet-visual-eosin.vercel.app/p/non-overlapping-intervals
+Page: https://www.leet-visual.app/p/non-overlapping-intervals
 Topic: Intervals. Difficulty: Medium. Time: O(n log n). Space: O(1).
 
 Remove as few intervals as possible so that none of the rest overlap. Touching end-to-start is fine.
@@ -3064,7 +3064,7 @@ def eraseOverlapIntervals(intervals):
 
 ## Minimum Number of Arrows to Burst Balloons (LeetCode 452)
 
-Page: https://leet-visual-eosin.vercel.app/p/minimum-number-of-arrows-to-burst-balloons
+Page: https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons
 Topic: Intervals. Difficulty: Medium. Time: O(n log n). Space: O(1).
 
 Balloons are spans along a wall. An arrow shot straight up at x pops every balloon covering x. What is the fewest arrows needed?
@@ -3104,7 +3104,7 @@ def findMinArrowShots(points):
 
 ## Daily Temperatures (LeetCode 739)
 
-Page: https://leet-visual-eosin.vercel.app/p/daily-temperatures
+Page: https://www.leet-visual.app/p/daily-temperatures
 Topic: Monotonic Stack. Difficulty: Medium. Time: O(n). Space: O(n).
 
 For each day, how many days until a warmer one? Use 0 if it never gets warmer.
@@ -3146,7 +3146,7 @@ def dailyTemperatures(temps):
 
 ## Online Stock Span (LeetCode 901)
 
-Page: https://leet-visual-eosin.vercel.app/p/online-stock-span
+Page: https://www.leet-visual.app/p/online-stock-span
 Topic: Monotonic Stack. Difficulty: Medium. Time: O(1) amortised. Space: O(n).
 
 Prices arrive one day at a time. For each, report how many days in a row (ending today) the price was at or below today's.

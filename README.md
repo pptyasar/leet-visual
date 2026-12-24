@@ -2,21 +2,21 @@
 
 See each algorithm run, one step at a time. This site turns all 75 problems of the LeetCode 75 study plan into short, animated walkthroughs.
 
-**Live site: [leet-visual-eosin.vercel.app](https://leet-visual-eosin.vercel.app/)**
+**Live site: [www.leet-visual.app](https://www.leet-visual.app/)**
 
-[![Home page: the lesson list with an animated preview](docs/home.png)](https://leet-visual-eosin.vercel.app/)
+[![Home page: the lesson list with an animated preview](docs/home.png)](https://www.leet-visual.app/)
 
-Try a lesson: [Reverse Linked List](https://leet-visual-eosin.vercel.app/p/reverse-linked-list) · [Move Zeroes](https://leet-visual-eosin.vercel.app/p/move-zeroes) · [Number of Provinces](https://leet-visual-eosin.vercel.app/p/number-of-provinces) · [Daily Temperatures](https://leet-visual-eosin.vercel.app/p/daily-temperatures)
+Try a lesson: [Reverse Linked List](https://www.leet-visual.app/p/reverse-linked-list) · [Move Zeroes](https://www.leet-visual.app/p/move-zeroes) · [Number of Provinces](https://www.leet-visual.app/p/number-of-provinces) · [Daily Temperatures](https://www.leet-visual.app/p/daily-temperatures)
 
 ## Screenshots
 
 **A lesson.** The scene, the plain-English steps and the running line of code move together.
 
-[![Reverse Linked List, step 5: the second node now points back at the first](docs/lesson.png)](https://leet-visual-eosin.vercel.app/p/reverse-linked-list#5)
+[![Reverse Linked List, step 5: the second node now points back at the first](docs/lesson.png)](https://www.leet-visual.app/p/reverse-linked-list#5)
 
 | Dark mode | Phone |
 | --- | --- |
-| [<img src="docs/lesson-dark.png" alt="Number of Provinces in dark mode" width="620">](https://leet-visual-eosin.vercel.app/p/number-of-provinces#4) | [<img src="docs/phone.png" alt="Move Zeroes on a phone" width="190">](https://leet-visual-eosin.vercel.app/p/move-zeroes#4) |
+| [<img src="docs/lesson-dark.png" alt="Number of Provinces in dark mode" width="620">](https://www.leet-visual.app/p/number-of-provinces#4) | [<img src="docs/phone.png" alt="Move Zeroes on a phone" width="190">](https://www.leet-visual.app/p/move-zeroes#4) |
 
 ## What you get
 
