@@ -1,6 +1,7 @@
 import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE } from './catalog.js';
 import { Stage } from './iso.js';
 import { EASY } from './easy.js';
+import { pageOpened, stepShown } from './visits.js';
 
 const bySlug = new Map(ALL.map((p) => [p.slug, p]));
 
@@ -232,13 +233,15 @@ function countView(path, route) {
   if (path === lastView) return;
   lastView = path;
   if (window.va) window.va('pageview', { route, path });
+  pageOpened();
 }
 
 function route() {
   const c = current();
-  if (c) countView('/p/' + c.p.slug, '/p/[slug]'); else countView('/', '/');
   if (c) lesson(c.p, c.step);
   else { delete app.dataset.slug; home(); }
+  if (c) countView('/p/' + c.p.slug, '/p/[slug]'); else countView('/', '/'); // after drawing, so the page title is right
+  if (c) { const n = stepsOf(c.p).length; stepShown(c.p, Math.min(Math.max(c.step, 1), n), n, lang); }
 }
 
 window.addEventListener('popstate', route);

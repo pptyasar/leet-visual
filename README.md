@@ -2,7 +2,21 @@
 
 See each algorithm run, one step at a time. This site turns all 75 problems of the LeetCode 75 study plan into short, animated walkthroughs.
 
-**Live site:** https://leet-visual-eosin.vercel.app/
+**Live site: [leet-visual-eosin.vercel.app](https://leet-visual-eosin.vercel.app/)**
+
+[![Home page: the lesson list with an animated preview](docs/home.png)](https://leet-visual-eosin.vercel.app/)
+
+Try a lesson: [Reverse Linked List](https://leet-visual-eosin.vercel.app/p/reverse-linked-list) · [Move Zeroes](https://leet-visual-eosin.vercel.app/p/move-zeroes) · [Number of Provinces](https://leet-visual-eosin.vercel.app/p/number-of-provinces) · [Daily Temperatures](https://leet-visual-eosin.vercel.app/p/daily-temperatures)
+
+## Screenshots
+
+**A lesson.** The scene, the plain-English steps and the running line of code move together.
+
+[![Reverse Linked List, step 5: the second node now points back at the first](docs/lesson.png)](https://leet-visual-eosin.vercel.app/p/reverse-linked-list#5)
+
+| Dark mode | Phone |
+| --- | --- |
+| [<img src="docs/lesson-dark.png" alt="Number of Provinces in dark mode" width="620">](https://leet-visual-eosin.vercel.app/p/number-of-provinces#4) | [<img src="docs/phone.png" alt="Move Zeroes on a phone" width="190">](https://leet-visual-eosin.vercel.app/p/move-zeroes#4) |
 
 ## What you get
 
@@ -40,6 +54,7 @@ Then open http://localhost:4375. The analytics script only exists on Vercel, so 
 | `js/catalog.js` | The ordered lesson list and shared text helpers |
 | `js/app.js` | Home page, lesson page, routing, playback, progress |
 | `js/iso.js` | Draws the 3D scene on a canvas and animates between steps |
+| `js/visits.js` | Cookieless visit counts with PostHog, on the live site only |
 | `js/trace.js` | Helpers a lesson uses to record its steps |
 | `js/problems/p1.js` to `p5.js` | The 75 problems: text, Python solution, and the run that produces the steps |
 | `js/java.js` | Java solutions, by problem number |
@@ -80,7 +95,7 @@ Fixes, clearer explanations and new ideas are welcome.
 
 ## Deploy
 
-Vercel deploys every push to `main`. Page views are counted with Vercel Web Analytics, one per lesson opened.
+Vercel deploys every push to `main`. Page views are counted with Vercel Web Analytics and PostHog, one per lesson opened. PostHog also records how long a visit lasts and which step a lesson was left at. It uses no cookies, and it only runs on the live domain, so forks and local copies send nothing.
 
 ## Note
 
