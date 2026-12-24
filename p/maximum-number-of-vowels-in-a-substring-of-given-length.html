@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Maximum Number of Vowels in a Substring of Given Length, animated step by step with Java and Python code. Find the largest number of vowels in any substring…">
+  <meta name="description" content="Maximum Number of Vowels in a Substring of Given Length, animated step by step in Java, Python, C++ and JavaScript. Find the largest number of vowels in any…">
   <link rel="canonical" href="https://www.leet-visual.app/p/maximum-number-of-vowels-in-a-substring-of-given-length">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Maximum Number of Vowels in a Substring of Given Length, animated step by step with Java and Python code. Find the largest number of vowels in any substring…">
+  <meta property="og:description" content="Maximum Number of Vowels in a Substring of Given Length, animated step by step in Java, Python, C++ and JavaScript. Find the largest number of vowels in any…">
   <meta property="og:url" content="https://www.leet-visual.app/p/maximum-number-of-vowels-in-a-substring-of-given-length">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)","description":"Maximum Number of Vowels in a Substring of Given Length, animated step by step with Java and Python code. Find the largest number of vowels in any substring…","url":"https://www.leet-visual.app/p/maximum-number-of-vowels-in-a-substring-of-given-length","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Sliding Window","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Maximum Number of Vowels in a Substring of Given Length","item":"https://www.leet-visual.app/p/maximum-number-of-vowels-in-a-substring-of-given-length"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)","description":"Maximum Number of Vowels in a Substring of Given Length, animated step by step in Java, Python, C++ and JavaScript. Find the largest number of vowels in any…","url":"https://www.leet-visual.app/p/maximum-number-of-vowels-in-a-substring-of-given-length","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Sliding Window","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Maximum Number of Vowels in a Substring of Given Length","item":"https://www.leet-visual.app/p/maximum-number-of-vowels-in-a-substring-of-given-length"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -64,6 +64,32 @@
         cur += (s[r] in V) - (s[r - k] in V)
         best = max(best, cur)
     return best</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int maxVowels(string s, int k) {
+    string V = &quot;aeiou&quot;;
+    int cur = 0;
+    for (int i = 0; i &lt; k; i++) if (V.find(s[i]) != string::npos) cur++;
+    int best = cur;
+    for (int r = k; r &lt; s.size(); r++) {
+        if (V.find(s[r]) != string::npos) cur++;
+        if (V.find(s[r - k]) != string::npos) cur--;
+        best = max(best, cur);
+    }
+    return best;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function maxVowels(s, k) {
+    const V = new Set(&quot;aeiou&quot;);
+    let cur = 0;
+    for (let i = 0; i &lt; k; i++) if (V.has(s[i])) cur++;
+    let best = cur;
+    for (let r = k; r &lt; s.length; r++) {
+        if (V.has(s[r])) cur++;
+        if (V.has(s[r - k])) cur--;
+        best = Math.max(best, cur);
+    }
+    return best;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>First window.</strong> The first 3 letters contain 1 vowel.</li>
 <li><strong>Slide by one.</strong> &quot;i&quot; enters (vowel, +1). &quot;a&quot; leaves (vowel, −1).</li>

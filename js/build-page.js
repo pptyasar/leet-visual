@@ -2,7 +2,7 @@
 // After every line, the code so far really runs in the scene.
 import { BUILD } from './build.js';
 import { goalOf, isGoal, runBuild, show } from './build-run.js';
-import { esc, fmt, javaLines } from './catalog.js';
+import { esc, fmt, linesOf, trapOf } from './catalog.js';
 import { codeBuilt } from './visits.js';
 
 const games = new Map(); // slug -> { k: lines placed, order, misses, hints, hint, say }
@@ -21,12 +21,12 @@ export function buildPage(app, p, lang, langs, play) {
 
 // The solution, row by row. at: which mixed-up line a row belongs to (-1: already filled in).
 function source() {
-  const rows = now.lang === 'python' ? now.p.code.split('\n').map((text, i) => ({ text, tags: [i + 1], at: -1 })) : javaLines(now.p).map((l) => ({ ...l, at: -1 }));
+  const rows = linesOf(now.p, now.lang).map((l) => ({ ...l, at: -1 }));
   now.b.lines.forEach((x, i) => { const mine = (r) => r && r.tags.some((n) => of(x).includes(n)); for (let r = rows.findIndex(mine); mine(rows[r]); r++) rows[r].at = i; });
   return rows;
 }
 function textOf(id, src) {
-  if (typeof id === 'string') return now.b.traps[id.slice(1)][now.lang === 'python' ? 2 : 1];
+  if (typeof id === 'string') return trapOf(now.p, now.b.traps[id.slice(1)], +id.slice(1), now.lang);
   const rows = src.filter((l) => l.at === id).map((l) => l.text), pad = Math.min(...rows.map((x) => x.match(/^ */)[0].length));
   return rows.map((x) => x.slice(pad)).join('\n').replace(/^} /, '');
 }
@@ -123,7 +123,8 @@ function place() {
 
 function pick(el) {
   const { g, b } = now, raw = el.dataset.id, id = raw[0] === 'x' ? raw : +raw;
-  if (id === g.k) return place();
+  const src = source();
+  if (id === g.k || typeof id === 'string' && textOf(id, src) === textOf(g.k, src)) return place(); // a trap that reads exactly like the next line is the next line
   g.misses++;
   const why = typeof id === 'string' ? b.traps[id.slice(1)][3] : 'Not yet. ' + tooEarly(id, source());
   g.say = { kind: 'bad', html: `<b>✗</b> <code>${esc(el.textContent)}</code> ${fmt(why)}` };

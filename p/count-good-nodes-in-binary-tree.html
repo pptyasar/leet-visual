@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Count Good Nodes in Binary Tree (LeetCode 1448) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Count Good Nodes in Binary Tree, animated step by step with Java and Python code. A node is good if nothing on the path from the root down to it has a…">
+  <meta name="description" content="Count Good Nodes in Binary Tree, animated step by step in Java, Python, C++ and JavaScript. A node is good if nothing on the path from the root down to it…">
   <link rel="canonical" href="https://www.leet-visual.app/p/count-good-nodes-in-binary-tree">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Count Good Nodes in Binary Tree (LeetCode 1448) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Count Good Nodes in Binary Tree, animated step by step with Java and Python code. A node is good if nothing on the path from the root down to it has a…">
+  <meta property="og:description" content="Count Good Nodes in Binary Tree, animated step by step in Java, Python, C++ and JavaScript. A node is good if nothing on the path from the root down to it…">
   <meta property="og:url" content="https://www.leet-visual.app/p/count-good-nodes-in-binary-tree">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count Good Nodes in Binary Tree (LeetCode 1448)","description":"Count Good Nodes in Binary Tree, animated step by step with Java and Python code. A node is good if nothing on the path from the root down to it has a…","url":"https://www.leet-visual.app/p/count-good-nodes-in-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Count Good Nodes in Binary Tree","item":"https://www.leet-visual.app/p/count-good-nodes-in-binary-tree"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count Good Nodes in Binary Tree (LeetCode 1448)","description":"Count Good Nodes in Binary Tree, animated step by step in Java, Python, C++ and JavaScript. A node is good if nothing on the path from the root down to it…","url":"https://www.leet-visual.app/p/count-good-nodes-in-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Count Good Nodes in Binary Tree","item":"https://www.leet-visual.app/p/count-good-nodes-in-binary-tree"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -61,6 +61,27 @@ private int dfs(TreeNode node, int mx) {
         mx = max(mx, node.val)
         return good + dfs(node.left, mx) + dfs(node.right, mx)
     return dfs(root, -inf)</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int dfs(TreeNode* node, int mx) {
+    if (!node) return 0;
+    int good = node-&gt;val &gt;= mx ? 1 : 0;
+    mx = max(mx, node-&gt;val);
+    return good + dfs(node-&gt;left, mx) + dfs(node-&gt;right, mx);
+}
+
+int goodNodes(TreeNode* root) {
+    return dfs(root, INT_MIN);
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function goodNodes(root) {
+    function dfs(node, mx) {
+        if (node === null) return 0;
+        const good = node.val &gt;= mx ? 1 : 0;
+        mx = Math.max(mx, node.val);
+        return good + dfs(node.left, mx) + dfs(node.right, mx);
+    }
+    return dfs(root, -Infinity);
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Carry the maximum.</strong> Each call passes down the biggest value on the path above.</li>
 <li><strong>Node 3.</strong> 3 is at least the path maximum (nothing yet). Good.</li>

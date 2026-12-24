@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Non-overlapping Intervals (LeetCode 435) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Non-overlapping Intervals, animated step by step with Java and Python code. Remove as few intervals as possible so that none of the rest overlap. Touching…">
+  <meta name="description" content="Non-overlapping Intervals, animated step by step in Java, Python, C++ and JavaScript. Remove as few intervals as possible so that none of the rest overlap…">
   <link rel="canonical" href="https://www.leet-visual.app/p/non-overlapping-intervals">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Non-overlapping Intervals (LeetCode 435) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Non-overlapping Intervals, animated step by step with Java and Python code. Remove as few intervals as possible so that none of the rest overlap. Touching…">
+  <meta property="og:description" content="Non-overlapping Intervals, animated step by step in Java, Python, C++ and JavaScript. Remove as few intervals as possible so that none of the rest overlap…">
   <meta property="og:url" content="https://www.leet-visual.app/p/non-overlapping-intervals">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Non-overlapping Intervals (LeetCode 435)","description":"Non-overlapping Intervals, animated step by step with Java and Python code. Remove as few intervals as possible so that none of the rest overlap. Touching…","url":"https://www.leet-visual.app/p/non-overlapping-intervals","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Intervals","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Non-overlapping Intervals","item":"https://www.leet-visual.app/p/non-overlapping-intervals"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Non-overlapping Intervals (LeetCode 435)","description":"Non-overlapping Intervals, animated step by step in Java, Python, C++ and JavaScript. Remove as few intervals as possible so that none of the rest overlap…","url":"https://www.leet-visual.app/p/non-overlapping-intervals","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Intervals","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Non-overlapping Intervals","item":"https://www.leet-visual.app/p/non-overlapping-intervals"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -60,6 +60,28 @@
         if s &gt;= end: end = e
         else: removed += 1
     return removed</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int eraseOverlapIntervals(vector&lt;vector&lt;int&gt;&gt;&amp; intervals) {
+    sort(intervals.begin(), intervals.end(),
+        [](auto&amp; x, auto&amp; y) { return x[1] &lt; y[1]; });
+    int end = INT_MIN, removed = 0;
+    for (auto&amp; iv : intervals) {
+        int s = iv[0], e = iv[1];
+        if (s &gt;= end) end = e;
+        else removed++;
+    }
+    return removed;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function eraseOverlapIntervals(intervals) {
+    intervals.sort((x, y) =&gt; x[1] - y[1]);
+    let end = -Infinity, removed = 0;
+    for (const [s, e] of intervals) {
+        if (s &gt;= end) end = e;
+        else removed++;
+    }
+    return removed;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Overlapping intervals.</strong> Some of these collide.</li>
 <li><strong>Sort by end.</strong> Earliest finish first.</li>

@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Combination Sum III (LeetCode 216) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Combination Sum III, animated step by step with Java and Python code. Find every set of k different digits from 1 to 9 that adds up to n.">
+  <meta name="description" content="Combination Sum III, animated step by step in Java, Python, C++ and JavaScript. Find every set of k different digits from 1 to 9 that adds up to n.">
   <link rel="canonical" href="https://www.leet-visual.app/p/combination-sum-iii">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Combination Sum III (LeetCode 216) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Combination Sum III, animated step by step with Java and Python code. Find every set of k different digits from 1 to 9 that adds up to n.">
+  <meta property="og:description" content="Combination Sum III, animated step by step in Java, Python, C++ and JavaScript. Find every set of k different digits from 1 to 9 that adds up to n.">
   <meta property="og:url" content="https://www.leet-visual.app/p/combination-sum-iii">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Combination Sum III (LeetCode 216)","description":"Combination Sum III, animated step by step with Java and Python code. Find every set of k different digits from 1 to 9 that adds up to n.","url":"https://www.leet-visual.app/p/combination-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Backtracking","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Combination Sum III","item":"https://www.leet-visual.app/p/combination-sum-iii"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Combination Sum III (LeetCode 216)","description":"Combination Sum III, animated step by step in Java, Python, C++ and JavaScript. Find every set of k different digits from 1 to 9 that adds up to n.","url":"https://www.leet-visual.app/p/combination-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Backtracking","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Combination Sum III","item":"https://www.leet-visual.app/p/combination-sum-iii"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -76,6 +76,44 @@ private void bt(int k, int start, List&lt;Integer&gt; path, int remain) {
             path.pop()
     bt(1, [], n)
     return ans</code></pre>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; combinationSum3(int k, int n) {
+    vector&lt;vector&lt;int&gt;&gt; ans;
+    function&lt;void(int, vector&lt;int&gt;&amp;, int)&gt; bt =
+        [&amp;](int start, vector&lt;int&gt;&amp; path, int remain) {
+        if (path.size() == k) {
+            if (remain == 0) ans.push_back(path);
+            return;
+        }
+        for (int x = start; x &lt; 10; x++) {
+            if (x &gt; remain) break;
+            path.push_back(x);
+            bt(x + 1, path, remain - x);
+            path.pop_back();
+        }
+    };
+    vector&lt;int&gt; path;
+    bt(1, path, n);
+    return ans;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function combinationSum3(k, n) {
+    const ans = [];
+    function bt(start, path, remain) {
+        if (path.length === k) {
+            if (remain === 0) ans.push([...path]);
+            return;
+        }
+        for (let x = start; x &lt; 10; x++) {
+            if (x &gt; remain) break;
+            path.push(x);
+            bt(x + 1, path, remain - x);
+            path.pop();
+        }
+    }
+    bt(1, [], n);
+    return ans;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Pick three digits.</strong> They must be different and add to 7.</li>
 <li><strong>Add 1.</strong> 6 remains. Only larger digits may follow.</li>

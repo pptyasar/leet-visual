@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Evaluate Division (LeetCode 399) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Evaluate Division, animated step by step with Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the…">
+  <meta name="description" content="Evaluate Division, animated step by step in Java, Python, C++ and JavaScript. You are told some ratios such as a / b = 2. Answer other ratio questions, or…">
   <link rel="canonical" href="https://www.leet-visual.app/p/evaluate-division">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Evaluate Division (LeetCode 399) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Evaluate Division, animated step by step with Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the…">
+  <meta property="og:description" content="Evaluate Division, animated step by step in Java, Python, C++ and JavaScript. You are told some ratios such as a / b = 2. Answer other ratio questions, or…">
   <meta property="og:url" content="https://www.leet-visual.app/p/evaluate-division">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Evaluate Division (LeetCode 399)","description":"Evaluate Division, animated step by step with Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the…","url":"https://www.leet-visual.app/p/evaluate-division","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Evaluate Division","item":"https://www.leet-visual.app/p/evaluate-division"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Evaluate Division (LeetCode 399)","description":"Evaluate Division, animated step by step in Java, Python, C++ and JavaScript. You are told some ratios such as a / b = 2. Answer other ratio questions, or…","url":"https://www.leet-visual.app/p/evaluate-division","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Evaluate Division","item":"https://www.leet-visual.app/p/evaluate-division"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -88,6 +88,57 @@ private double dfs(String u, String target, Set&lt;String&gt; seen) {
                 if r != -1: return w * r
         return -1
     return [dfs(a, b, set()) for a, b in queries]</code></pre>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;double&gt; calcEquation(vector&lt;vector&lt;string&gt;&gt;&amp; equations, vector&lt;double&gt;&amp; values,
+                            vector&lt;vector&lt;string&gt;&gt;&amp; queries) {
+    unordered_map&lt;string, unordered_map&lt;string, double&gt;&gt; g;
+    for (int i = 0; i &lt; values.size(); i++) {
+        string a = equations[i][0], b = equations[i][1]; double v = values[i];
+        g[a][b] = v; g[b][a] = 1 / v;
+    }
+    function&lt;double(string, string, unordered_set&lt;string&gt;&amp;)&gt; dfs;
+    dfs = [&amp;](string u, string target, unordered_set&lt;string&gt;&amp; seen) -&gt; double {
+        if (!g.count(u)) return -1;
+        if (u == target) return 1;
+        seen.insert(u);
+        for (auto&amp; [v, w] : g[u]) {
+            if (!seen.count(v)) {
+                double r = dfs(v, target, seen);
+                if (r != -1) return w * r;
+            }
+        }
+        return -1;
+    };
+    vector&lt;double&gt; ans;
+    for (auto&amp; q : queries) {
+        unordered_set&lt;string&gt; seen;
+        ans.push_back(dfs(q[0], q[1], seen));
+    }
+    return ans;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function calcEquation(equations, values, queries) {
+    const g = new Map();
+    for (let i = 0; i &lt; values.length; i++) {
+        const [a, b] = equations[i], v = values[i];
+        if (!g.has(a)) g.set(a, new Map());
+        if (!g.has(b)) g.set(b, new Map());
+        g.get(a).set(b, v); g.get(b).set(a, 1 / v);
+    }
+    function dfs(u, target, seen) {
+        if (!g.has(u)) return -1;
+        if (u === target) return 1;
+        seen.add(u);
+        for (const [v, w] of g.get(u)) {
+            if (!seen.has(v)) {
+                const r = dfs(v, target, seen);
+                if (r !== -1) return w * r;
+            }
+        }
+        return -1;
+    }
+    return queries.map(([a, b]) =&gt; dfs(a, b, new Set()));
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Ratios as edges.</strong> a / b = 2 becomes an edge a → b with weight 2, and b → a with weight ½.</li>
 <li><strong>Query a / c.</strong> Start a search at a, looking for c.</li>

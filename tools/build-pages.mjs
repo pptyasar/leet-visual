@@ -2,7 +2,7 @@
 //   index.html (its marked parts), spot.html, p/<slug>.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt
 // Run after changing a lesson:  node tools/build-pages.mjs
 import fs from 'node:fs';
-import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE, SPOT_TITLE } from '../js/catalog.js';
+import { ALL, TOPICS, esc, fmt, stepsOf, linesOf, pageTitle, HOME_TITLE, SPOT_TITLE } from '../js/catalog.js';
 import { EASY } from '../js/easy.js';
 import { SPOT } from '../js/spot.js';
 
@@ -11,11 +11,12 @@ const root = new URL('../', import.meta.url);
 const write = (f, s) => fs.writeFileSync(new URL(f, root), s);
 const url = (p) => `${SITE}/p/${p.slug}`;
 const plain = (s) => s.replace(/`/g, '');
-const java = (p) => javaLines(p).map((l) => l.text).join('\n').trimEnd();
+const code = (p, lang) => linesOf(p, lang).map((l) => l.text).join('\n').trimEnd();
+const CODE = [['java', 'Java'], ['python', 'Python'], ['cpp', 'C++'], ['js', 'JavaScript']]; // [language, its name]; js is fenced as javascript
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…');
 
-const HOME_DESC = 'All 75 LeetCode 75 problems as animated, step-by-step walkthroughs. Plain-English explanations with Java and Python solutions. Free, no sign-up.';
-const desc = (p) => cut(`${p.title}, animated step by step with Java and Python code. ${plain(p.ask)}`, 158);
+const HOME_DESC = 'All 75 LeetCode 75 problems as animated, step-by-step walkthroughs, with solutions in Java, Python, C++ and JavaScript. Free, no sign-up.';
+const desc = (p) => cut(`${p.title}, animated step by step in Java, Python, C++ and JavaScript. ${plain(p.ask)}`, 158);
 
 function head({ title, description, path, type, data }) {
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c');
@@ -70,10 +71,7 @@ ALL.forEach((p, i) => {
 <h2>The easy way</h2>
 <ol>${EASY[p.n].map(([, t]) => `<li>${fmt(t)}</li>`).join('')}</ol>
 <p><strong>Remember:</strong> ${fmt(p.idea)}</p>
-<h2>Java solution</h2>
-<pre><code>${esc(java(p))}</code></pre>
-<h2>Python solution</h2>
-<pre><code>${esc(p.code)}</code></pre>
+${CODE.map(([lang, name]) => `<h2>${name} solution</h2>\n<pre><code>${esc(code(p, lang))}</code></pre>`).join('\n')}
 <h2>Walkthrough of the example</h2>
 <ol>${steps.map((s) => `<li><strong>${esc(s.title)}.</strong> ${fmt(s.text)}</li>`).join('\n')}</ol>
 <p>${prev ? `Previous: <a href="/p/${prev.slug}">${esc(prev.title)}</a>. ` : ''}${next ? `Next: <a href="/p/${next.slug}">${esc(next.title)}</a>.` : ''}</p>
@@ -113,7 +111,7 @@ ${TOPICS.filter((t) => SPOT.some((z) => z.t === t)).map((t) => `<h2>${esc(t)}</h
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE + '/', SITE + '/spot', ...ALL.map(url)].map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
-const intro = `# Leet 75, Step by Step\n\n> ${HOME_DESC}\n\nEach lesson has a short plain-English explanation, a Java and a Python solution, time and space complexity, and a step-by-step run of an example. Add \`#4\` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.\n`;
+const intro = `# Leet 75, Step by Step\n\n> ${HOME_DESC}\n\nEach lesson has a short plain-English explanation, solutions in Java, Python, C++ and JavaScript, time and space complexity, and a step-by-step run of an example. Add \`#4\` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.\n`;
 write('llms.txt', `${intro}\nEverything in one file: ${SITE}/llms-full.txt\n\nPractice choosing a pattern: ${SITE}/spot\n\n${topics.map(([t, ps]) => `## ${t}\n\n${ps.map((p) => `- [${p.title}](${url(p)}): LeetCode ${p.n}, ${p.diff}. ${plain(p.idea)}`).join('\n')}`).join('\n\n')}\n`);
 write('llms-full.txt', `${intro}\n${ALL.map((p) => `## ${p.title} (LeetCode ${p.n})
 
@@ -128,12 +126,6 @@ ${EASY[p.n].map(([, t], k) => `${k + 1}. ${t}`).join('\n')}
 
 Key idea: ${p.idea}
 
-\`\`\`java
-${java(p)}
-\`\`\`
-
-\`\`\`python
-${p.code}
-\`\`\``).join('\n\n')}\n`);
+${CODE.map(([lang]) => '\`\`\`' + (lang === 'js' ? 'javascript' : lang) + '\n' + code(p, lang) + '\n\`\`\`').join('\n\n')}`).join('\n\n')}\n`);
 
 console.log(`${ALL.length} lesson pages, sitemap, robots.txt, llms.txt and llms-full.txt written`);

@@ -443,3 +443,5 @@ mark { background: var(--on); color: #1d2233; border-radius: 5px; padding: 0 .22
   .bout { gap: 2px 18px; padding: 8px 14px; } .bout b { font-size: 13.5px; }
 }
 @media (max-width: 640px) { .bl pre { font-size: 12.5px; } .bls { padding: 2px 4px 8px; } .tray button { font-size: 13px; } .btask { font-size: 15.5px; } .bcount { padding: 4px 10px; font-size: 12px; } }
+/* Four languages have to fit next to the heading on a phone. */
+@media (max-width: 640px) { .langs button { padding: 5px 10px; } .codehead { flex-wrap: wrap; gap: 6px; } }

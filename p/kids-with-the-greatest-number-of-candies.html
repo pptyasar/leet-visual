@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Kids With the Greatest Number of Candies (LeetCode 1431) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Kids With the Greatest Number of Candies, animated step by step with Java and Python code. Each kid has some candies. For each kid, say whether giving them…">
+  <meta name="description" content="Kids With the Greatest Number of Candies, animated step by step in Java, Python, C++ and JavaScript. Each kid has some candies. For each kid, say whether…">
   <link rel="canonical" href="https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Kids With the Greatest Number of Candies (LeetCode 1431) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Kids With the Greatest Number of Candies, animated step by step with Java and Python code. Each kid has some candies. For each kid, say whether giving them…">
+  <meta property="og:description" content="Kids With the Greatest Number of Candies, animated step by step in Java, Python, C++ and JavaScript. Each kid has some candies. For each kid, say whether…">
   <meta property="og:url" content="https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Kids With the Greatest Number of Candies (LeetCode 1431)","description":"Kids With the Greatest Number of Candies, animated step by step with Java and Python code. Each kid has some candies. For each kid, say whether giving them…","url":"https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Kids With the Greatest Number of Candies","item":"https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Kids With the Greatest Number of Candies (LeetCode 1431)","description":"Kids With the Greatest Number of Candies, animated step by step in Java, Python, C++ and JavaScript. Each kid has some candies. For each kid, say whether…","url":"https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Kids With the Greatest Number of Candies","item":"https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -54,6 +54,18 @@
 <pre><code>def kidsWithCandies(candies, extra):
     best = max(candies)
     return [c + extra &gt;= best for c in candies]</code></pre>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;bool&gt; kidsWithCandies(vector&lt;int&gt;&amp; candies, int extra) {
+    int best = *max_element(candies.begin(), candies.end());
+    vector&lt;bool&gt; ans;
+    for (int c : candies) ans.push_back(c + extra &gt;= best);
+    return ans;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function kidsWithCandies(candies, extra) {
+    const best = Math.max(...candies);
+    return candies.map((c) =&gt; c + extra &gt;= best);
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>The line-up.</strong> Five kids, and 3 spare candies to hand to one of them.</li>
 <li><strong>Find the leader.</strong> The most any kid holds right now is 5. That is the bar to reach.</li>

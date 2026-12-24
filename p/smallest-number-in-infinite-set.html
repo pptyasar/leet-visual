@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Smallest Number in Infinite Set (LeetCode 2336) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…">
+  <meta name="description" content="Smallest Number in Infinite Set, animated step by step in Java, Python, C++ and JavaScript. A set starts with every positive integer. Support two…">
   <link rel="canonical" href="https://www.leet-visual.app/p/smallest-number-in-infinite-set">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Smallest Number in Infinite Set (LeetCode 2336) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…">
+  <meta property="og:description" content="Smallest Number in Infinite Set, animated step by step in Java, Python, C++ and JavaScript. A set starts with every positive integer. Support two…">
   <meta property="og:url" content="https://www.leet-visual.app/p/smallest-number-in-infinite-set">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Smallest Number in Infinite Set (LeetCode 2336)","description":"Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…","url":"https://www.leet-visual.app/p/smallest-number-in-infinite-set","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Smallest Number in Infinite Set","item":"https://www.leet-visual.app/p/smallest-number-in-infinite-set"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Smallest Number in Infinite Set (LeetCode 2336)","description":"Smallest Number in Infinite Set, animated step by step in Java, Python, C++ and JavaScript. A set starts with every positive integer. Support two…","url":"https://www.leet-visual.app/p/smallest-number-in-infinite-set","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Smallest Number in Infinite Set","item":"https://www.leet-visual.app/p/smallest-number-in-infinite-set"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -77,6 +77,50 @@
     def addBack(self, num):
         if num &lt; self.next and num not in self.added:
             heappush(self.heap, num); self.added.add(num)</code></pre>
+<h2>C++ solution</h2>
+<pre><code>class SmallestInfiniteSet {
+public:
+    int next = 1;
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; heap;
+    unordered_set&lt;int&gt; added;
+
+    int popSmallest() {
+        if (!heap.empty()) {
+            int x = heap.top(); heap.pop(); added.erase(x);
+            return x;
+        }
+        next++;
+        return next - 1;
+    }
+
+    void addBack(int num) {
+        if (num &lt; next &amp;&amp; !added.count(num)) {
+            heap.push(num); added.insert(num);
+        }
+    }
+};</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>class SmallestInfiniteSet {
+    constructor() {
+        this.next = 1;
+        this.heap = new MinPriorityQueue(); this.added = new Set();
+    }
+
+    popSmallest() {
+        if (!this.heap.isEmpty()) {
+            const x = this.heap.dequeue(); this.added.delete(x);
+            return x;
+        }
+        this.next++;
+        return this.next - 1;
+    }
+
+    addBack(num) {
+        if (num &lt; this.next &amp;&amp; !this.added.has(num)) {
+            this.heap.enqueue(num); this.added.add(num);
+        }
+    }
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>A counter and a heap.</strong> Nothing has been removed yet, so the smallest is simply <code>next</code>.</li>
 <li><strong>popSmallest().</strong> The heap is empty. Return 1 and advance the counter.</li>

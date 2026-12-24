@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Daily Temperatures (LeetCode 739) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Daily Temperatures, animated step by step with Java and Python code. For each day, how many days until a warmer one? Use 0 if it never gets warmer.">
+  <meta name="description" content="Daily Temperatures, animated step by step in Java, Python, C++ and JavaScript. For each day, how many days until a warmer one? Use 0 if it never gets warmer.">
   <link rel="canonical" href="https://www.leet-visual.app/p/daily-temperatures">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Daily Temperatures (LeetCode 739) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Daily Temperatures, animated step by step with Java and Python code. For each day, how many days until a warmer one? Use 0 if it never gets warmer.">
+  <meta property="og:description" content="Daily Temperatures, animated step by step in Java, Python, C++ and JavaScript. For each day, how many days until a warmer one? Use 0 if it never gets warmer.">
   <meta property="og:url" content="https://www.leet-visual.app/p/daily-temperatures">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Daily Temperatures (LeetCode 739)","description":"Daily Temperatures, animated step by step with Java and Python code. For each day, how many days until a warmer one? Use 0 if it never gets warmer.","url":"https://www.leet-visual.app/p/daily-temperatures","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Monotonic Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Daily Temperatures","item":"https://www.leet-visual.app/p/daily-temperatures"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Daily Temperatures (LeetCode 739)","description":"Daily Temperatures, animated step by step in Java, Python, C++ and JavaScript. For each day, how many days until a warmer one? Use 0 if it never gets warmer.","url":"https://www.leet-visual.app/p/daily-temperatures","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Monotonic Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Daily Temperatures","item":"https://www.leet-visual.app/p/daily-temperatures"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -65,6 +65,34 @@
             ans[j] = i - j
         st.append(i)
     return ans</code></pre>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; dailyTemperatures(vector&lt;int&gt;&amp; temps) {
+    vector&lt;int&gt; ans(temps.size(), 0);
+    vector&lt;int&gt; st;
+    for (int i = 0; i &lt; temps.size(); i++) {
+        int t = temps[i];
+        while (!st.empty() &amp;&amp; temps[st.back()] &lt; t) {
+            int j = st.back(); st.pop_back();
+            ans[j] = i - j;
+        }
+        st.push_back(i);
+    }
+    return ans;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function dailyTemperatures(temps) {
+    const ans = new Array(temps.length).fill(0);
+    const st = [];
+    for (let i = 0; i &lt; temps.length; i++) {
+        const t = temps[i];
+        while (st.length &gt; 0 &amp;&amp; temps[st[st.length - 1]] &lt; t) {
+            const j = st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+    return ans;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Days waiting.</strong> The stack holds indexes of days that have not found a warmer day yet.</li>
 <li><strong>Day 0 waits.</strong> Nothing cooler is left on top, so this day joins the stack.</li>

@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Maximum Subsequence Score (LeetCode 2542) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Maximum Subsequence Score, animated step by step with Java and Python code. Pick k positions. Your score is (sum of nums1 at those positions) × (smallest…">
+  <meta name="description" content="Maximum Subsequence Score, animated step by step in Java, Python, C++ and JavaScript. Pick k positions. Your score is (sum of nums1 at those positions) ×…">
   <link rel="canonical" href="https://www.leet-visual.app/p/maximum-subsequence-score">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Maximum Subsequence Score (LeetCode 2542) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Maximum Subsequence Score, animated step by step with Java and Python code. Pick k positions. Your score is (sum of nums1 at those positions) × (smallest…">
+  <meta property="og:description" content="Maximum Subsequence Score, animated step by step in Java, Python, C++ and JavaScript. Pick k positions. Your score is (sum of nums1 at those positions) ×…">
   <meta property="og:url" content="https://www.leet-visual.app/p/maximum-subsequence-score">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Subsequence Score (LeetCode 2542)","description":"Maximum Subsequence Score, animated step by step with Java and Python code. Pick k positions. Your score is (sum of nums1 at those positions) × (smallest…","url":"https://www.leet-visual.app/p/maximum-subsequence-score","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Maximum Subsequence Score","item":"https://www.leet-visual.app/p/maximum-subsequence-score"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Subsequence Score (LeetCode 2542)","description":"Maximum Subsequence Score, animated step by step in Java, Python, C++ and JavaScript. Pick k positions. Your score is (sum of nums1 at those positions) ×…","url":"https://www.leet-visual.app/p/maximum-subsequence-score","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Maximum Subsequence Score","item":"https://www.leet-visual.app/p/maximum-subsequence-score"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -72,6 +72,40 @@
         if len(heap) == k:
             best = max(best, total * mn)
     return best</code></pre>
+<h2>C++ solution</h2>
+<pre><code>long long maxScore(vector&lt;int&gt;&amp; nums1, vector&lt;int&gt;&amp; nums2, int k) {
+    int n = nums1.size();
+    vector&lt;pair&lt;int, int&gt;&gt; pairs;
+    for (int i = 0; i &lt; n; i++) pairs.push_back({nums2[i], nums1[i]});
+    sort(pairs.rbegin(), pairs.rend());
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; heap;
+    long long total = 0, best = 0;
+    for (auto [mn, x] : pairs) {
+        heap.push(x); total += x;
+        if (heap.size() &gt; k) {
+            total -= heap.top(); heap.pop();
+        }
+        if (heap.size() == k) {
+            best = max(best, total * mn);
+        }
+    }
+    return best;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function maxScore(nums1, nums2, k) {
+    const pairs = nums1.map((x, i) =&gt; [nums2[i], x]).sort((p, q) =&gt; q[0] - p[0]);
+    const heap = new MinPriorityQueue(); let total = 0, best = 0;
+    for (const [mn, x] of pairs) {
+        heap.enqueue(x); total += x;
+        if (heap.size() &gt; k) {
+            total -= heap.dequeue();
+        }
+        if (heap.size() === k) {
+            best = Math.max(best, total * mn);
+        }
+    }
+    return best;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Two arrays, one choice.</strong> Each index contributes a value to the sum and a candidate for the minimum.</li>
 <li><strong>Sort by nums2.</strong> Keep the pairs together and order them by nums2, largest first.</li>

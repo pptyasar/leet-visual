@@ -35,10 +35,10 @@ Try a lesson: [Container With Most Water](https://www.leet-visual.app/p/containe
 - **Animated 3D scenes.** Blocks swap places, pointers slide, values fly to where they land, and links turn around. Drag with the mouse to turn the scene.
 - **Guess the next move.** Every lesson pauses two or three times and asks what happens next. The code and hints stay covered until you ask for them.
 - **Spot the pattern.** 105 short problems, 5 for each of 21 patterns. Pick the pattern, see the clue words, and learn why the others fail.
-- **Build the code.** Every lesson has a puzzle: tap its lines in the right order, in Java or Python. Two lines do not belong, and a wrong pick says why.
+- **Build the code.** Every lesson has a puzzle: tap its lines in the right order, in Java, Python, C++ or JavaScript. Two lines do not belong, and a wrong pick says why.
 - **Real objects.** Water fills the container, asteroids blow up, arrows pop balloons, and thermometers show the temperature. The camera moves closer when there is less to show.
 - **The easy way.** Every solution is explained in 2 to 4 plain sentences, and the one that is running lights up.
-- **Java and Python.** Switch at any time; the running line is highlighted in both. Java is the default.
+- **Java, Python, C++ and JavaScript.** Switch at any time; the running line is highlighted in all four. Java is the default.
 - **Your pace.** Step by hand or press Play, replay a step, and pick a speed from 0.5× to 2×.
 - **Progress.** Finished lessons are remembered in your browser. There is no account.
 - **Dark mode**, phone layout, and support for the "reduce motion" system setting.
@@ -81,9 +81,13 @@ Then open http://localhost:4375. The analytics script only exists on Vercel, so 
 | `js/visits.js` | Cookieless visit counts with PostHog, on the live site only |
 | `js/trace.js` | Helpers a lesson uses to record its steps |
 | `js/problems/p1.js` to `p5.js` | The 75 problems: text, Python solution, and the run that produces the steps |
-| `js/java.js` | Java solutions, by problem number |
+| `js/java.js`, `js/cpp.js`, `js/javascript.js` | Java, C++ and JavaScript solutions, by problem number. The last two also hold their puzzle traps |
 | `js/easy.js` | The plain-English sentences, by problem number |
 | `tools/build-pages.mjs` | Writes the pages for search engines and AI agents (see below) |
+| `tools/check-build.mjs` | Checks every "Build the code" puzzle by running the Python solution |
+| `tools/check-langs.mjs` | Checks the Java, C++ and JavaScript text, and really runs the C++ and JavaScript solutions and traps |
+| `tools/answers.mjs` | The right answers both checks compare with, worked out by hand |
+| `tools/show-lesson.mjs` | Prints one lesson (Python, Java, puzzle lines, traps) for writing it in another language |
 
 Each lesson really runs its algorithm in JavaScript and records a step whenever something worth showing happens:
 
@@ -94,12 +98,14 @@ t('Swap forward', 'Text for this step.', 5, arr('nums', nums, { ptr: { w, r }, h
 
 The line number refers to the **Python** solution. Three other files follow those numbers:
 
-- In `js/java.js`, a comment such as `//@5` at the end of a line links it to Python line 5. These comments are hidden on the site.
+- In `js/java.js`, `js/cpp.js` and `js/javascript.js`, a comment such as `//@5` at the end of a line links it to Python line 5. These comments are hidden on the site. The C++ and JavaScript files also hold their own text for every trap.
 - In `js/easy.js`, each sentence is stored with the last Python line it covers.
 
 - In `js/build.js`, each mixed-up line and each trap is stored with its Python line.
 
 If you change a Python solution, update those files as well, then run `node tools/check-build.mjs all`. It checks that every finished puzzle gives the right answer, that every trap really fails, and that no two mixed-up lines could trade places.
+
+Then run `node tools/check-langs.mjs`. It checks the line links of every language, really runs every JavaScript and C++ solution against answers worked out by hand, and checks that every JavaScript and C++ trap fits and fails. The C++ part needs `g++` (set `CXX` to its path if it is not on the PATH).
 
 ## Pages for search engines and AI agents
 

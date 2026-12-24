@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Find Pivot Index (LeetCode 724) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Find Pivot Index, animated step by step with Java and Python code. Find the leftmost index where the numbers before it and the numbers after it add up to…">
+  <meta name="description" content="Find Pivot Index, animated step by step in Java, Python, C++ and JavaScript. Find the leftmost index where the numbers before it and the numbers after it…">
   <link rel="canonical" href="https://www.leet-visual.app/p/find-pivot-index">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Find Pivot Index (LeetCode 724) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Find Pivot Index, animated step by step with Java and Python code. Find the leftmost index where the numbers before it and the numbers after it add up to…">
+  <meta property="og:description" content="Find Pivot Index, animated step by step in Java, Python, C++ and JavaScript. Find the leftmost index where the numbers before it and the numbers after it…">
   <meta property="og:url" content="https://www.leet-visual.app/p/find-pivot-index">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find Pivot Index (LeetCode 724)","description":"Find Pivot Index, animated step by step with Java and Python code. Find the leftmost index where the numbers before it and the numbers after it add up to…","url":"https://www.leet-visual.app/p/find-pivot-index","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Prefix Sum","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Find Pivot Index","item":"https://www.leet-visual.app/p/find-pivot-index"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find Pivot Index (LeetCode 724)","description":"Find Pivot Index, animated step by step in Java, Python, C++ and JavaScript. Find the leftmost index where the numbers before it and the numbers after it…","url":"https://www.leet-visual.app/p/find-pivot-index","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Prefix Sum","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Find Pivot Index","item":"https://www.leet-visual.app/p/find-pivot-index"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -64,6 +64,32 @@
             return i
         left += x
     return -1</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int pivotIndex(vector&lt;int&gt;&amp; nums) {
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    int left = 0;
+    for (int i = 0; i &lt; nums.size(); i++) {
+        int x = nums[i];
+        if (left == total - left - x) {
+            return i;
+        }
+        left += x;
+    }
+    return -1;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function pivotIndex(nums) {
+    const total = nums.reduce((sum, x) =&gt; sum + x, 0);
+    let left = 0;
+    for (let i = 0; i &lt; nums.length; i++) {
+        const x = nums[i];
+        if (left === total - left - x) {
+            return i;
+        }
+        left += x;
+    }
+    return -1;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Total first.</strong> Everything adds up to 28.</li>
 <li><strong>Try index 0.</strong> Left = 0. Right = 28 − 0 − 1 = 27. Not equal, so add 1 to the left side and move on.</li>

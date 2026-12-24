@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Equal Row and Column Pairs (LeetCode 2352) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Equal Row and Column Pairs, animated step by step with Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers in…">
+  <meta name="description" content="Equal Row and Column Pairs, animated step by step in Java, Python, C++ and JavaScript. Count the (row, column) pairs of a square grid that hold the same…">
   <link rel="canonical" href="https://www.leet-visual.app/p/equal-row-and-column-pairs">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Equal Row and Column Pairs (LeetCode 2352) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Equal Row and Column Pairs, animated step by step with Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers in…">
+  <meta property="og:description" content="Equal Row and Column Pairs, animated step by step in Java, Python, C++ and JavaScript. Count the (row, column) pairs of a square grid that hold the same…">
   <meta property="og:url" content="https://www.leet-visual.app/p/equal-row-and-column-pairs">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Equal Row and Column Pairs (LeetCode 2352)","description":"Equal Row and Column Pairs, animated step by step with Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers in…","url":"https://www.leet-visual.app/p/equal-row-and-column-pairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Equal Row and Column Pairs","item":"https://www.leet-visual.app/p/equal-row-and-column-pairs"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Equal Row and Column Pairs (LeetCode 2352)","description":"Equal Row and Column Pairs, animated step by step in Java, Python, C++ and JavaScript. Count the (row, column) pairs of a square grid that hold the same…","url":"https://www.leet-visual.app/p/equal-row-and-column-pairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Equal Row and Column Pairs","item":"https://www.leet-visual.app/p/equal-row-and-column-pairs"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -65,6 +65,34 @@
     for col in zip(*grid):
         ans += rows[col]
     return ans</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int equalPairs(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+    int n = grid.size();
+    map&lt;vector&lt;int&gt;, int&gt; rows;
+    for (auto&amp; r : grid) rows[r]++;
+    int ans = 0;
+    for (int c = 0; c &lt; n; c++) {
+        vector&lt;int&gt; col(n);
+        for (int r = 0; r &lt; n; r++) col[r] = grid[r][c];
+        ans += rows[col];
+    }
+    return ans;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function equalPairs(grid) {
+    const n = grid.length;
+    const rows = new Map();
+    for (const r of grid) {
+        const key = r.join(&quot;,&quot;);
+        rows.set(key, (rows.get(key) || 0) + 1);
+    }
+    let ans = 0;
+    for (let c = 0; c &lt; n; c++) {
+        const col = grid.map((r) =&gt; r[c]);
+        ans += rows.get(col.join(&quot;,&quot;)) || 0;
+    }
+    return ans;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>A square grid.</strong> Compare rows read left to right against columns read top to bottom.</li>
 <li><strong>Store row 0.</strong> Row 0 goes into the map as the key (3,2,1).</li>

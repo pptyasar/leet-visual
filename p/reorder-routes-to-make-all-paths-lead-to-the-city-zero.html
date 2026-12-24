@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Reorder Routes to Make All Paths Lead to the City Zero, animated step by step with Java and Python code. One-way roads form a tree of cities. Flip as few…">
+  <meta name="description" content="Reorder Routes to Make All Paths Lead to the City Zero, animated step by step in Java, Python, C++ and JavaScript. One-way roads form a tree of cities. Flip…">
   <link rel="canonical" href="https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Reorder Routes to Make All Paths Lead to the City Zero, animated step by step with Java and Python code. One-way roads form a tree of cities. Flip as few…">
+  <meta property="og:description" content="Reorder Routes to Make All Paths Lead to the City Zero, animated step by step in Java, Python, C++ and JavaScript. One-way roads form a tree of cities. Flip…">
   <meta property="og:url" content="https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)","description":"Reorder Routes to Make All Paths Lead to the City Zero, animated step by step with Java and Python code. One-way roads form a tree of cities. Flip as few…","url":"https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Reorder Routes to Make All Paths Lead to the City Zero","item":"https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)","description":"Reorder Routes to Make All Paths Lead to the City Zero, animated step by step in Java, Python, C++ and JavaScript. One-way roads form a tree of cities. Flip…","url":"https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Reorder Routes to Make All Paths Lead to the City Zero","item":"https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -75,6 +75,43 @@ private int dfs(List&lt;List&lt;int[]&gt;&gt; g, int u, int parent) {
                 cost += away + dfs(v, u)
         return cost
     return dfs(0, -1)</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int minReorder(int n, vector&lt;vector&lt;int&gt;&gt;&amp; connections) {
+    vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; g(n);
+    for (auto&amp; e : connections) {
+        int a = e[0], b = e[1];
+        g[a].push_back({b, 1});
+        g[b].push_back({a, 0});
+    }
+    function&lt;int(int, int)&gt; dfs = [&amp;](int u, int parent) {
+        int cost = 0;
+        for (auto [v, away] : g[u]) {
+            if (v != parent) {
+                cost += away + dfs(v, u);
+            }
+        }
+        return cost;
+    };
+    return dfs(0, -1);
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function minReorder(n, connections) {
+    const g = Array.from({ length: n }, () =&gt; []);
+    for (const [a, b] of connections) {
+        g[a].push([b, 1]);
+        g[b].push([a, 0]);
+    }
+    function dfs(u, parent) {
+        let cost = 0;
+        for (const [v, away] of g[u]) {
+            if (v !== parent) {
+                cost += away + dfs(v, u);
+            }
+        }
+        return cost;
+    }
+    return dfs(0, -1);
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>One-way roads.</strong> Everything must be able to reach city 0.</li>
 <li><strong>0 to 1.</strong> The road points from 0 to 1, away from city 0. It has to be flipped.</li>

@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Koko Eating Bananas (LeetCode 875) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Koko Eating Bananas, animated step by step with Java and Python code. Koko eats up to k bananas per hour from a single pile. What is the smallest k that…">
+  <meta name="description" content="Koko Eating Bananas, animated step by step in Java, Python, C++ and JavaScript. Koko eats up to k bananas per hour from a single pile. What is the smallest…">
   <link rel="canonical" href="https://www.leet-visual.app/p/koko-eating-bananas">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Koko Eating Bananas (LeetCode 875) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Koko Eating Bananas, animated step by step with Java and Python code. Koko eats up to k bananas per hour from a single pile. What is the smallest k that…">
+  <meta property="og:description" content="Koko Eating Bananas, animated step by step in Java, Python, C++ and JavaScript. Koko eats up to k bananas per hour from a single pile. What is the smallest…">
   <meta property="og:url" content="https://www.leet-visual.app/p/koko-eating-bananas">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Koko Eating Bananas (LeetCode 875)","description":"Koko Eating Bananas, animated step by step with Java and Python code. Koko eats up to k bananas per hour from a single pile. What is the smallest k that…","url":"https://www.leet-visual.app/p/koko-eating-bananas","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Koko Eating Bananas","item":"https://www.leet-visual.app/p/koko-eating-bananas"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Koko Eating Bananas (LeetCode 875)","description":"Koko Eating Bananas, animated step by step in Java, Python, C++ and JavaScript. Koko eats up to k bananas per hour from a single pile. What is the smallest…","url":"https://www.leet-visual.app/p/koko-eating-bananas","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Koko Eating Bananas","item":"https://www.leet-visual.app/p/koko-eating-bananas"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -64,6 +64,30 @@
         if hours &lt;= h: hi = k
         else: lo = k + 1
     return lo</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int minEatingSpeed(vector&lt;int&gt;&amp; piles, int h) {
+    int lo = 1, hi = *max_element(piles.begin(), piles.end());
+    while (lo &lt; hi) {
+        int k = (lo + hi) / 2;
+        long long hours = 0;
+        for (int p : piles) hours += (p + k - 1) / k;
+        if (hours &lt;= h) hi = k;
+        else lo = k + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function minEatingSpeed(piles, h) {
+    let lo = 1, hi = Math.max(...piles);
+    while (lo &lt; hi) {
+        const k = Math.floor((lo + hi) / 2);
+        let hours = 0;
+        for (const p of piles) hours += Math.ceil(p / k);
+        if (hours &lt;= h) hi = k;
+        else lo = k + 1;
+    }
+    return lo;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Search over speeds.</strong> The answer is somewhere between 1 and the biggest pile, 11.</li>
 <li><strong>Try k = 6.</strong> Each gap in a pile starts a new hour. Hours per pile: 1 + 1 + 2 + 2 = 6. That fits in 8, so 6 works. Maybe something slower does too.</li>

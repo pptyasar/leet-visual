@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Determine if Two Strings Are Close (LeetCode 1657) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Determine if Two Strings Are Close, animated step by step with Java and Python code. You may swap any two letters, or trade every copy of one letter with…">
+  <meta name="description" content="Determine if Two Strings Are Close, animated step by step in Java, Python, C++ and JavaScript. You may swap any two letters, or trade every copy of one…">
   <link rel="canonical" href="https://www.leet-visual.app/p/determine-if-two-strings-are-close">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Determine if Two Strings Are Close (LeetCode 1657) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Determine if Two Strings Are Close, animated step by step with Java and Python code. You may swap any two letters, or trade every copy of one letter with…">
+  <meta property="og:description" content="Determine if Two Strings Are Close, animated step by step in Java, Python, C++ and JavaScript. You may swap any two letters, or trade every copy of one…">
   <meta property="og:url" content="https://www.leet-visual.app/p/determine-if-two-strings-are-close">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Determine if Two Strings Are Close (LeetCode 1657)","description":"Determine if Two Strings Are Close, animated step by step with Java and Python code. You may swap any two letters, or trade every copy of one letter with…","url":"https://www.leet-visual.app/p/determine-if-two-strings-are-close","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Determine if Two Strings Are Close","item":"https://www.leet-visual.app/p/determine-if-two-strings-are-close"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Determine if Two Strings Are Close (LeetCode 1657)","description":"Determine if Two Strings Are Close, animated step by step in Java, Python, C++ and JavaScript. You may swap any two letters, or trade every copy of one…","url":"https://www.leet-visual.app/p/determine-if-two-strings-are-close","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Determine if Two Strings Are Close","item":"https://www.leet-visual.app/p/determine-if-two-strings-are-close"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -61,6 +61,32 @@
     if set(ca) != set(cb):
         return False
     return sorted(ca.values()) == sorted(cb.values())</code></pre>
+<h2>C++ solution</h2>
+<pre><code>bool closeStrings(string a, string b) {
+    vector&lt;int&gt; ca(26), cb(26);
+    for (char c : a) ca[c - 'a']++;
+    for (char c : b) cb[c - 'a']++;
+    for (int i = 0; i &lt; 26; i++) {
+        if ((ca[i] == 0) != (cb[i] == 0)) {
+            return false;
+        }
+    }
+    sort(ca.begin(), ca.end()); sort(cb.begin(), cb.end());
+    return ca == cb;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function closeStrings(a, b) {
+    const ca = new Array(26).fill(0), cb = new Array(26).fill(0);
+    for (const c of a) ca[c.charCodeAt(0) - 97]++;
+    for (const c of b) cb[c.charCodeAt(0) - 97]++;
+    for (let i = 0; i &lt; 26; i++) {
+        if ((ca[i] === 0) !== (cb[i] === 0)) {
+            return false;
+        }
+    }
+    ca.sort((x, y) =&gt; x - y); cb.sort((x, y) =&gt; x - y);
+    return ca.join() === cb.join();
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Two strings.</strong> Order will not matter, so look at what each is made of.</li>
 <li><strong>Count letters.</strong> Tally the letters of each string.</li>

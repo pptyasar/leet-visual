@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Find Peak Element (LeetCode 162) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Find Peak Element, animated step by step with Java and Python code. Find any index whose value is greater than both neighbours. Beyond the ends counts as…">
+  <meta name="description" content="Find Peak Element, animated step by step in Java, Python, C++ and JavaScript. Find any index whose value is greater than both neighbours. Beyond the ends…">
   <link rel="canonical" href="https://www.leet-visual.app/p/find-peak-element">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Find Peak Element (LeetCode 162) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Find Peak Element, animated step by step with Java and Python code. Find any index whose value is greater than both neighbours. Beyond the ends counts as…">
+  <meta property="og:description" content="Find Peak Element, animated step by step in Java, Python, C++ and JavaScript. Find any index whose value is greater than both neighbours. Beyond the ends…">
   <meta property="og:url" content="https://www.leet-visual.app/p/find-peak-element">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find Peak Element (LeetCode 162)","description":"Find Peak Element, animated step by step with Java and Python code. Find any index whose value is greater than both neighbours. Beyond the ends counts as…","url":"https://www.leet-visual.app/p/find-peak-element","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Find Peak Element","item":"https://www.leet-visual.app/p/find-peak-element"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find Peak Element (LeetCode 162)","description":"Find Peak Element, animated step by step in Java, Python, C++ and JavaScript. Find any index whose value is greater than both neighbours. Beyond the ends…","url":"https://www.leet-visual.app/p/find-peak-element","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Find Peak Element","item":"https://www.leet-visual.app/p/find-peak-element"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -60,6 +60,26 @@
         if nums[mid] &lt; nums[mid + 1]: lo = mid + 1
         else: hi = mid
     return lo</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int findPeakElement(vector&lt;int&gt;&amp; nums) {
+    int lo = 0, hi = nums.size() - 1;
+    while (lo &lt; hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] &lt; nums[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function findPeakElement(nums) {
+    let lo = 0, hi = nums.length - 1;
+    while (lo &lt; hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (nums[mid] &lt; nums[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Hills and valleys.</strong> The array is not sorted, yet binary search still works.</li>
 <li><strong>Middle is index 3.</strong> 3 is lower than the next value, 5. The ground rises to the right, so a peak lies that way.</li>

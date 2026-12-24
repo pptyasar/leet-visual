@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Minimum Flips to Make a OR b Equal to c (LeetCode 1318) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Minimum Flips to Make a OR b Equal to c, animated step by step with Java and Python code. Flip as few bits of a and b as possible so that a OR b equals c.">
+  <meta name="description" content="Minimum Flips to Make a OR b Equal to c, animated step by step in Java, Python, C++ and JavaScript. Flip as few bits of a and b as possible so that a OR b…">
   <link rel="canonical" href="https://www.leet-visual.app/p/minimum-flips-to-make-a-or-b-equal-to-c">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Minimum Flips to Make a OR b Equal to c (LeetCode 1318) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Minimum Flips to Make a OR b Equal to c, animated step by step with Java and Python code. Flip as few bits of a and b as possible so that a OR b equals c.">
+  <meta property="og:description" content="Minimum Flips to Make a OR b Equal to c, animated step by step in Java, Python, C++ and JavaScript. Flip as few bits of a and b as possible so that a OR b…">
   <meta property="og:url" content="https://www.leet-visual.app/p/minimum-flips-to-make-a-or-b-equal-to-c">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Flips to Make a OR b Equal to c (LeetCode 1318)","description":"Minimum Flips to Make a OR b Equal to c, animated step by step with Java and Python code. Flip as few bits of a and b as possible so that a OR b equals c.","url":"https://www.leet-visual.app/p/minimum-flips-to-make-a-or-b-equal-to-c","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Bit Manipulation","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Minimum Flips to Make a OR b Equal to c","item":"https://www.leet-visual.app/p/minimum-flips-to-make-a-or-b-equal-to-c"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Flips to Make a OR b Equal to c (LeetCode 1318)","description":"Minimum Flips to Make a OR b Equal to c, animated step by step in Java, Python, C++ and JavaScript. Flip as few bits of a and b as possible so that a OR b…","url":"https://www.leet-visual.app/p/minimum-flips-to-make-a-or-b-equal-to-c","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Bit Manipulation","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Minimum Flips to Make a OR b Equal to c","item":"https://www.leet-visual.app/p/minimum-flips-to-make-a-or-b-equal-to-c"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -62,6 +62,28 @@
         elif x + y == 0: flips += 1
         a &gt;&gt;= 1; b &gt;&gt;= 1; c &gt;&gt;= 1
     return flips</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int minFlips(int a, int b, int c) {
+    int flips = 0;
+    while (a &gt; 0 || b &gt; 0 || c &gt; 0) {
+        int x = a &amp; 1, y = b &amp; 1, z = c &amp; 1;
+        if (z == 0) flips += x + y;
+        else if (x + y == 0) flips += 1;
+        a &gt;&gt;= 1; b &gt;&gt;= 1; c &gt;&gt;= 1;
+    }
+    return flips;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function minFlips(a, b, c) {
+    let flips = 0;
+    while (a &gt; 0 || b &gt; 0 || c &gt; 0) {
+        const x = a &amp; 1, y = b &amp; 1, z = c &amp; 1;
+        if (z === 0) flips += x + y;
+        else if (x + y === 0) flips += 1;
+        a &gt;&gt;= 1; b &gt;&gt;= 1; c &gt;&gt;= 1;
+    }
+    return flips;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Line up the bits.</strong> Work on one column at a time, starting from the right.</li>
 <li><strong>Bit 0.</strong> c wants 1 but both bits are 0. Flip either one.</li>

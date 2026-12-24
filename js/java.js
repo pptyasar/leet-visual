@@ -270,7 +270,7 @@ public int equalPairs(int[][] grid) { //@1
     }
     int ans = 0; //@3
     for (int c = 0; c < n; c++) { //@4
-        int[] col = new int[n];
+        int[] col = new int[n]; //@4
         for (int r = 0; r < n; r++) col[r] = grid[r][c]; //@4
         ans += rows.getOrDefault(Arrays.toString(col), 0); //@5
     }

@@ -1,8 +1,8 @@
 # Leet 75, Step by Step
 
-> All 75 LeetCode 75 problems as animated, step-by-step walkthroughs. Plain-English explanations with Java and Python solutions. Free, no sign-up.
+> All 75 LeetCode 75 problems as animated, step-by-step walkthroughs, with solutions in Java, Python, C++ and JavaScript. Free, no sign-up.
 
-Each lesson has a short plain-English explanation, a Java and a Python solution, time and space complexity, and a step-by-step run of an example. Add `#4` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.
+Each lesson has a short plain-English explanation, solutions in Java, Python, C++ and JavaScript, time and space complexity, and a step-by-step run of an example. Add `#4` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.
 
 ## Merge Strings Alternately (LeetCode 1768)
 
@@ -43,6 +43,32 @@ def mergeAlternately(a, b):
     return "".join(out)
 ```
 
+```cpp
+string mergeAlternately(string a, string b) {
+    string out;
+    int i = 0;
+    while (i < a.size() || i < b.size()) {
+        if (i < a.size()) out += a[i];
+        if (i < b.size()) out += b[i];
+        i++;
+    }
+    return out;
+}
+```
+
+```javascript
+function mergeAlternately(a, b) {
+    const out = [];
+    let i = 0;
+    while (i < a.length || i < b.length) {
+        if (i < a.length) out.push(a[i]);
+        if (i < b.length) out.push(b[i]);
+        i++;
+    }
+    return out.join("");
+}
+```
+
 ## Greatest Common Divisor of Strings (LeetCode 1071)
 
 Page: https://www.leet-visual.app/p/greatest-common-divisor-of-strings
@@ -80,6 +106,30 @@ def gcdOfStrings(s, t):
     return s[:g]
 ```
 
+```cpp
+string gcdOfStrings(string s, string t) {
+    if (s + t != t + s) {
+        return "";
+    }
+    int g = gcd(s.size(), t.size());
+    return s.substr(0, g);
+}
+```
+
+```javascript
+function gcdOfStrings(s, t) {
+    if (s + t !== t + s) {
+        return "";
+    }
+    const g = gcd(s.length, t.length);
+    return s.slice(0, g);
+}
+
+function gcd(a, b) {
+    return b === 0 ? a : gcd(b, a % b);
+}
+```
+
 ## Kids With the Greatest Number of Candies (LeetCode 1431)
 
 Page: https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies
@@ -108,6 +158,22 @@ public List<Boolean> kidsWithCandies(int[] candies, int extra) {
 def kidsWithCandies(candies, extra):
     best = max(candies)
     return [c + extra >= best for c in candies]
+```
+
+```cpp
+vector<bool> kidsWithCandies(vector<int>& candies, int extra) {
+    int best = *max_element(candies.begin(), candies.end());
+    vector<bool> ans;
+    for (int c : candies) ans.push_back(c + extra >= best);
+    return ans;
+}
+```
+
+```javascript
+function kidsWithCandies(candies, extra) {
+    const best = Math.max(...candies);
+    return candies.map((c) => c + extra >= best);
+}
 ```
 
 ## Can Place Flowers (LeetCode 605)
@@ -148,6 +214,34 @@ def canPlaceFlowers(bed, n):
             bed[i] = 1
             n -= 1
     return n <= 0
+```
+
+```cpp
+bool canPlaceFlowers(vector<int>& bed, int n) {
+    for (int i = 0; i < bed.size(); i++) {
+        bool left = i == 0 || bed[i - 1] == 0;
+        bool right = i == bed.size() - 1 || bed[i + 1] == 0;
+        if (bed[i] == 0 && left && right) {
+            bed[i] = 1;
+            n--;
+        }
+    }
+    return n <= 0;
+}
+```
+
+```javascript
+function canPlaceFlowers(bed, n) {
+    for (let i = 0; i < bed.length; i++) {
+        const left = i === 0 || bed[i - 1] === 0;
+        const right = i === bed.length - 1 || bed[i + 1] === 0;
+        if (bed[i] === 0 && left && right) {
+            bed[i] = 1;
+            n--;
+        }
+    }
+    return n <= 0;
+}
 ```
 
 ## Reverse Vowels of a String (LeetCode 345)
@@ -194,6 +288,38 @@ def reverseVowels(s):
     return "".join(s)
 ```
 
+```cpp
+string reverseVowels(string s) {
+    string V = "aeiouAEIOU";
+    int l = 0, r = s.size() - 1;
+    while (l < r) {
+        if (V.find(s[l]) == string::npos) l++;
+        else if (V.find(s[r]) == string::npos) r--;
+        else {
+            swap(s[l], s[r]);
+            l++; r--;
+        }
+    }
+    return s;
+}
+```
+
+```javascript
+function reverseVowels(str) {
+    const s = [...str], V = new Set("aeiouAEIOU");
+    let l = 0, r = s.length - 1;
+    while (l < r) {
+        if (!V.has(s[l])) l++;
+        else if (!V.has(s[r])) r--;
+        else {
+            [s[l], s[r]] = [s[r], s[l]];
+            l++; r--;
+        }
+    }
+    return s.join("");
+}
+```
+
 ## Reverse Words in a String (LeetCode 151)
 
 Page: https://www.leet-visual.app/p/reverse-words-in-a-string
@@ -222,6 +348,25 @@ def reverseWords(s):
     words = s.split()
     words.reverse()
     return " ".join(words)
+```
+
+```cpp
+string reverseWords(string s) {
+    stringstream in(s); vector<string> words; string w;
+    while (in >> w) words.push_back(w);
+    reverse(words.begin(), words.end());
+    string out;
+    for (string& x : words) out += (out.empty() ? "" : " ") + x;
+    return out;
+}
+```
+
+```javascript
+function reverseWords(s) {
+    const words = s.trim().split(/\s+/);
+    words.reverse();
+    return words.join(" ");
+}
 ```
 
 ## Product of Array Except Self (LeetCode 238)
@@ -270,6 +415,40 @@ def productExceptSelf(nums):
     return ans
 ```
 
+```cpp
+vector<int> productExceptSelf(vector<int>& nums) {
+    int n = nums.size(); vector<int> ans(n, 1);
+    int pre = 1;
+    for (int i = 0; i < n; i++) {
+        ans[i] = pre;
+        pre *= nums[i];
+    }
+    int suf = 1;
+    for (int i = n - 1; i >= 0; i--) {
+        ans[i] *= suf;
+        suf *= nums[i];
+    }
+    return ans;
+}
+```
+
+```javascript
+function productExceptSelf(nums) {
+    const n = nums.length, ans = new Array(n).fill(1);
+    let pre = 1;
+    for (let i = 0; i < n; i++) {
+        ans[i] = pre;
+        pre *= nums[i];
+    }
+    let suf = 1;
+    for (let i = n - 1; i >= 0; i--) {
+        ans[i] *= suf;
+        suf *= nums[i];
+    }
+    return ans;
+}
+```
+
 ## Increasing Triplet Subsequence (LeetCode 334)
 
 Page: https://www.leet-visual.app/p/increasing-triplet-subsequence
@@ -305,6 +484,30 @@ def increasingTriplet(nums):
         elif x <= second: second = x
         else: return True
     return False
+```
+
+```cpp
+bool increasingTriplet(vector<int>& nums) {
+    int first = INT_MAX, second = INT_MAX;
+    for (int x : nums) {
+        if (x <= first) first = x;
+        else if (x <= second) second = x;
+        else return true;
+    }
+    return false;
+}
+```
+
+```javascript
+function increasingTriplet(nums) {
+    let first = Infinity, second = Infinity;
+    for (const x of nums) {
+        if (x <= first) first = x;
+        else if (x <= second) second = x;
+        else return true;
+    }
+    return false;
+}
 ```
 
 ## String Compression (LeetCode 443)
@@ -357,6 +560,46 @@ def compress(chars):
     return w
 ```
 
+```cpp
+int compress(vector<char>& chars) {
+    int w = 0, i = 0;
+    while (i < chars.size()) {
+        int j = i;
+        while (j < chars.size() && chars[j] == chars[i]) {
+            j++;
+        }
+        chars[w++] = chars[i];
+        if (j - i > 1) {
+            for (char d : to_string(j - i)) {
+                chars[w++] = d;
+            }
+        }
+        i = j;
+    }
+    return w;
+}
+```
+
+```javascript
+function compress(chars) {
+    let w = 0, i = 0;
+    while (i < chars.length) {
+        let j = i;
+        while (j < chars.length && chars[j] === chars[i]) {
+            j++;
+        }
+        chars[w++] = chars[i];
+        if (j - i > 1) {
+            for (const d of String(j - i)) {
+                chars[w++] = d;
+            }
+        }
+        i = j;
+    }
+    return w;
+}
+```
+
 ## Move Zeroes (LeetCode 283)
 
 Page: https://www.leet-visual.app/p/move-zeroes
@@ -393,6 +636,30 @@ def moveZeroes(nums):
             w += 1
 ```
 
+```cpp
+void moveZeroes(vector<int>& nums) {
+    int w = 0;
+    for (int r = 0; r < nums.size(); r++) {
+        if (nums[r] != 0) {
+            swap(nums[w], nums[r]);
+            w++;
+        }
+    }
+}
+```
+
+```javascript
+function moveZeroes(nums) {
+    let w = 0;
+    for (let r = 0; r < nums.length; r++) {
+        if (nums[r] !== 0) {
+            [nums[w], nums[r]] = [nums[r], nums[w]];
+            w++;
+        }
+    }
+}
+```
+
 ## Is Subsequence (LeetCode 392)
 
 Page: https://www.leet-visual.app/p/is-subsequence
@@ -427,6 +694,30 @@ def isSubsequence(s, t):
         if i < len(s) and s[i] == ch:
             i += 1
     return i == len(s)
+```
+
+```cpp
+bool isSubsequence(string s, string t) {
+    int i = 0;
+    for (char ch : t) {
+        if (i < s.size() && s[i] == ch) {
+            i++;
+        }
+    }
+    return i == s.size();
+}
+```
+
+```javascript
+function isSubsequence(s, t) {
+    let i = 0;
+    for (const ch of t) {
+        if (i < s.length && s[i] === ch) {
+            i++;
+        }
+    }
+    return i === s.length;
+}
 ```
 
 ## Container With Most Water (LeetCode 11)
@@ -466,6 +757,32 @@ def maxArea(h):
         if h[l] < h[r]: l += 1
         else: r -= 1
     return best
+```
+
+```cpp
+int maxArea(vector<int>& h) {
+    int l = 0, r = h.size() - 1;
+    int best = 0;
+    while (l < r) {
+        best = max(best, (r - l) * min(h[l], h[r]));
+        if (h[l] < h[r]) l++;
+        else r--;
+    }
+    return best;
+}
+```
+
+```javascript
+function maxArea(h) {
+    let l = 0, r = h.length - 1;
+    let best = 0;
+    while (l < r) {
+        best = Math.max(best, (r - l) * Math.min(h[l], h[r]));
+        if (h[l] < h[r]) l++;
+        else r--;
+    }
+    return best;
+}
 ```
 
 ## Max Number of K-Sum Pairs (LeetCode 1679)
@@ -513,6 +830,38 @@ def maxOperations(nums, k):
     return ops
 ```
 
+```cpp
+int maxOperations(vector<int>& nums, int k) {
+    sort(nums.begin(), nums.end());
+    int l = 0, r = nums.size() - 1;
+    int ops = 0;
+    while (l < r) {
+        int s = nums[l] + nums[r];
+        if (s == k) {
+            ops++; l++; r--;
+        } else if (s < k) l++;
+        else r--;
+    }
+    return ops;
+}
+```
+
+```javascript
+function maxOperations(nums, k) {
+    nums.sort((x, y) => x - y);
+    let l = 0, r = nums.length - 1;
+    let ops = 0;
+    while (l < r) {
+        const s = nums[l] + nums[r];
+        if (s === k) {
+            ops++; l++; r--;
+        } else if (s < k) l++;
+        else r--;
+    }
+    return ops;
+}
+```
+
 ## Maximum Average Subarray I (LeetCode 643)
 
 Page: https://www.leet-visual.app/p/maximum-average-subarray-i
@@ -549,6 +898,32 @@ def findMaxAverage(nums, k):
         cur += nums[r] - nums[r - k]
         best = max(best, cur)
     return best / k
+```
+
+```cpp
+double findMaxAverage(vector<int>& nums, int k) {
+    int cur = 0;
+    for (int i = 0; i < k; i++) cur += nums[i];
+    int best = cur;
+    for (int r = k; r < nums.size(); r++) {
+        cur += nums[r] - nums[r - k];
+        best = max(best, cur);
+    }
+    return (double) best / k;
+}
+```
+
+```javascript
+function findMaxAverage(nums, k) {
+    let cur = 0;
+    for (let i = 0; i < k; i++) cur += nums[i];
+    let best = cur;
+    for (let r = k; r < nums.length; r++) {
+        cur += nums[r] - nums[r - k];
+        best = Math.max(best, cur);
+    }
+    return best / k;
+}
 ```
 
 ## Maximum Number of Vowels in a Substring of Given Length (LeetCode 1456)
@@ -590,6 +965,36 @@ def maxVowels(s, k):
         cur += (s[r] in V) - (s[r - k] in V)
         best = max(best, cur)
     return best
+```
+
+```cpp
+int maxVowels(string s, int k) {
+    string V = "aeiou";
+    int cur = 0;
+    for (int i = 0; i < k; i++) if (V.find(s[i]) != string::npos) cur++;
+    int best = cur;
+    for (int r = k; r < s.size(); r++) {
+        if (V.find(s[r]) != string::npos) cur++;
+        if (V.find(s[r - k]) != string::npos) cur--;
+        best = max(best, cur);
+    }
+    return best;
+}
+```
+
+```javascript
+function maxVowels(s, k) {
+    const V = new Set("aeiou");
+    let cur = 0;
+    for (let i = 0; i < k; i++) if (V.has(s[i])) cur++;
+    let best = cur;
+    for (let r = k; r < s.length; r++) {
+        if (V.has(s[r])) cur++;
+        if (V.has(s[r - k])) cur--;
+        best = Math.max(best, cur);
+    }
+    return best;
+}
 ```
 
 ## Max Consecutive Ones III (LeetCode 1004)
@@ -634,6 +1039,36 @@ def longestOnes(nums, k):
     return best
 ```
 
+```cpp
+int longestOnes(vector<int>& nums, int k) {
+    int l = 0, zeros = 0, best = 0;
+    for (int r = 0; r < nums.size(); r++) {
+        if (nums[r] == 0) zeros++;
+        while (zeros > k) {
+            if (nums[l] == 0) zeros--;
+            l++;
+        }
+        best = max(best, r - l + 1);
+    }
+    return best;
+}
+```
+
+```javascript
+function longestOnes(nums, k) {
+    let l = 0, zeros = 0, best = 0;
+    for (let r = 0; r < nums.length; r++) {
+        if (nums[r] === 0) zeros++;
+        while (zeros > k) {
+            if (nums[l] === 0) zeros--;
+            l++;
+        }
+        best = Math.max(best, r - l + 1);
+    }
+    return best;
+}
+```
+
 ## Longest Subarray of 1's After Deleting One Element (LeetCode 1493)
 
 Page: https://www.leet-visual.app/p/longest-subarray-of-1s-after-deleting-one-element
@@ -676,6 +1111,36 @@ def longestSubarray(nums):
     return best
 ```
 
+```cpp
+int longestSubarray(vector<int>& nums) {
+    int l = 0, zeros = 0, best = 0;
+    for (int r = 0; r < nums.size(); r++) {
+        if (nums[r] == 0) zeros++;
+        while (zeros > 1) {
+            if (nums[l] == 0) zeros--;
+            l++;
+        }
+        best = max(best, r - l);
+    }
+    return best;
+}
+```
+
+```javascript
+function longestSubarray(nums) {
+    let l = 0, zeros = 0, best = 0;
+    for (let r = 0; r < nums.length; r++) {
+        if (nums[r] === 0) zeros++;
+        while (zeros > 1) {
+            if (nums[l] === 0) zeros--;
+            l++;
+        }
+        best = Math.max(best, r - l);
+    }
+    return best;
+}
+```
+
 ## Find the Highest Altitude (LeetCode 1732)
 
 Page: https://www.leet-visual.app/p/find-the-highest-altitude
@@ -709,6 +1174,28 @@ def largestAltitude(gain):
         alt += g
         best = max(best, alt)
     return best
+```
+
+```cpp
+int largestAltitude(vector<int>& gain) {
+    int alt = 0, best = 0;
+    for (int g : gain) {
+        alt += g;
+        best = max(best, alt);
+    }
+    return best;
+}
+```
+
+```javascript
+function largestAltitude(gain) {
+    let alt = 0, best = 0;
+    for (const g of gain) {
+        alt += g;
+        best = Math.max(best, alt);
+    }
+    return best;
+}
 ```
 
 ## Find Pivot Index (LeetCode 724)
@@ -752,6 +1239,36 @@ def pivotIndex(nums):
     return -1
 ```
 
+```cpp
+int pivotIndex(vector<int>& nums) {
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    int left = 0;
+    for (int i = 0; i < nums.size(); i++) {
+        int x = nums[i];
+        if (left == total - left - x) {
+            return i;
+        }
+        left += x;
+    }
+    return -1;
+}
+```
+
+```javascript
+function pivotIndex(nums) {
+    const total = nums.reduce((sum, x) => sum + x, 0);
+    let left = 0;
+    for (let i = 0; i < nums.length; i++) {
+        const x = nums[i];
+        if (left === total - left - x) {
+            return i;
+        }
+        left += x;
+    }
+    return -1;
+}
+```
+
 ## Find the Difference of Two Arrays (LeetCode 2215)
 
 Page: https://www.leet-visual.app/p/find-the-difference-of-two-arrays
@@ -781,6 +1298,23 @@ public List<List<Integer>> findDifference(int[] a, int[] b) {
 def findDifference(a, b):
     A, B = set(a), set(b)
     return [list(A - B), list(B - A)]
+```
+
+```cpp
+vector<vector<int>> findDifference(vector<int>& a, vector<int>& b) {
+    unordered_set<int> A(a.begin(), a.end()), B(b.begin(), b.end());
+    vector<int> onlyA, onlyB;
+    for (int x : A) if (!B.count(x)) onlyA.push_back(x);
+    for (int x : B) if (!A.count(x)) onlyB.push_back(x);
+    return {onlyA, onlyB};
+}
+```
+
+```javascript
+function findDifference(a, b) {
+    const A = new Set(a), B = new Set(b);
+    return [[...A].filter((x) => !B.has(x)), [...B].filter((x) => !A.has(x))];
+}
 ```
 
 ## Unique Number of Occurrences (LeetCode 1207)
@@ -821,6 +1355,32 @@ def uniqueOccurrences(arr):
     return True
 ```
 
+```cpp
+bool uniqueOccurrences(vector<int>& arr) {
+    unordered_map<int, int> count;
+    for (int x : arr) count[x]++;
+    unordered_set<int> seen;
+    for (auto& [x, c] : count) {
+        if (seen.count(c)) return false;
+        seen.insert(c);
+    }
+    return true;
+}
+```
+
+```javascript
+function uniqueOccurrences(arr) {
+    const count = new Map();
+    for (const x of arr) count.set(x, (count.get(x) || 0) + 1);
+    const seen = new Set();
+    for (const c of count.values()) {
+        if (seen.has(c)) return false;
+        seen.add(c);
+    }
+    return true;
+}
+```
+
 ## Determine if Two Strings Are Close (LeetCode 1657)
 
 Page: https://www.leet-visual.app/p/determine-if-two-strings-are-close
@@ -857,6 +1417,36 @@ def closeStrings(a, b):
     if set(ca) != set(cb):
         return False
     return sorted(ca.values()) == sorted(cb.values())
+```
+
+```cpp
+bool closeStrings(string a, string b) {
+    vector<int> ca(26), cb(26);
+    for (char c : a) ca[c - 'a']++;
+    for (char c : b) cb[c - 'a']++;
+    for (int i = 0; i < 26; i++) {
+        if ((ca[i] == 0) != (cb[i] == 0)) {
+            return false;
+        }
+    }
+    sort(ca.begin(), ca.end()); sort(cb.begin(), cb.end());
+    return ca == cb;
+}
+```
+
+```javascript
+function closeStrings(a, b) {
+    const ca = new Array(26).fill(0), cb = new Array(26).fill(0);
+    for (const c of a) ca[c.charCodeAt(0) - 97]++;
+    for (const c of b) cb[c.charCodeAt(0) - 97]++;
+    for (let i = 0; i < 26; i++) {
+        if ((ca[i] === 0) !== (cb[i] === 0)) {
+            return false;
+        }
+    }
+    ca.sort((x, y) => x - y); cb.sort((x, y) => x - y);
+    return ca.join() === cb.join();
+}
 ```
 
 ## Equal Row and Column Pairs (LeetCode 2352)
@@ -901,6 +1491,38 @@ def equalPairs(grid):
     return ans
 ```
 
+```cpp
+int equalPairs(vector<vector<int>>& grid) {
+    int n = grid.size();
+    map<vector<int>, int> rows;
+    for (auto& r : grid) rows[r]++;
+    int ans = 0;
+    for (int c = 0; c < n; c++) {
+        vector<int> col(n);
+        for (int r = 0; r < n; r++) col[r] = grid[r][c];
+        ans += rows[col];
+    }
+    return ans;
+}
+```
+
+```javascript
+function equalPairs(grid) {
+    const n = grid.length;
+    const rows = new Map();
+    for (const r of grid) {
+        const key = r.join(",");
+        rows.set(key, (rows.get(key) || 0) + 1);
+    }
+    let ans = 0;
+    for (let c = 0; c < n; c++) {
+        const col = grid.map((r) => r[c]);
+        ans += rows.get(col.join(",")) || 0;
+    }
+    return ans;
+}
+```
+
 ## Removing Stars From a String (LeetCode 2390)
 
 Page: https://www.leet-visual.app/p/removing-stars-from-a-string
@@ -934,6 +1556,28 @@ def removeStars(s):
         if ch == "*": st.pop()
         else: st.append(ch)
     return "".join(st)
+```
+
+```cpp
+string removeStars(string s) {
+    string st;
+    for (char ch : s) {
+        if (ch == '*') st.pop_back();
+        else st.push_back(ch);
+    }
+    return st;
+}
+```
+
+```javascript
+function removeStars(s) {
+    const st = [];
+    for (const ch of s) {
+        if (ch === "*") st.pop();
+        else st.push(ch);
+    }
+    return st.join("");
+}
 ```
 
 ## Asteroid Collision (LeetCode 735)
@@ -980,6 +1624,38 @@ def asteroidCollision(asteroids):
             else: alive = False
         if alive: st.append(a)
     return st
+```
+
+```cpp
+vector<int> asteroidCollision(vector<int>& asteroids) {
+    vector<int> st;
+    for (int a : asteroids) {
+        bool alive = true;
+        while (alive && a < 0 && !st.empty() && st.back() > 0) {
+            if (st.back() < -a) st.pop_back();
+            else if (st.back() == -a) { st.pop_back(); alive = false; }
+            else alive = false;
+        }
+        if (alive) st.push_back(a);
+    }
+    return st;
+}
+```
+
+```javascript
+function asteroidCollision(asteroids) {
+    const st = [];
+    for (const a of asteroids) {
+        let alive = true;
+        while (alive && a < 0 && st.length > 0 && st[st.length - 1] > 0) {
+            if (st[st.length - 1] < -a) st.pop();
+            else if (st[st.length - 1] === -a) { st.pop(); alive = false; }
+            else alive = false;
+        }
+        if (alive) st.push(a);
+    }
+    return st;
+}
 ```
 
 ## Decode String (LeetCode 394)
@@ -1030,6 +1706,40 @@ def decodeString(s):
     return cur
 ```
 
+```cpp
+string decodeString(string s) {
+    vector<pair<string, int>> st; string cur = ""; int k = 0;
+    for (char ch : s) {
+        if (isdigit(ch)) k = k * 10 + (ch - '0');
+        else if (ch == '[') {
+            st.push_back({cur, k}); cur = ""; k = 0;
+        } else if (ch == ']') {
+            auto [prev, n] = st.back(); st.pop_back();
+            string rep;
+            for (int i = 0; i < n; i++) rep += cur;
+            cur = prev + rep;
+        } else cur += ch;
+    }
+    return cur;
+}
+```
+
+```javascript
+function decodeString(s) {
+    const st = []; let cur = "", k = 0;
+    for (const ch of s) {
+        if (ch >= "0" && ch <= "9") k = k * 10 + Number(ch);
+        else if (ch === "[") {
+            st.push([cur, k]); cur = ""; k = 0;
+        } else if (ch === "]") {
+            const [prev, n] = st.pop();
+            cur = prev + cur.repeat(n);
+        } else cur += ch;
+    }
+    return cur;
+}
+```
+
 ## Number of Recent Calls (LeetCode 933)
 
 Page: https://www.leet-visual.app/p/number-of-recent-calls
@@ -1068,6 +1778,38 @@ class RecentCounter:
         while self.q[0] < t - 3000:
             self.q.popleft()
         return len(self.q)
+```
+
+```cpp
+class RecentCounter {
+    deque<int> q;
+public:
+    RecentCounter() {}
+
+    int ping(int t) {
+        q.push_back(t);
+        while (q.front() < t - 3000) {
+            q.pop_front();
+        }
+        return q.size();
+    }
+};
+```
+
+```javascript
+class RecentCounter {
+    constructor() {
+        this.q = [];
+    }
+
+    ping(t) {
+        this.q.push(t);
+        while (this.q[0] < t - 3000) {
+            this.q.shift();
+        }
+        return this.q.length;
+    }
+}
 ```
 
 ## Dota2 Senate (LeetCode 649)
@@ -1114,6 +1856,40 @@ def predictPartyVictory(senate):
     return "Radiant" if R else "Dire"
 ```
 
+```cpp
+string predictPartyVictory(string senate) {
+    int n = senate.size();
+    deque<int> R, D;
+    for (int i = 0; i < n; i++) {
+        if (senate[i] == 'R') R.push_back(i);
+        else D.push_back(i);
+    }
+    while (!R.empty() && !D.empty()) {
+        int r = R.front(), d = D.front(); R.pop_front(); D.pop_front();
+        if (r < d) R.push_back(r + n);
+        else D.push_back(d + n);
+    }
+    return R.empty() ? "Dire" : "Radiant";
+}
+```
+
+```javascript
+function predictPartyVictory(senate) {
+    const n = senate.length;
+    const R = [], D = [];
+    for (let i = 0; i < n; i++) {
+        if (senate[i] === "R") R.push(i);
+        else D.push(i);
+    }
+    while (R.length > 0 && D.length > 0) {
+        const r = R.shift(), d = D.shift();
+        if (r < d) R.push(r + n);
+        else D.push(d + n);
+    }
+    return R.length > 0 ? "Radiant" : "Dire";
+}
+```
+
 ## Delete the Middle Node of a Linked List (LeetCode 2095)
 
 Page: https://www.leet-visual.app/p/delete-the-middle-node-of-a-linked-list
@@ -1151,6 +1927,32 @@ def deleteMiddle(head):
         fast = fast.next.next
     slow.next = slow.next.next
     return head
+```
+
+```cpp
+ListNode* deleteMiddle(ListNode* head) {
+    if (!head->next) return nullptr;
+    ListNode *slow = head, *fast = head->next->next;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    slow->next = slow->next->next;
+    return head;
+}
+```
+
+```javascript
+function deleteMiddle(head) {
+    if (head.next === null) return null;
+    let slow = head, fast = head.next.next;
+    while (fast !== null && fast.next !== null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    slow.next = slow.next.next;
+    return head;
+}
 ```
 
 ## Odd Even Linked List (LeetCode 328)
@@ -1194,6 +1996,34 @@ def oddEvenList(head):
     return head
 ```
 
+```cpp
+ListNode* oddEvenList(ListNode* head) {
+    if (!head) return head;
+    ListNode *odd = head, *even = head->next;
+    ListNode* even_head = even;
+    while (even && even->next) {
+        odd->next = even->next; odd = odd->next;
+        even->next = odd->next; even = even->next;
+    }
+    odd->next = even_head;
+    return head;
+}
+```
+
+```javascript
+function oddEvenList(head) {
+    if (head === null) return head;
+    let odd = head, even = head.next;
+    const even_head = even;
+    while (even !== null && even.next !== null) {
+        odd.next = even.next; odd = odd.next;
+        even.next = odd.next; even = even.next;
+    }
+    odd.next = even_head;
+    return head;
+}
+```
+
 ## Reverse Linked List (LeetCode 206)
 
 Page: https://www.leet-visual.app/p/reverse-linked-list
@@ -1229,6 +2059,30 @@ def reverseList(head):
         cur.next = prev
         prev, cur = cur, nxt
     return prev
+```
+
+```cpp
+ListNode* reverseList(ListNode* head) {
+    ListNode *prev = nullptr, *cur = head;
+    while (cur) {
+        ListNode* nxt = cur->next;
+        cur->next = prev;
+        prev = cur; cur = nxt;
+    }
+    return prev;
+}
+```
+
+```javascript
+function reverseList(head) {
+    let prev = null, cur = head;
+    while (cur !== null) {
+        const nxt = cur.next;
+        cur.next = prev;
+        prev = cur; cur = nxt;
+    }
+    return prev;
+}
 ```
 
 ## Maximum Twin Sum of a Linked List (LeetCode 2130)
@@ -1281,6 +2135,46 @@ def pairSum(head):
     return best
 ```
 
+```cpp
+int pairSum(ListNode* head) {
+    ListNode *slow = head, *fast = head;
+    while (fast && fast->next) {
+        slow = slow->next; fast = fast->next->next;
+    }
+    ListNode* prev = nullptr;
+    while (slow) {
+        ListNode* nxt = slow->next; slow->next = prev;
+        prev = slow; slow = nxt;
+    }
+    int best = 0;
+    while (prev) {
+        best = max(best, head->val + prev->val);
+        head = head->next; prev = prev->next;
+    }
+    return best;
+}
+```
+
+```javascript
+function pairSum(head) {
+    let slow = head, fast = head;
+    while (fast !== null && fast.next !== null) {
+        slow = slow.next; fast = fast.next.next;
+    }
+    let prev = null;
+    while (slow !== null) {
+        const nxt = slow.next; slow.next = prev;
+        prev = slow; slow = nxt;
+    }
+    let best = 0;
+    while (prev !== null) {
+        best = Math.max(best, head.val + prev.val);
+        head = head.next; prev = prev.next;
+    }
+    return best;
+}
+```
+
 ## Maximum Depth of Binary Tree (LeetCode 104)
 
 Page: https://www.leet-visual.app/p/maximum-depth-of-binary-tree
@@ -1311,6 +2205,24 @@ def maxDepth(root):
     l = maxDepth(root.left)
     r = maxDepth(root.right)
     return 1 + max(l, r)
+```
+
+```cpp
+int maxDepth(TreeNode* root) {
+    if (!root) return 0;
+    int l = maxDepth(root->left);
+    int r = maxDepth(root->right);
+    return 1 + max(l, r);
+}
+```
+
+```javascript
+function maxDepth(root) {
+    if (root === null) return 0;
+    const l = maxDepth(root.left);
+    const r = maxDepth(root.right);
+    return 1 + Math.max(l, r);
+}
 ```
 
 ## Leaf-Similar Trees (LeetCode 872)
@@ -1357,6 +2269,38 @@ def leafSimilar(r1, r2):
     return leaves(r1, []) == leaves(r2, [])
 ```
 
+```cpp
+void leaves(TreeNode* node, vector<int>& out) {
+    if (!node) return;
+    if (!node->left && !node->right) {
+        out.push_back(node->val);
+    }
+    leaves(node->left, out);
+    leaves(node->right, out);
+}
+
+bool leafSimilar(TreeNode* r1, TreeNode* r2) {
+    vector<int> a, b;
+    leaves(r1, a); leaves(r2, b);
+    return a == b;
+}
+```
+
+```javascript
+function leafSimilar(r1, r2) {
+    function leaves(node, out) {
+        if (node === null) return out;
+        if (node.left === null && node.right === null) {
+            out.push(node.val);
+        }
+        leaves(node.left, out);
+        leaves(node.right, out);
+        return out;
+    }
+    return leaves(r1, []).join() === leaves(r2, []).join();
+}
+```
+
 ## Count Good Nodes in Binary Tree (LeetCode 1448)
 
 Page: https://www.leet-visual.app/p/count-good-nodes-in-binary-tree
@@ -1393,6 +2337,31 @@ def goodNodes(root):
         mx = max(mx, node.val)
         return good + dfs(node.left, mx) + dfs(node.right, mx)
     return dfs(root, -inf)
+```
+
+```cpp
+int dfs(TreeNode* node, int mx) {
+    if (!node) return 0;
+    int good = node->val >= mx ? 1 : 0;
+    mx = max(mx, node->val);
+    return good + dfs(node->left, mx) + dfs(node->right, mx);
+}
+
+int goodNodes(TreeNode* root) {
+    return dfs(root, INT_MIN);
+}
+```
+
+```javascript
+function goodNodes(root) {
+    function dfs(node, mx) {
+        if (node === null) return 0;
+        const good = node.val >= mx ? 1 : 0;
+        mx = Math.max(mx, node.val);
+        return good + dfs(node.left, mx) + dfs(node.right, mx);
+    }
+    return dfs(root, -Infinity);
+}
 ```
 
 ## Path Sum III (LeetCode 437)
@@ -1443,6 +2412,38 @@ def pathSum(root, target):
     return dfs(root, 0)
 ```
 
+```cpp
+int pathSum(TreeNode* root, int target) {
+    unordered_map<long long, int> seen; seen[0] = 1;
+    function<int(TreeNode*, long long)> dfs = [&](TreeNode* node, long long cur) {
+        if (!node) return 0;
+        cur += node->val;
+        int ans = seen[cur - target];
+        seen[cur]++;
+        ans += dfs(node->left, cur) + dfs(node->right, cur);
+        seen[cur]--;
+        return ans;
+    };
+    return dfs(root, 0);
+}
+```
+
+```javascript
+function pathSum(root, target) {
+    const seen = new Map([[0, 1]]);
+    function dfs(node, cur) {
+        if (node === null) return 0;
+        cur += node.val;
+        let ans = seen.get(cur - target) || 0;
+        seen.set(cur, (seen.get(cur) || 0) + 1);
+        ans += dfs(node.left, cur) + dfs(node.right, cur);
+        seen.set(cur, seen.get(cur) - 1);
+        return ans;
+    }
+    return dfs(root, 0);
+}
+```
+
 ## Longest ZigZag Path in a Binary Tree (LeetCode 1372)
 
 Page: https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree
@@ -1487,6 +2488,35 @@ def longestZigZag(root):
     return best
 ```
 
+```cpp
+int longestZigZag(TreeNode* root) {
+    int best = 0;
+    function<void(TreeNode*, int, int)> dfs;
+    dfs = [&](TreeNode* node, int left, int right) {
+        if (!node) return;
+        best = max({best, left, right});
+        dfs(node->left, right + 1, 0);
+        dfs(node->right, 0, left + 1);
+    };
+    dfs(root, 0, 0);
+    return best;
+}
+```
+
+```javascript
+function longestZigZag(root) {
+    let best = 0;
+    function dfs(node, left, right) {
+        if (node === null) return;
+        best = Math.max(best, left, right);
+        dfs(node.left, right + 1, 0);
+        dfs(node.right, 0, left + 1);
+    }
+    dfs(root, 0, 0);
+    return best;
+}
+```
+
 ## Lowest Common Ancestor of a Binary Tree (LeetCode 236)
 
 Page: https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree
@@ -1522,6 +2552,30 @@ def lowestCommonAncestor(root, p, q):
     r = lowestCommonAncestor(root.right, p, q)
     if l and r: return root
     return l or r
+```
+
+```cpp
+TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+    if (!root || root == p || root == q) {
+        return root;
+    }
+    TreeNode* l = lowestCommonAncestor(root->left, p, q);
+    TreeNode* r = lowestCommonAncestor(root->right, p, q);
+    if (l && r) return root;
+    return l ? l : r;
+}
+```
+
+```javascript
+function lowestCommonAncestor(root, p, q) {
+    if (root === null || root === p || root === q) {
+        return root;
+    }
+    const l = lowestCommonAncestor(root.left, p, q);
+    const r = lowestCommonAncestor(root.right, p, q);
+    if (l !== null && r !== null) return root;
+    return l !== null ? l : r;
+}
 ```
 
 ## Binary Tree Right Side View (LeetCode 199)
@@ -1566,6 +2620,38 @@ def rightSideView(root):
             if node.left: q.append(node.left)
             if node.right: q.append(node.right)
     return ans
+```
+
+```cpp
+vector<int> rightSideView(TreeNode* root) {
+    vector<int> ans;
+    queue<TreeNode*> q;
+    if (root) q.push(root);
+    while (!q.empty()) {
+        ans.push_back(q.back()->val);
+        for (int n = q.size(); n > 0; n--) {
+            TreeNode* node = q.front(); q.pop();
+            if (node->left) q.push(node->left);
+            if (node->right) q.push(node->right);
+        }
+    }
+    return ans;
+}
+```
+
+```javascript
+function rightSideView(root) {
+    const ans = [], q = root ? [root] : [];
+    while (q.length > 0) {
+        ans.push(q[q.length - 1].val);
+        for (let n = q.length; n > 0; n--) {
+            const node = q.shift();
+            if (node.left) q.push(node.left);
+            if (node.right) q.push(node.right);
+        }
+    }
+    return ans;
+}
 ```
 
 ## Maximum Level Sum of a Binary Tree (LeetCode 1161)
@@ -1616,6 +2702,42 @@ def maxLevelSum(root):
     return ans
 ```
 
+```cpp
+int maxLevelSum(TreeNode* root) {
+    int best = INT_MIN, ans = 0, level = 0;
+    queue<TreeNode*> q; q.push(root);
+    while (!q.empty()) {
+        level++;
+        int s = 0;
+        for (int n = q.size(); n > 0; n--) {
+            TreeNode* node = q.front(); q.pop(); s += node->val;
+            if (node->left) q.push(node->left);
+            if (node->right) q.push(node->right);
+        }
+        if (s > best) { best = s; ans = level; }
+    }
+    return ans;
+}
+```
+
+```javascript
+function maxLevelSum(root) {
+    let best = -Infinity, ans = 0, level = 0;
+    const q = [root];
+    while (q.length > 0) {
+        level++;
+        let s = 0;
+        for (let n = q.length; n > 0; n--) {
+            const node = q.shift(); s += node.val;
+            if (node.left) q.push(node.left);
+            if (node.right) q.push(node.right);
+        }
+        if (s > best) { best = s; ans = level; }
+    }
+    return ans;
+}
+```
+
 ## Search in a Binary Search Tree (LeetCode 700)
 
 Page: https://www.leet-visual.app/p/search-in-a-binary-search-tree
@@ -1645,6 +2767,24 @@ def searchBST(root, val):
     while root and root.val != val:
         root = root.left if val < root.val else root.right
     return root
+```
+
+```cpp
+TreeNode* searchBST(TreeNode* root, int val) {
+    while (root && root->val != val) {
+        root = val < root->val ? root->left : root->right;
+    }
+    return root;
+}
+```
+
+```javascript
+function searchBST(root, val) {
+    while (root && root.val !== val) {
+        root = val < root.val ? root.left : root.right;
+    }
+    return root;
+}
 ```
 
 ## Delete Node in a BST (LeetCode 450)
@@ -1694,6 +2834,40 @@ def deleteNode(root, key):
     return root
 ```
 
+```cpp
+TreeNode* deleteNode(TreeNode* root, int key) {
+    if (!root) return nullptr;
+    if (key < root->val) root->left = deleteNode(root->left, key);
+    else if (key > root->val) root->right = deleteNode(root->right, key);
+    else {
+        if (!root->left) return root->right;
+        if (!root->right) return root->left;
+        TreeNode* succ = root->right;
+        while (succ->left) succ = succ->left;
+        root->val = succ->val;
+        root->right = deleteNode(root->right, succ->val);
+    }
+    return root;
+}
+```
+
+```javascript
+function deleteNode(root, key) {
+    if (!root) return null;
+    if (key < root.val) root.left = deleteNode(root.left, key);
+    else if (key > root.val) root.right = deleteNode(root.right, key);
+    else {
+        if (!root.left) return root.right;
+        if (!root.right) return root.left;
+        let succ = root.right;
+        while (succ.left) succ = succ.left;
+        root.val = succ.val;
+        root.right = deleteNode(root.right, succ.val);
+    }
+    return root;
+}
+```
+
 ## Keys and Rooms (LeetCode 841)
 
 Page: https://www.leet-visual.app/p/keys-and-rooms
@@ -1738,6 +2912,40 @@ def canVisitAllRooms(rooms):
                 seen.add(key)
                 stack.append(key)
     return len(seen) == len(rooms)
+```
+
+```cpp
+bool canVisitAllRooms(vector<vector<int>>& rooms) {
+    unordered_set<int> seen = {0};
+    vector<int> stack = {0};
+    while (!stack.empty()) {
+        int room = stack.back(); stack.pop_back();
+        for (int key : rooms[room]) {
+            if (!seen.count(key)) {
+                seen.insert(key);
+                stack.push_back(key);
+            }
+        }
+    }
+    return seen.size() == rooms.size();
+}
+```
+
+```javascript
+function canVisitAllRooms(rooms) {
+    const seen = new Set([0]);
+    const stack = [0];
+    while (stack.length > 0) {
+        const room = stack.pop();
+        for (const key of rooms[room]) {
+            if (!seen.has(key)) {
+                seen.add(key);
+                stack.push(key);
+            }
+        }
+    }
+    return seen.size === rooms.length;
+}
 ```
 
 ## Number of Provinces (LeetCode 547)
@@ -1792,6 +3000,48 @@ def findCircleNum(M):
     return count
 ```
 
+```cpp
+int findCircleNum(vector<vector<int>>& M) {
+    int n = M.size(), count = 0; unordered_set<int> seen;
+    function<void(int)> dfs = [&](int i) {
+        seen.insert(i);
+        for (int j = 0; j < n; j++) {
+            if (M[i][j] && !seen.count(j)) {
+                dfs(j);
+            }
+        }
+    };
+    for (int i = 0; i < n; i++) {
+        if (!seen.count(i)) {
+            count++;
+            dfs(i);
+        }
+    }
+    return count;
+}
+```
+
+```javascript
+function findCircleNum(M) {
+    const n = M.length, seen = new Set(); let count = 0;
+    function dfs(i) {
+        seen.add(i);
+        for (let j = 0; j < n; j++) {
+            if (M[i][j] === 1 && !seen.has(j)) {
+                dfs(j);
+            }
+        }
+    }
+    for (let i = 0; i < n; i++) {
+        if (!seen.has(i)) {
+            count++;
+            dfs(i);
+        }
+    }
+    return count;
+}
+```
+
 ## Reorder Routes to Make All Paths Lead to the City Zero (LeetCode 1466)
 
 Page: https://www.leet-visual.app/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero
@@ -1842,6 +3092,47 @@ def minReorder(n, connections):
                 cost += away + dfs(v, u)
         return cost
     return dfs(0, -1)
+```
+
+```cpp
+int minReorder(int n, vector<vector<int>>& connections) {
+    vector<vector<pair<int, int>>> g(n);
+    for (auto& e : connections) {
+        int a = e[0], b = e[1];
+        g[a].push_back({b, 1});
+        g[b].push_back({a, 0});
+    }
+    function<int(int, int)> dfs = [&](int u, int parent) {
+        int cost = 0;
+        for (auto [v, away] : g[u]) {
+            if (v != parent) {
+                cost += away + dfs(v, u);
+            }
+        }
+        return cost;
+    };
+    return dfs(0, -1);
+}
+```
+
+```javascript
+function minReorder(n, connections) {
+    const g = Array.from({ length: n }, () => []);
+    for (const [a, b] of connections) {
+        g[a].push([b, 1]);
+        g[b].push([a, 0]);
+    }
+    function dfs(u, parent) {
+        let cost = 0;
+        for (const [v, away] of g[u]) {
+            if (v !== parent) {
+                cost += away + dfs(v, u);
+            }
+        }
+        return cost;
+    }
+    return dfs(0, -1);
+}
 ```
 
 ## Evaluate Division (LeetCode 399)
@@ -1910,6 +3201,61 @@ def calcEquation(equations, values, queries):
     return [dfs(a, b, set()) for a, b in queries]
 ```
 
+```cpp
+vector<double> calcEquation(vector<vector<string>>& equations, vector<double>& values,
+                            vector<vector<string>>& queries) {
+    unordered_map<string, unordered_map<string, double>> g;
+    for (int i = 0; i < values.size(); i++) {
+        string a = equations[i][0], b = equations[i][1]; double v = values[i];
+        g[a][b] = v; g[b][a] = 1 / v;
+    }
+    function<double(string, string, unordered_set<string>&)> dfs;
+    dfs = [&](string u, string target, unordered_set<string>& seen) -> double {
+        if (!g.count(u)) return -1;
+        if (u == target) return 1;
+        seen.insert(u);
+        for (auto& [v, w] : g[u]) {
+            if (!seen.count(v)) {
+                double r = dfs(v, target, seen);
+                if (r != -1) return w * r;
+            }
+        }
+        return -1;
+    };
+    vector<double> ans;
+    for (auto& q : queries) {
+        unordered_set<string> seen;
+        ans.push_back(dfs(q[0], q[1], seen));
+    }
+    return ans;
+}
+```
+
+```javascript
+function calcEquation(equations, values, queries) {
+    const g = new Map();
+    for (let i = 0; i < values.length; i++) {
+        const [a, b] = equations[i], v = values[i];
+        if (!g.has(a)) g.set(a, new Map());
+        if (!g.has(b)) g.set(b, new Map());
+        g.get(a).set(b, v); g.get(b).set(a, 1 / v);
+    }
+    function dfs(u, target, seen) {
+        if (!g.has(u)) return -1;
+        if (u === target) return 1;
+        seen.add(u);
+        for (const [v, w] of g.get(u)) {
+            if (!seen.has(v)) {
+                const r = dfs(v, target, seen);
+                if (r !== -1) return w * r;
+            }
+        }
+        return -1;
+    }
+    return queries.map(([a, b]) => dfs(a, b, new Set()));
+}
+```
+
 ## Nearest Exit from Entrance in Maze (LeetCode 1926)
 
 Page: https://www.leet-visual.app/p/nearest-exit-from-entrance-in-maze
@@ -1964,6 +3310,52 @@ def nearestExit(maze, entrance):
                 maze[nr][nc] = "+"
                 q.append((nr, nc, d + 1))
     return -1
+```
+
+```cpp
+int nearestExit(vector<vector<char>>& maze, vector<int>& entrance) {
+    int R = maze.size(), C = maze[0].size();
+    queue<array<int, 3>> q;
+    q.push({entrance[0], entrance[1], 0});
+    maze[entrance[0]][entrance[1]] = '+';
+    vector<pair<int, int>> dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!q.empty()) {
+        auto [r, c, d] = q.front(); q.pop();
+        for (auto [dr, dc] : dirs) {
+            int nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < R && nc >= 0 && nc < C && maze[nr][nc] == '.') {
+                if (nr == 0 || nr == R - 1 || nc == 0 || nc == C - 1) {
+                    return d + 1;
+                }
+                maze[nr][nc] = '+';
+                q.push({nr, nc, d + 1});
+            }
+        }
+    }
+    return -1;
+}
+```
+
+```javascript
+function nearestExit(maze, entrance) {
+    const R = maze.length, C = maze[0].length;
+    const q = [[...entrance, 0]];
+    maze[entrance[0]][entrance[1]] = "+";
+    while (q.length > 0) {
+        const [r, c, d] = q.shift();
+        for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < R && nc >= 0 && nc < C && maze[nr][nc] === ".") {
+                if (nr === 0 || nr === R - 1 || nc === 0 || nc === C - 1) {
+                    return d + 1;
+                }
+                maze[nr][nc] = "+";
+                q.push([nr, nc, d + 1]);
+            }
+        }
+    }
+    return -1;
+}
 ```
 
 ## Rotting Oranges (LeetCode 994)
@@ -2028,6 +3420,64 @@ def orangesRotting(grid):
     return minutes if fresh == 0 else -1
 ```
 
+```cpp
+int orangesRotting(vector<vector<int>>& grid) {
+    int R = grid.size(), C = grid[0].size();
+    queue<pair<int, int>> q;
+    int fresh = 0;
+    for (int r = 0; r < R; r++) {
+        for (int c = 0; c < C; c++) {
+            if (grid[r][c] == 2) q.push({r, c});
+            else if (grid[r][c] == 1) fresh++;
+        }
+    }
+    int minutes = 0;
+    vector<pair<int, int>> dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!q.empty() && fresh > 0) {
+        minutes++;
+        for (int n = q.size(); n > 0; n--) {
+            auto [r, c] = q.front(); q.pop();
+            for (auto [dr, dc] : dirs) {
+                int nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] == 1) {
+                    grid[nr][nc] = 2; fresh--;
+                    q.push({nr, nc});
+                }
+            }
+        }
+    }
+    return fresh == 0 ? minutes : -1;
+}
+```
+
+```javascript
+function orangesRotting(grid) {
+    const R = grid.length, C = grid[0].length;
+    const q = [];
+    let fresh = 0;
+    for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+            if (grid[r][c] === 2) q.push([r, c]);
+            else if (grid[r][c] === 1) fresh++;
+        }
+    }
+    let minutes = 0;
+    while (q.length > 0 && fresh > 0) {
+        minutes++;
+        for (let n = q.length; n > 0; n--) {
+            const [r, c] = q.shift();
+            for (const [nr, nc] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) {
+                if (nr >= 0 && nr < R && nc >= 0 && nc < C && grid[nr][nc] === 1) {
+                    grid[nr][nc] = 2; fresh--;
+                    q.push([nr, nc]);
+                }
+            }
+        }
+    }
+    return fresh === 0 ? minutes : -1;
+}
+```
+
 ## Kth Largest Element in an Array (LeetCode 215)
 
 Page: https://www.leet-visual.app/p/kth-largest-element-in-an-array
@@ -2065,6 +3515,32 @@ def findKthLargest(nums, k):
         if len(heap) > k:
             heappop(heap)
     return heap[0]
+```
+
+```cpp
+int findKthLargest(vector<int>& nums, int k) {
+    priority_queue<int, vector<int>, greater<int>> heap;
+    for (int x : nums) {
+        heap.push(x);
+        if (heap.size() > k) {
+            heap.pop();
+        }
+    }
+    return heap.top();
+}
+```
+
+```javascript
+function findKthLargest(nums, k) {
+    const heap = new MinPriorityQueue();
+    for (const x of nums) {
+        heap.enqueue(x);
+        if (heap.size() > k) {
+            heap.dequeue();
+        }
+    }
+    return heap.front();
+}
 ```
 
 ## Smallest Number in Infinite Set (LeetCode 2336)
@@ -2121,6 +3597,54 @@ class SmallestInfiniteSet:
             heappush(self.heap, num); self.added.add(num)
 ```
 
+```cpp
+class SmallestInfiniteSet {
+public:
+    int next = 1;
+    priority_queue<int, vector<int>, greater<int>> heap;
+    unordered_set<int> added;
+
+    int popSmallest() {
+        if (!heap.empty()) {
+            int x = heap.top(); heap.pop(); added.erase(x);
+            return x;
+        }
+        next++;
+        return next - 1;
+    }
+
+    void addBack(int num) {
+        if (num < next && !added.count(num)) {
+            heap.push(num); added.insert(num);
+        }
+    }
+};
+```
+
+```javascript
+class SmallestInfiniteSet {
+    constructor() {
+        this.next = 1;
+        this.heap = new MinPriorityQueue(); this.added = new Set();
+    }
+
+    popSmallest() {
+        if (!this.heap.isEmpty()) {
+            const x = this.heap.dequeue(); this.added.delete(x);
+            return x;
+        }
+        this.next++;
+        return this.next - 1;
+    }
+
+    addBack(num) {
+        if (num < this.next && !this.added.has(num)) {
+            this.heap.enqueue(num); this.added.add(num);
+        }
+    }
+}
+```
+
 ## Maximum Subsequence Score (LeetCode 2542)
 
 Page: https://www.leet-visual.app/p/maximum-subsequence-score
@@ -2168,6 +3692,44 @@ def maxScore(nums1, nums2, k):
         if len(heap) == k:
             best = max(best, total * mn)
     return best
+```
+
+```cpp
+long long maxScore(vector<int>& nums1, vector<int>& nums2, int k) {
+    int n = nums1.size();
+    vector<pair<int, int>> pairs;
+    for (int i = 0; i < n; i++) pairs.push_back({nums2[i], nums1[i]});
+    sort(pairs.rbegin(), pairs.rend());
+    priority_queue<int, vector<int>, greater<int>> heap;
+    long long total = 0, best = 0;
+    for (auto [mn, x] : pairs) {
+        heap.push(x); total += x;
+        if (heap.size() > k) {
+            total -= heap.top(); heap.pop();
+        }
+        if (heap.size() == k) {
+            best = max(best, total * mn);
+        }
+    }
+    return best;
+}
+```
+
+```javascript
+function maxScore(nums1, nums2, k) {
+    const pairs = nums1.map((x, i) => [nums2[i], x]).sort((p, q) => q[0] - p[0]);
+    const heap = new MinPriorityQueue(); let total = 0, best = 0;
+    for (const [mn, x] of pairs) {
+        heap.enqueue(x); total += x;
+        if (heap.size() > k) {
+            total -= heap.dequeue();
+        }
+        if (heap.size() === k) {
+            best = Math.max(best, total * mn);
+        }
+    }
+    return best;
+}
 ```
 
 ## Total Cost to Hire K Workers (LeetCode 2462)
@@ -2224,6 +3786,48 @@ def totalCost(costs, k, c):
     return total
 ```
 
+```cpp
+long long totalCost(vector<int>& costs, int k, int c) {
+    int l = 0, r = costs.size() - 1;
+    priority_queue<int, vector<int>, greater<int>> left, right;
+    long long total = 0;
+    for (int round = 0; round < k; round++) {
+        while (left.size() < c && l <= r) {
+            left.push(costs[l]); l++;
+        }
+        while (right.size() < c && l <= r) {
+            right.push(costs[r]); r--;
+        }
+        int a = left.empty() ? INT_MAX : left.top();
+        int b = right.empty() ? INT_MAX : right.top();
+        if (a <= b) { total += left.top(); left.pop(); }
+        else { total += right.top(); right.pop(); }
+    }
+    return total;
+}
+```
+
+```javascript
+function totalCost(costs, k, c) {
+    let l = 0, r = costs.length - 1;
+    const left = new MinPriorityQueue(), right = new MinPriorityQueue();
+    let total = 0;
+    for (let round = 0; round < k; round++) {
+        while (left.size() < c && l <= r) {
+            left.enqueue(costs[l]); l++;
+        }
+        while (right.size() < c && l <= r) {
+            right.enqueue(costs[r]); r--;
+        }
+        const a = left.isEmpty() ? Infinity : left.front();
+        const b = right.isEmpty() ? Infinity : right.front();
+        if (a <= b) total += left.dequeue();
+        else total += right.dequeue();
+    }
+    return total;
+}
+```
+
 ## Guess Number Higher or Lower (LeetCode 374)
 
 Page: https://www.leet-visual.app/p/guess-number-higher-or-lower
@@ -2262,6 +3866,34 @@ def guessNumber(n):
         if g == 0: return mid
         if g < 0: hi = mid - 1
         else: lo = mid + 1
+```
+
+```cpp
+int guessNumber(int n) {
+    int lo = 1, hi = n;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int g = guess(mid);
+        if (g == 0) return mid;
+        if (g < 0) hi = mid - 1;
+        else lo = mid + 1;
+    }
+    return -1;
+}
+```
+
+```javascript
+function guessNumber(n) {
+    let lo = 1, hi = n;
+    while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        const g = guess(mid);
+        if (g === 0) return mid;
+        if (g < 0) hi = mid - 1;
+        else lo = mid + 1;
+    }
+    return -1;
+}
 ```
 
 ## Successful Pairs of Spells and Potions (LeetCode 2300)
@@ -2309,6 +3941,38 @@ def successfulPairs(spells, potions, success):
     return ans
 ```
 
+```cpp
+vector<int> successfulPairs(vector<int>& spells, vector<int>& potions,
+                            long long success) {
+    sort(potions.begin(), potions.end());
+    vector<int> ans;
+    for (int s : spells) {
+        long long need = (success + s - 1) / s;
+        int i = lower_bound(potions.begin(), potions.end(), need) - potions.begin();
+        ans.push_back(potions.size() - i);
+    }
+    return ans;
+}
+```
+
+```javascript
+function successfulPairs(spells, potions, success) {
+    potions.sort((a, b) => a - b);
+    const ans = [];
+    for (const s of spells) {
+        const need = Math.ceil(success / s);
+        let i = 0, hi = potions.length;
+        while (i < hi) {
+            const mid = Math.floor((i + hi) / 2);
+            if (potions[mid] >= need) hi = mid;
+            else i = mid + 1;
+        }
+        ans.push(potions.length - i);
+    }
+    return ans;
+}
+```
+
 ## Find Peak Element (LeetCode 162)
 
 Page: https://www.leet-visual.app/p/find-peak-element
@@ -2345,6 +4009,30 @@ def findPeakElement(nums):
         if nums[mid] < nums[mid + 1]: lo = mid + 1
         else: hi = mid
     return lo
+```
+
+```cpp
+int findPeakElement(vector<int>& nums) {
+    int lo = 0, hi = nums.size() - 1;
+    while (lo < hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] < nums[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+```
+
+```javascript
+function findPeakElement(nums) {
+    let lo = 0, hi = nums.length - 1;
+    while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (nums[mid] < nums[mid + 1]) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
 ```
 
 ## Koko Eating Bananas (LeetCode 875)
@@ -2387,6 +4075,34 @@ def minEatingSpeed(piles, h):
         if hours <= h: hi = k
         else: lo = k + 1
     return lo
+```
+
+```cpp
+int minEatingSpeed(vector<int>& piles, int h) {
+    int lo = 1, hi = *max_element(piles.begin(), piles.end());
+    while (lo < hi) {
+        int k = (lo + hi) / 2;
+        long long hours = 0;
+        for (int p : piles) hours += (p + k - 1) / k;
+        if (hours <= h) hi = k;
+        else lo = k + 1;
+    }
+    return lo;
+}
+```
+
+```javascript
+function minEatingSpeed(piles, h) {
+    let lo = 1, hi = Math.max(...piles);
+    while (lo < hi) {
+        const k = Math.floor((lo + hi) / 2);
+        let hours = 0;
+        for (const p of piles) hours += Math.ceil(p / k);
+        if (hours <= h) hi = k;
+        else lo = k + 1;
+    }
+    return lo;
+}
 ```
 
 ## Letter Combinations of a Phone Number (LeetCode 17)
@@ -2442,6 +4158,44 @@ def letterCombinations(digits):
     return ans
 ```
 
+```cpp
+vector<string> letterCombinations(string digits) {
+    if (digits.empty()) return {};
+    vector<string> keys =
+        {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+    vector<string> ans;
+    function<void(int, string)> bt = [&](int i, string path) {
+        if (i == digits.size()) {
+            ans.push_back(path); return;
+        }
+        for (char ch : keys[digits[i] - '0']) {
+            bt(i + 1, path + ch);
+        }
+    };
+    bt(0, "");
+    return ans;
+}
+```
+
+```javascript
+function letterCombinations(digits) {
+    if (digits.length === 0) return [];
+    const keys = {"2": "abc", "3": "def", "4": "ghi", "5": "jkl",
+                  "6": "mno", "7": "pqrs", "8": "tuv", "9": "wxyz"};
+    const ans = [];
+    function bt(i, path) {
+        if (i === digits.length) {
+            ans.push(path); return;
+        }
+        for (const ch of keys[digits[i]]) {
+            bt(i + 1, path + ch);
+        }
+    }
+    bt(0, "");
+    return ans;
+}
+```
+
 ## Combination Sum III (LeetCode 216)
 
 Page: https://www.leet-visual.app/p/combination-sum-iii
@@ -2495,6 +4249,48 @@ def combinationSum3(k, n):
     return ans
 ```
 
+```cpp
+vector<vector<int>> combinationSum3(int k, int n) {
+    vector<vector<int>> ans;
+    function<void(int, vector<int>&, int)> bt =
+        [&](int start, vector<int>& path, int remain) {
+        if (path.size() == k) {
+            if (remain == 0) ans.push_back(path);
+            return;
+        }
+        for (int x = start; x < 10; x++) {
+            if (x > remain) break;
+            path.push_back(x);
+            bt(x + 1, path, remain - x);
+            path.pop_back();
+        }
+    };
+    vector<int> path;
+    bt(1, path, n);
+    return ans;
+}
+```
+
+```javascript
+function combinationSum3(k, n) {
+    const ans = [];
+    function bt(start, path, remain) {
+        if (path.length === k) {
+            if (remain === 0) ans.push([...path]);
+            return;
+        }
+        for (let x = start; x < 10; x++) {
+            if (x > remain) break;
+            path.push(x);
+            bt(x + 1, path, remain - x);
+            path.pop();
+        }
+    }
+    bt(1, [], n);
+    return ans;
+}
+```
+
 ## N-th Tribonacci Number (LeetCode 1137)
 
 Page: https://www.leet-visual.app/p/n-th-tribonacci-number
@@ -2527,6 +4323,27 @@ def tribonacci(n):
     for _ in range(n):
         a, b, c = b, c, a + b + c
     return a
+```
+
+```cpp
+int tribonacci(int n) {
+    int a = 0, b = 1, c = 1;
+    for (int i = 0; i < n; i++) {
+        int next = a + b + c;
+        a = b; b = c; c = next;
+    }
+    return a;
+}
+```
+
+```javascript
+function tribonacci(n) {
+    let a = 0, b = 1, c = 1;
+    for (let i = 0; i < n; i++) {
+        [a, b, c] = [b, c, a + b + c];
+    }
+    return a;
+}
 ```
 
 ## Min Cost Climbing Stairs (LeetCode 746)
@@ -2564,6 +4381,28 @@ def minCostClimbingStairs(cost):
     return dp[n]
 ```
 
+```cpp
+int minCostClimbingStairs(vector<int>& cost) {
+    int n = cost.size();
+    vector<int> dp(n + 1, 0);
+    for (int i = 2; i <= n; i++) {
+        dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}
+```
+
+```javascript
+function minCostClimbingStairs(cost) {
+    const n = cost.length;
+    const dp = new Array(n + 1).fill(0);
+    for (let i = 2; i <= n; i++) {
+        dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}
+```
+
 ## House Robber (LeetCode 198)
 
 Page: https://www.leet-visual.app/p/house-robber
@@ -2596,6 +4435,27 @@ def rob(nums):
     for x in nums:
         prev, cur = cur, max(cur, prev + x)
     return cur
+```
+
+```cpp
+int rob(vector<int>& nums) {
+    int prev = 0, cur = 0;
+    for (int x : nums) {
+        int next = max(cur, prev + x);
+        prev = cur; cur = next;
+    }
+    return cur;
+}
+```
+
+```javascript
+function rob(nums) {
+    let prev = 0, cur = 0;
+    for (const x of nums) {
+        [prev, cur] = [cur, Math.max(cur, prev + x)];
+    }
+    return cur;
+}
 ```
 
 ## Domino and Tromino Tiling (LeetCode 790)
@@ -2634,6 +4494,29 @@ def numTilings(n):
     return dp[n]
 ```
 
+```cpp
+int numTilings(int n) {
+    const int MOD = 1e9 + 7;
+    vector<long long> dp = {1, 1, 2};
+    dp.resize(n + 3, 0);
+    for (int i = 3; i <= n; i++) {
+        dp[i] = (2 * dp[i - 1] + dp[i - 3]) % MOD;
+    }
+    return dp[n];
+}
+```
+
+```javascript
+function numTilings(n) {
+    const MOD = 1e9 + 7;
+    const dp = [1, 1, 2, ...new Array(n).fill(0)];
+    for (let i = 3; i <= n; i++) {
+        dp[i] = (2 * dp[i - 1] + dp[i - 3]) % MOD;
+    }
+    return dp[n];
+}
+```
+
 ## Unique Paths (LeetCode 62)
 
 Page: https://www.leet-visual.app/p/unique-paths
@@ -2669,6 +4552,30 @@ def uniquePaths(m, n):
         for c in range(1, n):
             dp[r][c] = dp[r-1][c] + dp[r][c-1]
     return dp[m-1][n-1]
+```
+
+```cpp
+int uniquePaths(int m, int n) {
+    vector<vector<int>> dp(m, vector<int>(n, 1));
+    for (int r = 1; r < m; r++) {
+        for (int c = 1; c < n; c++) {
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+        }
+    }
+    return dp[m - 1][n - 1];
+}
+```
+
+```javascript
+function uniquePaths(m, n) {
+    const dp = Array.from({ length: m }, () => new Array(n).fill(1));
+    for (let r = 1; r < m; r++) {
+        for (let c = 1; c < n; c++) {
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+        }
+    }
+    return dp[m - 1][n - 1];
+}
 ```
 
 ## Longest Common Subsequence (LeetCode 1143)
@@ -2715,6 +4622,39 @@ def longestCommonSubsequence(a, b):
     return dp[-1][-1]
 ```
 
+```cpp
+int longestCommonSubsequence(string a, string b) {
+    vector<vector<int>> dp(a.size() + 1, vector<int>(b.size() + 1, 0));
+    for (int i = 1; i <= a.size(); i++) {
+        for (int j = 1; j <= b.size(); j++) {
+            if (a[i - 1] == b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+    return dp[a.size()][b.size()];
+}
+```
+
+```javascript
+function longestCommonSubsequence(a, b) {
+    const dp = Array.from({ length: a.length + 1 },
+        () => new Array(b.length + 1).fill(0));
+    for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+            if (a[i - 1] === b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+    return dp[a.length][b.length];
+}
+```
+
 ## Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)
 
 Page: https://www.leet-visual.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee
@@ -2749,6 +4689,29 @@ def maxProfit(prices, fee):
         cash = max(cash, hold + p - fee)
         hold = max(hold, cash - p)
     return cash
+```
+
+```cpp
+int maxProfit(vector<int>& prices, int fee) {
+    int cash = 0, hold = -prices[0];
+    for (int i = 1; i < prices.size(); i++) {
+        int p = prices[i];
+        cash = max(cash, hold + p - fee);
+        hold = max(hold, cash - p);
+    }
+    return cash;
+}
+```
+
+```javascript
+function maxProfit(prices, fee) {
+    let cash = 0, hold = -prices[0];
+    for (const p of prices.slice(1)) {
+        cash = Math.max(cash, hold + p - fee);
+        hold = Math.max(hold, cash - p);
+    }
+    return cash;
+}
 ```
 
 ## Edit Distance (LeetCode 72)
@@ -2800,6 +4763,43 @@ def minDistance(a, b):
     return dp[-1][-1]
 ```
 
+```cpp
+int minDistance(string a, string b) {
+    vector<vector<int>> dp(a.size() + 1, vector<int>(b.size() + 1, 0));
+    for (int i = 0; i <= a.size(); i++) dp[i][0] = i;
+    for (int j = 0; j <= b.size(); j++) dp[0][j] = j;
+    for (int i = 1; i <= a.size(); i++) {
+        for (int j = 1; j <= b.size(); j++) {
+            if (a[i - 1] == b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]});
+            }
+        }
+    }
+    return dp[a.size()][b.size()];
+}
+```
+
+```javascript
+function minDistance(a, b) {
+    const dp = Array.from({ length: a.length + 1 },
+        () => new Array(b.length + 1).fill(0));
+    for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+    for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+            if (a[i - 1] === b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+            }
+        }
+    }
+    return dp[a.length][b.length];
+}
+```
+
 ## Counting Bits (LeetCode 338)
 
 Page: https://www.leet-visual.app/p/counting-bits
@@ -2833,6 +4833,26 @@ def countBits(n):
     return ans
 ```
 
+```cpp
+vector<int> countBits(int n) {
+    vector<int> ans(n + 1, 0);
+    for (int i = 1; i <= n; i++) {
+        ans[i] = ans[i >> 1] + (i & 1);
+    }
+    return ans;
+}
+```
+
+```javascript
+function countBits(n) {
+    const ans = new Array(n + 1).fill(0);
+    for (let i = 1; i <= n; i++) {
+        ans[i] = ans[i >> 1] + (i & 1);
+    }
+    return ans;
+}
+```
+
 ## Single Number (LeetCode 136)
 
 Page: https://www.leet-visual.app/p/single-number
@@ -2864,6 +4884,26 @@ def singleNumber(nums):
     for v in nums:
         x ^= v
     return x
+```
+
+```cpp
+int singleNumber(vector<int>& nums) {
+    int x = 0;
+    for (int v : nums) {
+        x ^= v;
+    }
+    return x;
+}
+```
+
+```javascript
+function singleNumber(nums) {
+    let x = 0;
+    for (const v of nums) {
+        x ^= v;
+    }
+    return x;
+}
 ```
 
 ## Minimum Flips to Make a OR b Equal to c (LeetCode 1318)
@@ -2903,6 +4943,32 @@ def minFlips(a, b, c):
         elif x + y == 0: flips += 1
         a >>= 1; b >>= 1; c >>= 1
     return flips
+```
+
+```cpp
+int minFlips(int a, int b, int c) {
+    int flips = 0;
+    while (a > 0 || b > 0 || c > 0) {
+        int x = a & 1, y = b & 1, z = c & 1;
+        if (z == 0) flips += x + y;
+        else if (x + y == 0) flips += 1;
+        a >>= 1; b >>= 1; c >>= 1;
+    }
+    return flips;
+}
+```
+
+```javascript
+function minFlips(a, b, c) {
+    let flips = 0;
+    while (a > 0 || b > 0 || c > 0) {
+        const x = a & 1, y = b & 1, z = c & 1;
+        if (z === 0) flips += x + y;
+        else if (x + y === 0) flips += 1;
+        a >>= 1; b >>= 1; c >>= 1;
+    }
+    return flips;
+}
 ```
 
 ## Implement Trie (Prefix Tree) (LeetCode 208)
@@ -2976,6 +5042,76 @@ class Trie:
         return self.walk(prefix) is not None
 ```
 
+```cpp
+class Trie {
+public:
+    unordered_map<char, Trie*> kids;
+    bool end = false;
+
+    void insert(string word) {
+        Trie* node = this;
+        for (char ch : word) {
+            if (!node->kids.count(ch)) node->kids[ch] = new Trie();
+            node = node->kids[ch];
+        }
+        node->end = true;
+    }
+
+    Trie* walk(string s) {
+        Trie* node = this;
+        for (char ch : s) {
+            if (!node->kids.count(ch)) return nullptr;
+            node = node->kids[ch];
+        }
+        return node;
+    }
+
+    bool search(string word) {
+        Trie* node = walk(word);
+        return node != nullptr && node->end;
+    }
+
+    bool startsWith(string prefix) {
+        return walk(prefix) != nullptr;
+    }
+};
+```
+
+```javascript
+class Trie {
+    constructor() {
+        this.kids = new Map(); this.end = false;
+    }
+
+    insert(word) {
+        let node = this;
+        for (const ch of word) {
+            if (!node.kids.has(ch)) node.kids.set(ch, new Trie());
+            node = node.kids.get(ch);
+        }
+        node.end = true;
+    }
+
+    walk(s) {
+        let node = this;
+        for (const ch of s) {
+            if (!node.kids.has(ch)) return null;
+            node = node.kids.get(ch);
+        }
+        return node;
+    }
+
+    search(word) {
+        const node = this.walk(word);
+        return node !== null && node.end;
+    }
+
+    startsWith(prefix) {
+        return this.walk(prefix) !== null;
+    }
+}
+```
+
 ## Search Suggestions System (LeetCode 1268)
 
 Page: https://www.leet-visual.app/p/search-suggestions-system
@@ -3025,6 +5161,45 @@ def suggestedProducts(products, word):
     return ans
 ```
 
+```cpp
+vector<vector<string>> suggestedProducts(vector<string>& products, string word) {
+    sort(products.begin(), products.end());
+    vector<vector<string>> ans;
+    int l = 0, r = products.size() - 1;
+    for (int i = 0; i < word.size(); i++) {
+        char ch = word[i];
+        while (l <= r && (products[l].size() <= i || products[l][i] != ch)) {
+            l++;
+        }
+        while (l <= r && (products[r].size() <= i || products[r][i] != ch)) {
+            r--;
+        }
+        vector<string> row;
+        for (int j = l; j < min(l + 3, r + 1); j++) row.push_back(products[j]);
+        ans.push_back(row);
+    }
+    return ans;
+}
+```
+
+```javascript
+function suggestedProducts(products, word) {
+    products.sort();
+    const ans = []; let l = 0, r = products.length - 1;
+    for (let i = 0; i < word.length; i++) {
+        const ch = word[i];
+        while (l <= r && (products[l].length <= i || products[l][i] !== ch)) {
+            l++;
+        }
+        while (l <= r && (products[r].length <= i || products[r][i] !== ch)) {
+            r--;
+        }
+        ans.push(products.slice(l, Math.min(l + 3, r + 1)));
+    }
+    return ans;
+}
+```
+
 ## Non-overlapping Intervals (LeetCode 435)
 
 Page: https://www.leet-visual.app/p/non-overlapping-intervals
@@ -3060,6 +5235,32 @@ def eraseOverlapIntervals(intervals):
         if s >= end: end = e
         else: removed += 1
     return removed
+```
+
+```cpp
+int eraseOverlapIntervals(vector<vector<int>>& intervals) {
+    sort(intervals.begin(), intervals.end(),
+        [](auto& x, auto& y) { return x[1] < y[1]; });
+    int end = INT_MIN, removed = 0;
+    for (auto& iv : intervals) {
+        int s = iv[0], e = iv[1];
+        if (s >= end) end = e;
+        else removed++;
+    }
+    return removed;
+}
+```
+
+```javascript
+function eraseOverlapIntervals(intervals) {
+    intervals.sort((x, y) => x[1] - y[1]);
+    let end = -Infinity, removed = 0;
+    for (const [s, e] of intervals) {
+        if (s >= end) end = e;
+        else removed++;
+    }
+    return removed;
+}
 ```
 
 ## Minimum Number of Arrows to Burst Balloons (LeetCode 452)
@@ -3100,6 +5301,36 @@ def findMinArrowShots(points):
             arrows += 1
             x = e
     return arrows
+```
+
+```cpp
+int findMinArrowShots(vector<vector<int>>& points) {
+    sort(points.begin(), points.end(),
+        [](auto& p, auto& q) { return p[1] < q[1]; });
+    int arrows = 0; long long x = LLONG_MIN;
+    for (auto& p : points) {
+        int s = p[0], e = p[1];
+        if (s > x) {
+            arrows++;
+            x = e;
+        }
+    }
+    return arrows;
+}
+```
+
+```javascript
+function findMinArrowShots(points) {
+    points.sort((p, q) => p[1] - q[1]);
+    let arrows = 0, x = -Infinity;
+    for (const [s, e] of points) {
+        if (s > x) {
+            arrows++;
+            x = e;
+        }
+    }
+    return arrows;
+}
 ```
 
 ## Daily Temperatures (LeetCode 739)
@@ -3144,6 +5375,38 @@ def dailyTemperatures(temps):
     return ans
 ```
 
+```cpp
+vector<int> dailyTemperatures(vector<int>& temps) {
+    vector<int> ans(temps.size(), 0);
+    vector<int> st;
+    for (int i = 0; i < temps.size(); i++) {
+        int t = temps[i];
+        while (!st.empty() && temps[st.back()] < t) {
+            int j = st.back(); st.pop_back();
+            ans[j] = i - j;
+        }
+        st.push_back(i);
+    }
+    return ans;
+}
+```
+
+```javascript
+function dailyTemperatures(temps) {
+    const ans = new Array(temps.length).fill(0);
+    const st = [];
+    for (let i = 0; i < temps.length; i++) {
+        const t = temps[i];
+        while (st.length > 0 && temps[st[st.length - 1]] < t) {
+            const j = st.pop();
+            ans[j] = i - j;
+        }
+        st.push(i);
+    }
+    return ans;
+}
+```
+
 ## Online Stock Span (LeetCode 901)
 
 Page: https://www.leet-visual.app/p/online-stock-span
@@ -3184,4 +5447,37 @@ class StockSpanner:
             span += self.st.pop()[1]
         self.st.append((price, span))
         return span
+```
+
+```cpp
+class StockSpanner {
+public:
+    vector<pair<int, int>> st;
+
+    int next(int price) {
+        int span = 1;
+        while (!st.empty() && st.back().first <= price) {
+            span += st.back().second; st.pop_back();
+        }
+        st.push_back({price, span});
+        return span;
+    }
+};
+```
+
+```javascript
+class StockSpanner {
+    constructor() {
+        this.st = [];
+    }
+
+    next(price) {
+        let span = 1;
+        while (this.st.length > 0 && this.st[this.st.length - 1][0] <= price) {
+            span += this.st.pop()[1];
+        }
+        this.st.push([price, span]);
+        return span;
+    }
+}
 ```

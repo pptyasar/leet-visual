@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Path Sum III (LeetCode 437) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…">
+  <meta name="description" content="Path Sum III, animated step by step in Java, Python, C++ and JavaScript. Count the downward paths whose values add up to the target. A path can start and…">
   <link rel="canonical" href="https://www.leet-visual.app/p/path-sum-iii">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Path Sum III (LeetCode 437) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…">
+  <meta property="og:description" content="Path Sum III, animated step by step in Java, Python, C++ and JavaScript. Count the downward paths whose values add up to the target. A path can start and…">
   <meta property="og:url" content="https://www.leet-visual.app/p/path-sum-iii">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Path Sum III (LeetCode 437)","description":"Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…","url":"https://www.leet-visual.app/p/path-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Path Sum III","item":"https://www.leet-visual.app/p/path-sum-iii"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Path Sum III (LeetCode 437)","description":"Path Sum III, animated step by step in Java, Python, C++ and JavaScript. Count the downward paths whose values add up to the target. A path can start and…","url":"https://www.leet-visual.app/p/path-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Path Sum III","item":"https://www.leet-visual.app/p/path-sum-iii"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -71,6 +71,34 @@ private int dfs(TreeNode node, long cur, int target) {
         seen[cur] -= 1
         return ans
     return dfs(root, 0)</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int pathSum(TreeNode* root, int target) {
+    unordered_map&lt;long long, int&gt; seen; seen[0] = 1;
+    function&lt;int(TreeNode*, long long)&gt; dfs = [&amp;](TreeNode* node, long long cur) {
+        if (!node) return 0;
+        cur += node-&gt;val;
+        int ans = seen[cur - target];
+        seen[cur]++;
+        ans += dfs(node-&gt;left, cur) + dfs(node-&gt;right, cur);
+        seen[cur]--;
+        return ans;
+    };
+    return dfs(root, 0);
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function pathSum(root, target) {
+    const seen = new Map([[0, 1]]);
+    function dfs(node, cur) {
+        if (node === null) return 0;
+        cur += node.val;
+        let ans = seen.get(cur - target) || 0;
+        seen.set(cur, (seen.get(cur) || 0) + 1);
+        ans += dfs(node.left, cur) + dfs(node.right, cur);
+        seen.set(cur, seen.get(cur) - 1);
+        return ans;
+    }
+    return dfs(root, 0);
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Sums along the current path.</strong> <code>seen</code> holds the running sums of the nodes above us. It starts with 0, meaning &quot;before the root&quot;.</li>
 <li><strong>Node 10.</strong> Running sum is 10. Look for 10 − 8 = 2 in <code>seen</code>. Not there.</li>

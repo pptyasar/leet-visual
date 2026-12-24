@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Reverse Linked List (LeetCode 206) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Reverse Linked List, animated step by step with Java and Python code. Reverse a singly linked list and return its new head.">
+  <meta name="description" content="Reverse Linked List, animated step by step in Java, Python, C++ and JavaScript. Reverse a singly linked list and return its new head.">
   <link rel="canonical" href="https://www.leet-visual.app/p/reverse-linked-list">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Reverse Linked List (LeetCode 206) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Reverse Linked List, animated step by step with Java and Python code. Reverse a singly linked list and return its new head.">
+  <meta property="og:description" content="Reverse Linked List, animated step by step in Java, Python, C++ and JavaScript. Reverse a singly linked list and return its new head.">
   <meta property="og:url" content="https://www.leet-visual.app/p/reverse-linked-list">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reverse Linked List (LeetCode 206)","description":"Reverse Linked List, animated step by step with Java and Python code. Reverse a singly linked list and return its new head.","url":"https://www.leet-visual.app/p/reverse-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Linked List","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Reverse Linked List","item":"https://www.leet-visual.app/p/reverse-linked-list"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reverse Linked List (LeetCode 206)","description":"Reverse Linked List, animated step by step in Java, Python, C++ and JavaScript. Reverse a singly linked list and return its new head.","url":"https://www.leet-visual.app/p/reverse-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Linked List","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Reverse Linked List","item":"https://www.leet-visual.app/p/reverse-linked-list"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -60,6 +60,26 @@
         cur.next = prev
         prev, cur = cur, nxt
     return prev</code></pre>
+<h2>C++ solution</h2>
+<pre><code>ListNode* reverseList(ListNode* head) {
+    ListNode *prev = nullptr, *cur = head;
+    while (cur) {
+        ListNode* nxt = cur-&gt;next;
+        cur-&gt;next = prev;
+        prev = cur; cur = nxt;
+    }
+    return prev;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function reverseList(head) {
+    let prev = null, cur = head;
+    while (cur !== null) {
+        const nxt = cur.next;
+        cur.next = prev;
+        prev = cur; cur = nxt;
+    }
+    return prev;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Nothing reversed yet.</strong> <code>prev</code> is empty. <code>cur</code> is the head.</li>
 <li><strong>Save the next node.</strong> Remember node 2 in <code>nxt</code> before touching the link.</li>

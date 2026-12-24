@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Minimum Number of Arrows to Burst Balloons (LeetCode 452) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Minimum Number of Arrows to Burst Balloons, animated step by step with Java and Python code. Balloons are spans along a wall. An arrow shot straight up at x…">
+  <meta name="description" content="Minimum Number of Arrows to Burst Balloons, animated step by step in Java, Python, C++ and JavaScript. Balloons are spans along a wall. An arrow shot…">
   <link rel="canonical" href="https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Minimum Number of Arrows to Burst Balloons (LeetCode 452) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Minimum Number of Arrows to Burst Balloons, animated step by step with Java and Python code. Balloons are spans along a wall. An arrow shot straight up at x…">
+  <meta property="og:description" content="Minimum Number of Arrows to Burst Balloons, animated step by step in Java, Python, C++ and JavaScript. Balloons are spans along a wall. An arrow shot…">
   <meta property="og:url" content="https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Number of Arrows to Burst Balloons (LeetCode 452)","description":"Minimum Number of Arrows to Burst Balloons, animated step by step with Java and Python code. Balloons are spans along a wall. An arrow shot straight up at x…","url":"https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Intervals","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Minimum Number of Arrows to Burst Balloons","item":"https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Number of Arrows to Burst Balloons (LeetCode 452)","description":"Minimum Number of Arrows to Burst Balloons, animated step by step in Java, Python, C++ and JavaScript. Balloons are spans along a wall. An arrow shot…","url":"https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Intervals","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Minimum Number of Arrows to Burst Balloons","item":"https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -63,6 +63,32 @@
             arrows += 1
             x = e
     return arrows</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int findMinArrowShots(vector&lt;vector&lt;int&gt;&gt;&amp; points) {
+    sort(points.begin(), points.end(),
+        [](auto&amp; p, auto&amp; q) { return p[1] &lt; q[1]; });
+    int arrows = 0; long long x = LLONG_MIN;
+    for (auto&amp; p : points) {
+        int s = p[0], e = p[1];
+        if (s &gt; x) {
+            arrows++;
+            x = e;
+        }
+    }
+    return arrows;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function findMinArrowShots(points) {
+    points.sort((p, q) =&gt; p[1] - q[1]);
+    let arrows = 0, x = -Infinity;
+    for (const [s, e] of points) {
+        if (s &gt; x) {
+            arrows++;
+            x = e;
+        }
+    }
+    return arrows;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Balloons on a wall.</strong> The numbers on a balloon are where it starts and ends.</li>
 <li><strong>Sort by right edge.</strong> Earliest right edge first.</li>

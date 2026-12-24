@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Total Cost to Hire K Workers (LeetCode 2462) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Total Cost to Hire K Workers, animated step by step with Java and Python code. Hire k workers one at a time. Each time, look at the first c and last c…">
+  <meta name="description" content="Total Cost to Hire K Workers, animated step by step in Java, Python, C++ and JavaScript. Hire k workers one at a time. Each time, look at the first c and…">
   <link rel="canonical" href="https://www.leet-visual.app/p/total-cost-to-hire-k-workers">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Total Cost to Hire K Workers (LeetCode 2462) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Total Cost to Hire K Workers, animated step by step with Java and Python code. Hire k workers one at a time. Each time, look at the first c and last c…">
+  <meta property="og:description" content="Total Cost to Hire K Workers, animated step by step in Java, Python, C++ and JavaScript. Hire k workers one at a time. Each time, look at the first c and…">
   <meta property="og:url" content="https://www.leet-visual.app/p/total-cost-to-hire-k-workers">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Total Cost to Hire K Workers (LeetCode 2462)","description":"Total Cost to Hire K Workers, animated step by step with Java and Python code. Hire k workers one at a time. Each time, look at the first c and last c…","url":"https://www.leet-visual.app/p/total-cost-to-hire-k-workers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Total Cost to Hire K Workers","item":"https://www.leet-visual.app/p/total-cost-to-hire-k-workers"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Total Cost to Hire K Workers (LeetCode 2462)","description":"Total Cost to Hire K Workers, animated step by step in Java, Python, C++ and JavaScript. Hire k workers one at a time. Each time, look at the first c and…","url":"https://www.leet-visual.app/p/total-cost-to-hire-k-workers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Total Cost to Hire K Workers","item":"https://www.leet-visual.app/p/total-cost-to-hire-k-workers"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -77,6 +77,44 @@
         if a &lt;= b: total += heappop(left)
         else: total += heappop(right)
     return total</code></pre>
+<h2>C++ solution</h2>
+<pre><code>long long totalCost(vector&lt;int&gt;&amp; costs, int k, int c) {
+    int l = 0, r = costs.size() - 1;
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; left, right;
+    long long total = 0;
+    for (int round = 0; round &lt; k; round++) {
+        while (left.size() &lt; c &amp;&amp; l &lt;= r) {
+            left.push(costs[l]); l++;
+        }
+        while (right.size() &lt; c &amp;&amp; l &lt;= r) {
+            right.push(costs[r]); r--;
+        }
+        int a = left.empty() ? INT_MAX : left.top();
+        int b = right.empty() ? INT_MAX : right.top();
+        if (a &lt;= b) { total += left.top(); left.pop(); }
+        else { total += right.top(); right.pop(); }
+    }
+    return total;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function totalCost(costs, k, c) {
+    let l = 0, r = costs.length - 1;
+    const left = new MinPriorityQueue(), right = new MinPriorityQueue();
+    let total = 0;
+    for (let round = 0; round &lt; k; round++) {
+        while (left.size() &lt; c &amp;&amp; l &lt;= r) {
+            left.enqueue(costs[l]); l++;
+        }
+        while (right.size() &lt; c &amp;&amp; l &lt;= r) {
+            right.enqueue(costs[r]); r--;
+        }
+        const a = left.isEmpty() ? Infinity : left.front();
+        const b = right.isEmpty() ? Infinity : right.front();
+        if (a &lt;= b) total += left.dequeue();
+        else total += right.dequeue();
+    }
+    return total;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>A line of candidates.</strong> Only the first 4 and the last 4 are considered at any time.</li>
 <li><strong>Round 1: fill.</strong> Top up both heaps from the unclaimed middle of the line.</li>

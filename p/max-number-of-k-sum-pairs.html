@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Max Number of K-Sum Pairs (LeetCode 1679) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Max Number of K-Sum Pairs, animated step by step with Java and Python code. In one move, remove two numbers that add up to k. How many moves can be made?">
+  <meta name="description" content="Max Number of K-Sum Pairs, animated step by step in Java, Python, C++ and JavaScript. In one move, remove two numbers that add up to k. How many moves can…">
   <link rel="canonical" href="https://www.leet-visual.app/p/max-number-of-k-sum-pairs">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Max Number of K-Sum Pairs (LeetCode 1679) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Max Number of K-Sum Pairs, animated step by step with Java and Python code. In one move, remove two numbers that add up to k. How many moves can be made?">
+  <meta property="og:description" content="Max Number of K-Sum Pairs, animated step by step in Java, Python, C++ and JavaScript. In one move, remove two numbers that add up to k. How many moves can…">
   <meta property="og:url" content="https://www.leet-visual.app/p/max-number-of-k-sum-pairs">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Max Number of K-Sum Pairs (LeetCode 1679)","description":"Max Number of K-Sum Pairs, animated step by step with Java and Python code. In one move, remove two numbers that add up to k. How many moves can be made?","url":"https://www.leet-visual.app/p/max-number-of-k-sum-pairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Two Pointers","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Max Number of K-Sum Pairs","item":"https://www.leet-visual.app/p/max-number-of-k-sum-pairs"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Max Number of K-Sum Pairs (LeetCode 1679)","description":"Max Number of K-Sum Pairs, animated step by step in Java, Python, C++ and JavaScript. In one move, remove two numbers that add up to k. How many moves can…","url":"https://www.leet-visual.app/p/max-number-of-k-sum-pairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Two Pointers","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Max Number of K-Sum Pairs","item":"https://www.leet-visual.app/p/max-number-of-k-sum-pairs"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -68,6 +68,34 @@
         elif s &lt; k: l += 1
         else: r -= 1
     return ops</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int maxOperations(vector&lt;int&gt;&amp; nums, int k) {
+    sort(nums.begin(), nums.end());
+    int l = 0, r = nums.size() - 1;
+    int ops = 0;
+    while (l &lt; r) {
+        int s = nums[l] + nums[r];
+        if (s == k) {
+            ops++; l++; r--;
+        } else if (s &lt; k) l++;
+        else r--;
+    }
+    return ops;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function maxOperations(nums, k) {
+    nums.sort((x, y) =&gt; x - y);
+    let l = 0, r = nums.length - 1;
+    let ops = 0;
+    while (l &lt; r) {
+        const s = nums[l] + nums[r];
+        if (s === k) {
+            ops++; l++; r--;
+        } else if (s &lt; k) l++;
+        else r--;
+    }
+    return ops;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Unsorted.</strong> We want pairs that add to 6.</li>
 <li><strong>Sort first.</strong> Sorted, with a pointer at the smallest and the largest.</li>

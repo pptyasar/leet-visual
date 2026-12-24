@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Product of Array Except Self (LeetCode 238) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Product of Array Except Self, animated step by step with Java and Python code. For each position, give the product of every other number in the array. No…">
+  <meta name="description" content="Product of Array Except Self, animated step by step in Java, Python, C++ and JavaScript. For each position, give the product of every other number in the…">
   <link rel="canonical" href="https://www.leet-visual.app/p/product-of-array-except-self">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Product of Array Except Self (LeetCode 238) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Product of Array Except Self, animated step by step with Java and Python code. For each position, give the product of every other number in the array. No…">
+  <meta property="og:description" content="Product of Array Except Self, animated step by step in Java, Python, C++ and JavaScript. For each position, give the product of every other number in the…">
   <meta property="og:url" content="https://www.leet-visual.app/p/product-of-array-except-self">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Product of Array Except Self (LeetCode 238)","description":"Product of Array Except Self, animated step by step with Java and Python code. For each position, give the product of every other number in the array. No…","url":"https://www.leet-visual.app/p/product-of-array-except-self","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Product of Array Except Self","item":"https://www.leet-visual.app/p/product-of-array-except-self"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Product of Array Except Self (LeetCode 238)","description":"Product of Array Except Self, animated step by step in Java, Python, C++ and JavaScript. For each position, give the product of every other number in the…","url":"https://www.leet-visual.app/p/product-of-array-except-self","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Product of Array Except Self","item":"https://www.leet-visual.app/p/product-of-array-except-self"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -69,6 +69,36 @@
         ans[i] *= suf
         suf *= nums[i]
     return ans</code></pre>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; productExceptSelf(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size(); vector&lt;int&gt; ans(n, 1);
+    int pre = 1;
+    for (int i = 0; i &lt; n; i++) {
+        ans[i] = pre;
+        pre *= nums[i];
+    }
+    int suf = 1;
+    for (int i = n - 1; i &gt;= 0; i--) {
+        ans[i] *= suf;
+        suf *= nums[i];
+    }
+    return ans;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function productExceptSelf(nums) {
+    const n = nums.length, ans = new Array(n).fill(1);
+    let pre = 1;
+    for (let i = 0; i &lt; n; i++) {
+        ans[i] = pre;
+        pre *= nums[i];
+    }
+    let suf = 1;
+    for (let i = n - 1; i &gt;= 0; i--) {
+        ans[i] *= suf;
+        suf *= nums[i];
+    }
+    return ans;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Start with ones.</strong> The answer array starts as all 1s.</li>
 <li><strong>Left sweep, i = 0.</strong> Everything left of index 0 multiplies to 1. Store it, then fold <code>nums[0]</code> into the running product.</li>

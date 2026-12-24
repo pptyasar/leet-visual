@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Dota2 Senate (LeetCode 649) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Dota2 Senate, animated step by step with Java and Python code. Senators vote in order, round after round. On their turn a senator can ban one opponent for…">
+  <meta name="description" content="Dota2 Senate, animated step by step in Java, Python, C++ and JavaScript. Senators vote in order, round after round. On their turn a senator can ban one…">
   <link rel="canonical" href="https://www.leet-visual.app/p/dota2-senate">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Dota2 Senate (LeetCode 649) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Dota2 Senate, animated step by step with Java and Python code. Senators vote in order, round after round. On their turn a senator can ban one opponent for…">
+  <meta property="og:description" content="Dota2 Senate, animated step by step in Java, Python, C++ and JavaScript. Senators vote in order, round after round. On their turn a senator can ban one…">
   <meta property="og:url" content="https://www.leet-visual.app/p/dota2-senate">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Dota2 Senate (LeetCode 649)","description":"Dota2 Senate, animated step by step with Java and Python code. Senators vote in order, round after round. On their turn a senator can ban one opponent for…","url":"https://www.leet-visual.app/p/dota2-senate","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Dota2 Senate","item":"https://www.leet-visual.app/p/dota2-senate"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Dota2 Senate (LeetCode 649)","description":"Dota2 Senate, animated step by step in Java, Python, C++ and JavaScript. Senators vote in order, round after round. On their turn a senator can ban one…","url":"https://www.leet-visual.app/p/dota2-senate","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Dota2 Senate","item":"https://www.leet-visual.app/p/dota2-senate"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -67,6 +67,36 @@
         if r &lt; d: R.append(r + n)
         else: D.append(d + n)
     return &quot;Radiant&quot; if R else &quot;Dire&quot;</code></pre>
+<h2>C++ solution</h2>
+<pre><code>string predictPartyVictory(string senate) {
+    int n = senate.size();
+    deque&lt;int&gt; R, D;
+    for (int i = 0; i &lt; n; i++) {
+        if (senate[i] == 'R') R.push_back(i);
+        else D.push_back(i);
+    }
+    while (!R.empty() &amp;&amp; !D.empty()) {
+        int r = R.front(), d = D.front(); R.pop_front(); D.pop_front();
+        if (r &lt; d) R.push_back(r + n);
+        else D.push_back(d + n);
+    }
+    return R.empty() ? &quot;Dire&quot; : &quot;Radiant&quot;;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function predictPartyVictory(senate) {
+    const n = senate.length;
+    const R = [], D = [];
+    for (let i = 0; i &lt; n; i++) {
+        if (senate[i] === &quot;R&quot;) R.push(i);
+        else D.push(i);
+    }
+    while (R.length &gt; 0 &amp;&amp; D.length &gt; 0) {
+        const r = R.shift(), d = D.shift();
+        if (r &lt; d) R.push(r + n);
+        else D.push(d + n);
+    }
+    return R.length &gt; 0 ? &quot;Radiant&quot; : &quot;Dire&quot;;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Seat numbers.</strong> Each party gets a queue holding the seats of its senators.</li>
 <li><strong>0 vs 1.</strong> Seat 0 (Radiant) acts first and bans seat 1. The winner rejoins as 0 + 4 = 4, its turn in the next round.</li>

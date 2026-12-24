@@ -1,8 +1,8 @@
 # Leet 75, Step by Step
 
-> All 75 LeetCode 75 problems as animated, step-by-step walkthroughs. Plain-English explanations with Java and Python solutions. Free, no sign-up.
+> All 75 LeetCode 75 problems as animated, step-by-step walkthroughs, with solutions in Java, Python, C++ and JavaScript. Free, no sign-up.
 
-Each lesson has a short plain-English explanation, a Java and a Python solution, time and space complexity, and a step-by-step run of an example. Add `#4` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.
+Each lesson has a short plain-English explanation, solutions in Java, Python, C++ and JavaScript, time and space complexity, and a step-by-step run of an example. Add `#4` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.
 
 Everything in one file: https://www.leet-visual.app/llms-full.txt
 

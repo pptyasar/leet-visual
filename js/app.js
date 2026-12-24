@@ -1,4 +1,4 @@
-import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE, SPOT_TITLE } from './catalog.js';
+import { ALL, LANGS, TOPICS, esc, fmt, stepsOf, linesOf, pageTitle, HOME_TITLE, SPOT_TITLE } from './catalog.js';
 import { Stage } from './iso.js';
 import { EASY } from './easy.js';
 import { QUIZ } from './quiz.js';
@@ -15,12 +15,10 @@ const store = {
   reset() { localStorage.removeItem('leet75.done'); },
 };
 
-const LANGS = { java: 'Java', python: 'Python' };
 let lang = LANGS[localStorage.getItem('leet75.lang')] ? localStorage.getItem('leet75.lang') : 'java';
 // Returns the code lines for the chosen language and which of them match the given Python lines.
 function codeLines(p, pyLines) {
-  if (lang === 'python') return p.code.split('\n').map((text, k) => ({ text, cur: pyLines.includes(k + 1) }));
-  return javaLines(p).map((l) => ({ text: l.text, cur: l.tags.some((x) => pyLines.includes(x)) }));
+  return linesOf(p, lang).map((l) => ({ text: l.text, cur: l.tags.some((x) => pyLines.includes(x)) }));
 }
 const langSwitch = () => `<span class="langs" role="group" aria-label="Code language">${Object.entries(LANGS).map(([k, v]) => `<button type="button" data-lang="${k}" class="${k === lang ? 'on' : ''}" aria-pressed="${k === lang}">${v}</button>`).join('')}</span>`;
 function paintLang() { document.getElementById('topLang').innerHTML = langSwitch(); }

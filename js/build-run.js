@@ -4,8 +4,8 @@ import { Coll, machine, Obj, parse, PyErr, same } from './pyrun.js';
 
 const num = (x) => (x === Infinity ? '∞' : x === -Infinity ? '−∞' : String(Math.round(x * 1000) / 1000));
 export function show(v, lang = 'python') {
-  if (v == null) return lang === 'java' ? 'null' : 'None';
-  if (typeof v === 'boolean') return lang === 'java' ? String(v) : v ? 'True' : 'False';
+  if (v == null) return lang === 'python' ? 'None' : 'null';
+  if (typeof v === 'boolean') return lang === 'python' ? (v ? 'True' : 'False') : String(v);
   if (typeof v === 'number') return num(v);
   if (typeof v === 'string') return `"${v}"`;
   if (v instanceof Obj) return `node ${v.a.val}`;

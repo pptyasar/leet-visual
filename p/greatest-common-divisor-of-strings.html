@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Greatest Common Divisor of Strings (LeetCode 1071) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Greatest Common Divisor of Strings, animated step by step with Java and Python code. Find the longest piece of text that, repeated some number of times…">
+  <meta name="description" content="Greatest Common Divisor of Strings, animated step by step in Java, Python, C++ and JavaScript. Find the longest piece of text that, repeated some number of…">
   <link rel="canonical" href="https://www.leet-visual.app/p/greatest-common-divisor-of-strings">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Greatest Common Divisor of Strings (LeetCode 1071) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Greatest Common Divisor of Strings, animated step by step with Java and Python code. Find the longest piece of text that, repeated some number of times…">
+  <meta property="og:description" content="Greatest Common Divisor of Strings, animated step by step in Java, Python, C++ and JavaScript. Find the longest piece of text that, repeated some number of…">
   <meta property="og:url" content="https://www.leet-visual.app/p/greatest-common-divisor-of-strings">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Greatest Common Divisor of Strings (LeetCode 1071)","description":"Greatest Common Divisor of Strings, animated step by step with Java and Python code. Find the longest piece of text that, repeated some number of times…","url":"https://www.leet-visual.app/p/greatest-common-divisor-of-strings","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Greatest Common Divisor of Strings","item":"https://www.leet-visual.app/p/greatest-common-divisor-of-strings"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Greatest Common Divisor of Strings (LeetCode 1071)","description":"Greatest Common Divisor of Strings, animated step by step in Java, Python, C++ and JavaScript. Find the longest piece of text that, repeated some number of…","url":"https://www.leet-visual.app/p/greatest-common-divisor-of-strings","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Greatest Common Divisor of Strings","item":"https://www.leet-visual.app/p/greatest-common-divisor-of-strings"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -60,6 +60,26 @@ private int gcd(int a, int b) {
         return &quot;&quot;
     g = gcd(len(s), len(t))
     return s[:g]</code></pre>
+<h2>C++ solution</h2>
+<pre><code>string gcdOfStrings(string s, string t) {
+    if (s + t != t + s) {
+        return &quot;&quot;;
+    }
+    int g = gcd(s.size(), t.size());
+    return s.substr(0, g);
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function gcdOfStrings(s, t) {
+    if (s + t !== t + s) {
+        return &quot;&quot;;
+    }
+    const g = gcd(s.length, t.length);
+    return s.slice(0, g);
+}
+
+function gcd(a, b) {
+    return b === 0 ? a : gcd(b, a % b);
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Two strings.</strong> We want one block that tiles both strings with nothing left over.</li>
 <li><strong>Glue them both ways.</strong> If both are made of the same block, the order we glue them in cannot matter. Here <code>s + t</code> and <code>t + s</code> match letter for letter.</li>

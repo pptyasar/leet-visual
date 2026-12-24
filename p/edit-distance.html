@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Edit Distance (LeetCode 72) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Edit Distance, animated step by step with Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…">
+  <meta name="description" content="Edit Distance, animated step by step in Java, Python, C++ and JavaScript. Turn one word into another using the fewest single-letter insertions, deletions…">
   <link rel="canonical" href="https://www.leet-visual.app/p/edit-distance">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Edit Distance (LeetCode 72) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Edit Distance, animated step by step with Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…">
+  <meta property="og:description" content="Edit Distance, animated step by step in Java, Python, C++ and JavaScript. Turn one word into another using the fewest single-letter insertions, deletions…">
   <meta property="og:url" content="https://www.leet-visual.app/p/edit-distance">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Edit Distance (LeetCode 72)","description":"Edit Distance, animated step by step with Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…","url":"https://www.leet-visual.app/p/edit-distance","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Edit Distance","item":"https://www.leet-visual.app/p/edit-distance"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Edit Distance (LeetCode 72)","description":"Edit Distance, animated step by step in Java, Python, C++ and JavaScript. Turn one word into another using the fewest single-letter insertions, deletions…","url":"https://www.leet-visual.app/p/edit-distance","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Edit Distance","item":"https://www.leet-visual.app/p/edit-distance"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -71,6 +71,39 @@
             else:
                 dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])
     return dp[-1][-1]</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int minDistance(string a, string b) {
+    vector&lt;vector&lt;int&gt;&gt; dp(a.size() + 1, vector&lt;int&gt;(b.size() + 1, 0));
+    for (int i = 0; i &lt;= a.size(); i++) dp[i][0] = i;
+    for (int j = 0; j &lt;= b.size(); j++) dp[0][j] = j;
+    for (int i = 1; i &lt;= a.size(); i++) {
+        for (int j = 1; j &lt;= b.size(); j++) {
+            if (a[i - 1] == b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]});
+            }
+        }
+    }
+    return dp[a.size()][b.size()];
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function minDistance(a, b) {
+    const dp = Array.from({ length: a.length + 1 },
+        () =&gt; new Array(b.length + 1).fill(0));
+    for (let i = 0; i &lt;= a.length; i++) dp[i][0] = i;
+    for (let j = 0; j &lt;= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i &lt;= a.length; i++) {
+        for (let j = 1; j &lt;= b.length; j++) {
+            if (a[i - 1] === b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+            }
+        }
+    }
+    return dp[a.length][b.length];
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Borders.</strong> Turning i letters into nothing takes i deletions. Turning nothing into j letters takes j insertions.</li>
 <li><strong>&quot;h&quot; vs &quot;r&quot;.</strong> Different. Cheapest neighbour is 0 (replace), plus 1 = 1.</li>

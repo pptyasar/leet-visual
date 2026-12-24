@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Lowest Common Ancestor of a Binary Tree (LeetCode 236) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Lowest Common Ancestor of a Binary Tree, animated step by step with Java and Python code. Find the deepest node that has both p and q somewhere beneath it…">
+  <meta name="description" content="Lowest Common Ancestor of a Binary Tree, animated step by step in Java, Python, C++ and JavaScript. Find the deepest node that has both p and q somewhere…">
   <link rel="canonical" href="https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Lowest Common Ancestor of a Binary Tree (LeetCode 236) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Lowest Common Ancestor of a Binary Tree, animated step by step with Java and Python code. Find the deepest node that has both p and q somewhere beneath it…">
+  <meta property="og:description" content="Lowest Common Ancestor of a Binary Tree, animated step by step in Java, Python, C++ and JavaScript. Find the deepest node that has both p and q somewhere…">
   <meta property="og:url" content="https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lowest Common Ancestor of a Binary Tree (LeetCode 236)","description":"Lowest Common Ancestor of a Binary Tree, animated step by step with Java and Python code. Find the deepest node that has both p and q somewhere beneath it…","url":"https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Lowest Common Ancestor of a Binary Tree","item":"https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Lowest Common Ancestor of a Binary Tree (LeetCode 236)","description":"Lowest Common Ancestor of a Binary Tree, animated step by step in Java, Python, C++ and JavaScript. Find the deepest node that has both p and q somewhere…","url":"https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Lowest Common Ancestor of a Binary Tree","item":"https://www.leet-visual.app/p/lowest-common-ancestor-of-a-binary-tree"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -60,6 +60,26 @@
     r = lowestCommonAncestor(root.right, p, q)
     if l and r: return root
     return l or r</code></pre>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+    if (!root || root == p || root == q) {
+        return root;
+    }
+    TreeNode* l = lowestCommonAncestor(root-&gt;left, p, q);
+    TreeNode* r = lowestCommonAncestor(root-&gt;right, p, q);
+    if (l &amp;&amp; r) return root;
+    return l ? l : r;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function lowestCommonAncestor(root, p, q) {
+    if (root === null || root === p || root === q) {
+        return root;
+    }
+    const l = lowestCommonAncestor(root.left, p, q);
+    const r = lowestCommonAncestor(root.right, p, q);
+    if (l !== null &amp;&amp; r !== null) return root;
+    return l !== null ? l : r;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Two targets.</strong> We are looking for the lowest node above both 6 and 4.</li>
 <li><strong>Found 6.</strong> This is one of the targets. Report it upward right away.</li>

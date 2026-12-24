@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Unique Paths (LeetCode 62) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Unique Paths, animated step by step with Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many different…">
+  <meta name="description" content="Unique Paths, animated step by step in Java, Python, C++ and JavaScript. A robot starts in the top-left of a grid and can only move right or down. How many…">
   <link rel="canonical" href="https://www.leet-visual.app/p/unique-paths">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Unique Paths (LeetCode 62) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Unique Paths, animated step by step with Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many different…">
+  <meta property="og:description" content="Unique Paths, animated step by step in Java, Python, C++ and JavaScript. A robot starts in the top-left of a grid and can only move right or down. How many…">
   <meta property="og:url" content="https://www.leet-visual.app/p/unique-paths">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Unique Paths (LeetCode 62)","description":"Unique Paths, animated step by step with Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many different…","url":"https://www.leet-visual.app/p/unique-paths","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Unique Paths","item":"https://www.leet-visual.app/p/unique-paths"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Unique Paths (LeetCode 62)","description":"Unique Paths, animated step by step in Java, Python, C++ and JavaScript. A robot starts in the top-left of a grid and can only move right or down. How many…","url":"https://www.leet-visual.app/p/unique-paths","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Unique Paths","item":"https://www.leet-visual.app/p/unique-paths"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -60,6 +60,26 @@
         for c in range(1, n):
             dp[r][c] = dp[r-1][c] + dp[r][c-1]
     return dp[m-1][n-1]</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int uniquePaths(int m, int n) {
+    vector&lt;vector&lt;int&gt;&gt; dp(m, vector&lt;int&gt;(n, 1));
+    for (int r = 1; r &lt; m; r++) {
+        for (int c = 1; c &lt; n; c++) {
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+        }
+    }
+    return dp[m - 1][n - 1];
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function uniquePaths(m, n) {
+    const dp = Array.from({ length: m }, () =&gt; new Array(n).fill(1));
+    for (let r = 1; r &lt; m; r++) {
+        for (let c = 1; c &lt; n; c++) {
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+        }
+    }
+    return dp[m - 1][n - 1];
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Edges have one route.</strong> Along the top row you can only have come from the left, and down the first column only from above.</li>
 <li><strong>Cell (1, 1).</strong> From above: 1. From the left: 1. Together 2.</li>

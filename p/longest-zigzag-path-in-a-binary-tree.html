@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Longest ZigZag Path in a Binary Tree (LeetCode 1372) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Longest ZigZag Path in a Binary Tree, animated step by step with Java and Python code. A zigzag path alternates left and right at every step. Find the…">
+  <meta name="description" content="Longest ZigZag Path in a Binary Tree, animated step by step in Java, Python, C++ and JavaScript. A zigzag path alternates left and right at every step. Find…">
   <link rel="canonical" href="https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Longest ZigZag Path in a Binary Tree (LeetCode 1372) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Longest ZigZag Path in a Binary Tree, animated step by step with Java and Python code. A zigzag path alternates left and right at every step. Find the…">
+  <meta property="og:description" content="Longest ZigZag Path in a Binary Tree, animated step by step in Java, Python, C++ and JavaScript. A zigzag path alternates left and right at every step. Find…">
   <meta property="og:url" content="https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest ZigZag Path in a Binary Tree (LeetCode 1372)","description":"Longest ZigZag Path in a Binary Tree, animated step by step with Java and Python code. A zigzag path alternates left and right at every step. Find the…","url":"https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Longest ZigZag Path in a Binary Tree","item":"https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest ZigZag Path in a Binary Tree (LeetCode 1372)","description":"Longest ZigZag Path in a Binary Tree, animated step by step in Java, Python, C++ and JavaScript. A zigzag path alternates left and right at every step. Find…","url":"https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Longest ZigZag Path in a Binary Tree","item":"https://www.leet-visual.app/p/longest-zigzag-path-in-a-binary-tree"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -67,6 +67,31 @@ private void dfs(TreeNode node, int left, int right) {
         dfs(node.right, 0, left + 1)
     dfs(root, 0, 0)
     return best</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int longestZigZag(TreeNode* root) {
+    int best = 0;
+    function&lt;void(TreeNode*, int, int)&gt; dfs;
+    dfs = [&amp;](TreeNode* node, int left, int right) {
+        if (!node) return;
+        best = max({best, left, right});
+        dfs(node-&gt;left, right + 1, 0);
+        dfs(node-&gt;right, 0, left + 1);
+    };
+    dfs(root, 0, 0);
+    return best;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function longestZigZag(root) {
+    let best = 0;
+    function dfs(node, left, right) {
+        if (node === null) return;
+        best = Math.max(best, left, right);
+        dfs(node.left, right + 1, 0);
+        dfs(node.right, 0, left + 1);
+    }
+    dfs(root, 0, 0);
+    return best;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Two counters per node.</strong> <code>L</code> is the zigzag length arriving by a left step, <code>R</code> by a right step.</li>
 <li><strong>Root.</strong> No step has been taken yet, so both counters are 0.</li>

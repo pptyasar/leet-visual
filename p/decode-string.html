@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Decode String (LeetCode 394) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Decode String, animated step by step with Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…">
+  <meta name="description" content="Decode String, animated step by step in Java, Python, C++ and JavaScript. In the pattern k[text], the text inside the brackets repeats k times. Brackets can…">
   <link rel="canonical" href="https://www.leet-visual.app/p/decode-string">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Decode String (LeetCode 394) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Decode String, animated step by step with Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…">
+  <meta property="og:description" content="Decode String, animated step by step in Java, Python, C++ and JavaScript. In the pattern k[text], the text inside the brackets repeats k times. Brackets can…">
   <meta property="og:url" content="https://www.leet-visual.app/p/decode-string">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Decode String (LeetCode 394)","description":"Decode String, animated step by step with Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…","url":"https://www.leet-visual.app/p/decode-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Decode String","item":"https://www.leet-visual.app/p/decode-string"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Decode String (LeetCode 394)","description":"Decode String, animated step by step in Java, Python, C++ and JavaScript. In the pattern k[text], the text inside the brackets repeats k times. Brackets can…","url":"https://www.leet-visual.app/p/decode-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Decode String","item":"https://www.leet-visual.app/p/decode-string"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -71,6 +71,36 @@
             cur = prev + cur * n
         else: cur += ch
     return cur</code></pre>
+<h2>C++ solution</h2>
+<pre><code>string decodeString(string s) {
+    vector&lt;pair&lt;string, int&gt;&gt; st; string cur = &quot;&quot;; int k = 0;
+    for (char ch : s) {
+        if (isdigit(ch)) k = k * 10 + (ch - '0');
+        else if (ch == '[') {
+            st.push_back({cur, k}); cur = &quot;&quot;; k = 0;
+        } else if (ch == ']') {
+            auto [prev, n] = st.back(); st.pop_back();
+            string rep;
+            for (int i = 0; i &lt; n; i++) rep += cur;
+            cur = prev + rep;
+        } else cur += ch;
+    }
+    return cur;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function decodeString(s) {
+    const st = []; let cur = &quot;&quot;, k = 0;
+    for (const ch of s) {
+        if (ch &gt;= &quot;0&quot; &amp;&amp; ch &lt;= &quot;9&quot;) k = k * 10 + Number(ch);
+        else if (ch === &quot;[&quot;) {
+            st.push([cur, k]); cur = &quot;&quot;; k = 0;
+        } else if (ch === &quot;]&quot;) {
+            const [prev, n] = st.pop();
+            cur = prev + cur.repeat(n);
+        } else cur += ch;
+    }
+    return cur;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Three pieces of state.</strong> <code>cur</code> is the text being built, <code>k</code> is the number being read, and the stack holds paused work.</li>
 <li><strong>Digit 3.</strong> Read the repeat count.</li>

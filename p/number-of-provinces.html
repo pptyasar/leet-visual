@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Number of Provinces (LeetCode 547) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Number of Provinces, animated step by step with Java and Python code. Cities are joined by roads. A province is a group of cities connected to each other…">
+  <meta name="description" content="Number of Provinces, animated step by step in Java, Python, C++ and JavaScript. Cities are joined by roads. A province is a group of cities connected to…">
   <link rel="canonical" href="https://www.leet-visual.app/p/number-of-provinces">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Number of Provinces (LeetCode 547) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Number of Provinces, animated step by step with Java and Python code. Cities are joined by roads. A province is a group of cities connected to each other…">
+  <meta property="og:description" content="Number of Provinces, animated step by step in Java, Python, C++ and JavaScript. Cities are joined by roads. A province is a group of cities connected to…">
   <meta property="og:url" content="https://www.leet-visual.app/p/number-of-provinces">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of Provinces (LeetCode 547)","description":"Number of Provinces, animated step by step with Java and Python code. Cities are joined by roads. A province is a group of cities connected to each other…","url":"https://www.leet-visual.app/p/number-of-provinces","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Number of Provinces","item":"https://www.leet-visual.app/p/number-of-provinces"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of Provinces (LeetCode 547)","description":"Number of Provinces, animated step by step in Java, Python, C++ and JavaScript. Cities are joined by roads. A province is a group of cities connected to…","url":"https://www.leet-visual.app/p/number-of-provinces","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Number of Provinces","item":"https://www.leet-visual.app/p/number-of-provinces"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -75,6 +75,44 @@ private void dfs(int[][] M, boolean[] seen, int i) {
             count += 1
             dfs(i)
     return count</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int findCircleNum(vector&lt;vector&lt;int&gt;&gt;&amp; M) {
+    int n = M.size(), count = 0; unordered_set&lt;int&gt; seen;
+    function&lt;void(int)&gt; dfs = [&amp;](int i) {
+        seen.insert(i);
+        for (int j = 0; j &lt; n; j++) {
+            if (M[i][j] &amp;&amp; !seen.count(j)) {
+                dfs(j);
+            }
+        }
+    };
+    for (int i = 0; i &lt; n; i++) {
+        if (!seen.count(i)) {
+            count++;
+            dfs(i);
+        }
+    }
+    return count;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function findCircleNum(M) {
+    const n = M.length, seen = new Set(); let count = 0;
+    function dfs(i) {
+        seen.add(i);
+        for (let j = 0; j &lt; n; j++) {
+            if (M[i][j] === 1 &amp;&amp; !seen.has(j)) {
+                dfs(j);
+            }
+        }
+    }
+    for (let i = 0; i &lt; n; i++) {
+        if (!seen.has(i)) {
+            count++;
+            dfs(i);
+        }
+    }
+    return count;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Five cities.</strong> Lines are roads.</li>
 <li><strong>New province at 0.</strong> City 0 has not been reached by any earlier search. It starts province 1.</li>

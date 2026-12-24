@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>N-th Tribonacci Number (LeetCode 1137) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="N-th Tribonacci Number, animated step by step with Java and Python code. The sequence starts 0, 1, 1 and each later term is the sum of the three before it…">
+  <meta name="description" content="N-th Tribonacci Number, animated step by step in Java, Python, C++ and JavaScript. The sequence starts 0, 1, 1 and each later term is the sum of the three…">
   <link rel="canonical" href="https://www.leet-visual.app/p/n-th-tribonacci-number">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="N-th Tribonacci Number (LeetCode 1137) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="N-th Tribonacci Number, animated step by step with Java and Python code. The sequence starts 0, 1, 1 and each later term is the sum of the three before it…">
+  <meta property="og:description" content="N-th Tribonacci Number, animated step by step in Java, Python, C++ and JavaScript. The sequence starts 0, 1, 1 and each later term is the sum of the three…">
   <meta property="og:url" content="https://www.leet-visual.app/p/n-th-tribonacci-number">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"N-th Tribonacci Number (LeetCode 1137)","description":"N-th Tribonacci Number, animated step by step with Java and Python code. The sequence starts 0, 1, 1 and each later term is the sum of the three before it…","url":"https://www.leet-visual.app/p/n-th-tribonacci-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"DP · 1D","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"N-th Tribonacci Number","item":"https://www.leet-visual.app/p/n-th-tribonacci-number"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"N-th Tribonacci Number (LeetCode 1137)","description":"N-th Tribonacci Number, animated step by step in Java, Python, C++ and JavaScript. The sequence starts 0, 1, 1 and each later term is the sum of the three…","url":"https://www.leet-visual.app/p/n-th-tribonacci-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"DP · 1D","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"N-th Tribonacci Number","item":"https://www.leet-visual.app/p/n-th-tribonacci-number"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -57,6 +57,23 @@
     for _ in range(n):
         a, b, c = b, c, a + b + c
     return a</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int tribonacci(int n) {
+    int a = 0, b = 1, c = 1;
+    for (int i = 0; i &lt; n; i++) {
+        int next = a + b + c;
+        a = b; b = c; c = next;
+    }
+    return a;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function tribonacci(n) {
+    let a = 0, b = 1, c = 1;
+    for (let i = 0; i &lt; n; i++) {
+        [a, b, c] = [b, c, a + b + c];
+    }
+    return a;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Three seeds.</strong> The first three terms are given.</li>
 <li><strong>Slide the window.</strong> 0 + 1 + 1 = 2. The three variables shift one place along.</li>

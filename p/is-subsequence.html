@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Is Subsequence (LeetCode 392) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Is Subsequence, animated step by step with Java and Python code. Can s be made from t by deleting some letters of t without reordering the rest?">
+  <meta name="description" content="Is Subsequence, animated step by step in Java, Python, C++ and JavaScript. Can s be made from t by deleting some letters of t without reordering the rest?">
   <link rel="canonical" href="https://www.leet-visual.app/p/is-subsequence">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Is Subsequence (LeetCode 392) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Is Subsequence, animated step by step with Java and Python code. Can s be made from t by deleting some letters of t without reordering the rest?">
+  <meta property="og:description" content="Is Subsequence, animated step by step in Java, Python, C++ and JavaScript. Can s be made from t by deleting some letters of t without reordering the rest?">
   <meta property="og:url" content="https://www.leet-visual.app/p/is-subsequence">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Is Subsequence (LeetCode 392)","description":"Is Subsequence, animated step by step with Java and Python code. Can s be made from t by deleting some letters of t without reordering the rest?","url":"https://www.leet-visual.app/p/is-subsequence","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Two Pointers","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Is Subsequence","item":"https://www.leet-visual.app/p/is-subsequence"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Is Subsequence (LeetCode 392)","description":"Is Subsequence, animated step by step in Java, Python, C++ and JavaScript. Can s be made from t by deleting some letters of t without reordering the rest?","url":"https://www.leet-visual.app/p/is-subsequence","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Two Pointers","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Is Subsequence","item":"https://www.leet-visual.app/p/is-subsequence"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -59,6 +59,26 @@
         if i &lt; len(s) and s[i] == ch:
             i += 1
     return i == len(s)</code></pre>
+<h2>C++ solution</h2>
+<pre><code>bool isSubsequence(string s, string t) {
+    int i = 0;
+    for (char ch : t) {
+        if (i &lt; s.size() &amp;&amp; s[i] == ch) {
+            i++;
+        }
+    }
+    return i == s.size();
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function isSubsequence(s, t) {
+    let i = 0;
+    for (const ch of t) {
+        if (i &lt; s.length &amp;&amp; s[i] === ch) {
+            i++;
+        }
+    }
+    return i === s.length;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>What we need next.</strong> <code>i</code> points at the next letter of <code>s</code> we still have to find.</li>
 <li><strong>Match.</strong> &quot;a&quot; is the letter we were waiting for. Move <code>i</code> on.</li>

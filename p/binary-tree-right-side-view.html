@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Binary Tree Right Side View (LeetCode 199) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Binary Tree Right Side View, animated step by step with Java and Python code. Standing to the right of the tree, which nodes can you see, top to bottom?">
+  <meta name="description" content="Binary Tree Right Side View, animated step by step in Java, Python, C++ and JavaScript. Standing to the right of the tree, which nodes can you see, top to…">
   <link rel="canonical" href="https://www.leet-visual.app/p/binary-tree-right-side-view">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Binary Tree Right Side View (LeetCode 199) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Binary Tree Right Side View, animated step by step with Java and Python code. Standing to the right of the tree, which nodes can you see, top to bottom?">
+  <meta property="og:description" content="Binary Tree Right Side View, animated step by step in Java, Python, C++ and JavaScript. Standing to the right of the tree, which nodes can you see, top to…">
   <meta property="og:url" content="https://www.leet-visual.app/p/binary-tree-right-side-view">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Binary Tree Right Side View (LeetCode 199)","description":"Binary Tree Right Side View, animated step by step with Java and Python code. Standing to the right of the tree, which nodes can you see, top to bottom?","url":"https://www.leet-visual.app/p/binary-tree-right-side-view","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · BFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Binary Tree Right Side View","item":"https://www.leet-visual.app/p/binary-tree-right-side-view"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Binary Tree Right Side View (LeetCode 199)","description":"Binary Tree Right Side View, animated step by step in Java, Python, C++ and JavaScript. Standing to the right of the tree, which nodes can you see, top to…","url":"https://www.leet-visual.app/p/binary-tree-right-side-view","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · BFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Binary Tree Right Side View","item":"https://www.leet-visual.app/p/binary-tree-right-side-view"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -67,6 +67,34 @@
             if node.left: q.append(node.left)
             if node.right: q.append(node.right)
     return ans</code></pre>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; rightSideView(TreeNode* root) {
+    vector&lt;int&gt; ans;
+    queue&lt;TreeNode*&gt; q;
+    if (root) q.push(root);
+    while (!q.empty()) {
+        ans.push_back(q.back()-&gt;val);
+        for (int n = q.size(); n &gt; 0; n--) {
+            TreeNode* node = q.front(); q.pop();
+            if (node-&gt;left) q.push(node-&gt;left);
+            if (node-&gt;right) q.push(node-&gt;right);
+        }
+    }
+    return ans;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function rightSideView(root) {
+    const ans = [], q = root ? [root] : [];
+    while (q.length &gt; 0) {
+        ans.push(q[q.length - 1].val);
+        for (let n = q.length; n &gt; 0; n--) {
+            const node = q.shift();
+            if (node.left) q.push(node.left);
+            if (node.right) q.push(node.right);
+        }
+    }
+    return ans;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Level by level.</strong> A queue holds one whole level at a time.</li>
 <li><strong>Level 0.</strong> The queue holds 1. The last one, 1, is visible from the right.</li>

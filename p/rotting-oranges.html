@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Rotting Oranges (LeetCode 994) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Rotting Oranges, animated step by step with Java and Python code. Every minute, a rotten orange spoils the fresh oranges directly next to it. How long until…">
+  <meta name="description" content="Rotting Oranges, animated step by step in Java, Python, C++ and JavaScript. Every minute, a rotten orange spoils the fresh oranges directly next to it. How…">
   <link rel="canonical" href="https://www.leet-visual.app/p/rotting-oranges">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Rotting Oranges (LeetCode 994) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Rotting Oranges, animated step by step with Java and Python code. Every minute, a rotten orange spoils the fresh oranges directly next to it. How long until…">
+  <meta property="og:description" content="Rotting Oranges, animated step by step in Java, Python, C++ and JavaScript. Every minute, a rotten orange spoils the fresh oranges directly next to it. How…">
   <meta property="og:url" content="https://www.leet-visual.app/p/rotting-oranges">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Rotting Oranges (LeetCode 994)","description":"Rotting Oranges, animated step by step with Java and Python code. Every minute, a rotten orange spoils the fresh oranges directly next to it. How long until…","url":"https://www.leet-visual.app/p/rotting-oranges","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · BFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Rotting Oranges","item":"https://www.leet-visual.app/p/rotting-oranges"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Rotting Oranges (LeetCode 994)","description":"Rotting Oranges, animated step by step in Java, Python, C++ and JavaScript. Every minute, a rotten orange spoils the fresh oranges directly next to it. How…","url":"https://www.leet-visual.app/p/rotting-oranges","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · BFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Rotting Oranges","item":"https://www.leet-visual.app/p/rotting-oranges"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -85,6 +85,60 @@
                     grid[nr][nc] = 2; fresh -= 1
                     q.append((nr, nc))
     return minutes if fresh == 0 else -1</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int orangesRotting(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+    int R = grid.size(), C = grid[0].size();
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    int fresh = 0;
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (grid[r][c] == 2) q.push({r, c});
+            else if (grid[r][c] == 1) fresh++;
+        }
+    }
+    int minutes = 0;
+    vector&lt;pair&lt;int, int&gt;&gt; dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!q.empty() &amp;&amp; fresh &gt; 0) {
+        minutes++;
+        for (int n = q.size(); n &gt; 0; n--) {
+            auto [r, c] = q.front(); q.pop();
+            for (auto [dr, dc] : dirs) {
+                int nr = r + dr, nc = c + dc;
+                if (nr &gt;= 0 &amp;&amp; nr &lt; R &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; C &amp;&amp; grid[nr][nc] == 1) {
+                    grid[nr][nc] = 2; fresh--;
+                    q.push({nr, nc});
+                }
+            }
+        }
+    }
+    return fresh == 0 ? minutes : -1;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function orangesRotting(grid) {
+    const R = grid.length, C = grid[0].length;
+    const q = [];
+    let fresh = 0;
+    for (let r = 0; r &lt; R; r++) {
+        for (let c = 0; c &lt; C; c++) {
+            if (grid[r][c] === 2) q.push([r, c]);
+            else if (grid[r][c] === 1) fresh++;
+        }
+    }
+    let minutes = 0;
+    while (q.length &gt; 0 &amp;&amp; fresh &gt; 0) {
+        minutes++;
+        for (let n = q.length; n &gt; 0; n--) {
+            const [r, c] = q.shift();
+            for (const [nr, nc] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) {
+                if (nr &gt;= 0 &amp;&amp; nr &lt; R &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; C &amp;&amp; grid[nr][nc] === 1) {
+                    grid[nr][nc] = 2; fresh--;
+                    q.push([nr, nc]);
+                }
+            }
+        }
+    }
+    return fresh === 0 ? minutes : -1;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Minute 0.</strong> 1 is a fresh orange, 2 is a rotten one (brown, with flies), 0 is an empty cell.</li>
 <li><strong>Minute 1.</strong> 2 oranges next to rotten ones went bad this minute.</li>

@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>String Compression (LeetCode 443) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="String Compression, animated step by step with Java and Python code. Compress runs of repeated characters in place: write the character, then the run length…">
+  <meta name="description" content="String Compression, animated step by step in Java, Python, C++ and JavaScript. Compress runs of repeated characters in place: write the character, then the…">
   <link rel="canonical" href="https://www.leet-visual.app/p/string-compression">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="String Compression (LeetCode 443) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="String Compression, animated step by step with Java and Python code. Compress runs of repeated characters in place: write the character, then the run length…">
+  <meta property="og:description" content="String Compression, animated step by step in Java, Python, C++ and JavaScript. Compress runs of repeated characters in place: write the character, then the…">
   <meta property="og:url" content="https://www.leet-visual.app/p/string-compression">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"String Compression (LeetCode 443)","description":"String Compression, animated step by step with Java and Python code. Compress runs of repeated characters in place: write the character, then the run length…","url":"https://www.leet-visual.app/p/string-compression","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"String Compression","item":"https://www.leet-visual.app/p/string-compression"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"String Compression (LeetCode 443)","description":"String Compression, animated step by step in Java, Python, C++ and JavaScript. Compress runs of repeated characters in place: write the character, then the…","url":"https://www.leet-visual.app/p/string-compression","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"String Compression","item":"https://www.leet-visual.app/p/string-compression"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -73,6 +73,42 @@
                 chars[w] = d; w += 1
         i = j
     return w</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int compress(vector&lt;char&gt;&amp; chars) {
+    int w = 0, i = 0;
+    while (i &lt; chars.size()) {
+        int j = i;
+        while (j &lt; chars.size() &amp;&amp; chars[j] == chars[i]) {
+            j++;
+        }
+        chars[w++] = chars[i];
+        if (j - i &gt; 1) {
+            for (char d : to_string(j - i)) {
+                chars[w++] = d;
+            }
+        }
+        i = j;
+    }
+    return w;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function compress(chars) {
+    let w = 0, i = 0;
+    while (i &lt; chars.length) {
+        let j = i;
+        while (j &lt; chars.length &amp;&amp; chars[j] === chars[i]) {
+            j++;
+        }
+        chars[w++] = chars[i];
+        if (j - i &gt; 1) {
+            for (const d of String(j - i)) {
+                chars[w++] = d;
+            }
+        }
+        i = j;
+    }
+    return w;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Read and write.</strong> <code>i</code> reads runs. <code>w</code> marks where the next compressed character goes.</li>
 <li><strong>Measure the run.</strong> From index 0, &quot;a&quot; repeats 2 times.</li>

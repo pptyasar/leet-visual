@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Min Cost Climbing Stairs (LeetCode 746) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Min Cost Climbing Stairs, animated step by step with Java and Python code. Each step has a fee you pay when you leave it. You may climb one or two steps at…">
+  <meta name="description" content="Min Cost Climbing Stairs, animated step by step in Java, Python, C++ and JavaScript. Each step has a fee you pay when you leave it. You may climb one or two…">
   <link rel="canonical" href="https://www.leet-visual.app/p/min-cost-climbing-stairs">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Min Cost Climbing Stairs (LeetCode 746) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Min Cost Climbing Stairs, animated step by step with Java and Python code. Each step has a fee you pay when you leave it. You may climb one or two steps at…">
+  <meta property="og:description" content="Min Cost Climbing Stairs, animated step by step in Java, Python, C++ and JavaScript. Each step has a fee you pay when you leave it. You may climb one or two…">
   <meta property="og:url" content="https://www.leet-visual.app/p/min-cost-climbing-stairs">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Min Cost Climbing Stairs (LeetCode 746)","description":"Min Cost Climbing Stairs, animated step by step with Java and Python code. Each step has a fee you pay when you leave it. You may climb one or two steps at…","url":"https://www.leet-visual.app/p/min-cost-climbing-stairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"DP · 1D","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Min Cost Climbing Stairs","item":"https://www.leet-visual.app/p/min-cost-climbing-stairs"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Min Cost Climbing Stairs (LeetCode 746)","description":"Min Cost Climbing Stairs, animated step by step in Java, Python, C++ and JavaScript. Each step has a fee you pay when you leave it. You may climb one or two…","url":"https://www.leet-visual.app/p/min-cost-climbing-stairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"DP · 1D","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Min Cost Climbing Stairs","item":"https://www.leet-visual.app/p/min-cost-climbing-stairs"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -58,6 +58,24 @@
     for i in range(2, n + 1):
         dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2])
     return dp[n]</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int minCostClimbingStairs(vector&lt;int&gt;&amp; cost) {
+    int n = cost.size();
+    vector&lt;int&gt; dp(n + 1, 0);
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function minCostClimbingStairs(cost) {
+    const n = cost.length;
+    const dp = new Array(n + 1).fill(0);
+    for (let i = 2; i &lt;= n; i++) {
+        dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+    }
+    return dp[n];
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Free starts.</strong> <code>dp[i]</code> is the cheapest cost to be standing on step i. Steps 0 and 1 are free starting points.</li>
 <li><strong>Reach step 2.</strong> From step 1: 0 + 100 = 100. From step 0: 0 + 1 = 1. Keep 1.</li>

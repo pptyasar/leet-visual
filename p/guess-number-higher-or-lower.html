@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Guess Number Higher or Lower (LeetCode 374) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Guess Number Higher or Lower, animated step by step with Java and Python code. A number between 1 and n was picked. After each guess you are told whether…">
+  <meta name="description" content="Guess Number Higher or Lower, animated step by step in Java, Python, C++ and JavaScript. A number between 1 and n was picked. After each guess you are told…">
   <link rel="canonical" href="https://www.leet-visual.app/p/guess-number-higher-or-lower">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Guess Number Higher or Lower (LeetCode 374) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Guess Number Higher or Lower, animated step by step with Java and Python code. A number between 1 and n was picked. After each guess you are told whether…">
+  <meta property="og:description" content="Guess Number Higher or Lower, animated step by step in Java, Python, C++ and JavaScript. A number between 1 and n was picked. After each guess you are told…">
   <meta property="og:url" content="https://www.leet-visual.app/p/guess-number-higher-or-lower">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Guess Number Higher or Lower (LeetCode 374)","description":"Guess Number Higher or Lower, animated step by step with Java and Python code. A number between 1 and n was picked. After each guess you are told whether…","url":"https://www.leet-visual.app/p/guess-number-higher-or-lower","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Binary Search","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Guess Number Higher or Lower","item":"https://www.leet-visual.app/p/guess-number-higher-or-lower"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Guess Number Higher or Lower (LeetCode 374)","description":"Guess Number Higher or Lower, animated step by step in Java, Python, C++ and JavaScript. A number between 1 and n was picked. After each guess you are told…","url":"https://www.leet-visual.app/p/guess-number-higher-or-lower","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Binary Search","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Guess Number Higher or Lower","item":"https://www.leet-visual.app/p/guess-number-higher-or-lower"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -63,6 +63,30 @@
         if g == 0: return mid
         if g &lt; 0: hi = mid - 1
         else: lo = mid + 1</code></pre>
+<h2>C++ solution</h2>
+<pre><code>int guessNumber(int n) {
+    int lo = 1, hi = n;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int g = guess(mid);
+        if (g == 0) return mid;
+        if (g &lt; 0) hi = mid - 1;
+        else lo = mid + 1;
+    }
+    return -1;
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function guessNumber(n) {
+    let lo = 1, hi = n;
+    while (lo &lt;= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        const g = guess(mid);
+        if (g === 0) return mid;
+        if (g &lt; 0) hi = mid - 1;
+        else lo = mid + 1;
+    }
+    return -1;
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Ten candidates.</strong> Any of these could be the pick.</li>
 <li><strong>Guess 5.</strong> Too low. Everything up to 5 is out.</li>

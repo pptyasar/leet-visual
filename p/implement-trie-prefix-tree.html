@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Implement Trie (Prefix Tree) (LeetCode 208) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Implement Trie (Prefix Tree), animated step by step with Java and Python code. Build a structure that can store words, check whether a word was stored, and…">
+  <meta name="description" content="Implement Trie (Prefix Tree), animated step by step in Java, Python, C++ and JavaScript. Build a structure that can store words, check whether a word was…">
   <link rel="canonical" href="https://www.leet-visual.app/p/implement-trie-prefix-tree">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Implement Trie (Prefix Tree) (LeetCode 208) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Implement Trie (Prefix Tree), animated step by step with Java and Python code. Build a structure that can store words, check whether a word was stored, and…">
+  <meta property="og:description" content="Implement Trie (Prefix Tree), animated step by step in Java, Python, C++ and JavaScript. Build a structure that can store words, check whether a word was…">
   <meta property="og:url" content="https://www.leet-visual.app/p/implement-trie-prefix-tree">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Trie (Prefix Tree) (LeetCode 208)","description":"Implement Trie (Prefix Tree), animated step by step with Java and Python code. Build a structure that can store words, check whether a word was stored, and…","url":"https://www.leet-visual.app/p/implement-trie-prefix-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Trie","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Implement Trie (Prefix Tree)","item":"https://www.leet-visual.app/p/implement-trie-prefix-tree"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Trie (Prefix Tree) (LeetCode 208)","description":"Implement Trie (Prefix Tree), animated step by step in Java, Python, C++ and JavaScript. Build a structure that can store words, check whether a word was…","url":"https://www.leet-visual.app/p/implement-trie-prefix-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Trie","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Implement Trie (Prefix Tree)","item":"https://www.leet-visual.app/p/implement-trie-prefix-tree"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -94,6 +94,72 @@
         return bool(node and node.end)
     def startsWith(self, prefix):
         return self.walk(prefix) is not None</code></pre>
+<h2>C++ solution</h2>
+<pre><code>class Trie {
+public:
+    unordered_map&lt;char, Trie*&gt; kids;
+    bool end = false;
+
+    void insert(string word) {
+        Trie* node = this;
+        for (char ch : word) {
+            if (!node-&gt;kids.count(ch)) node-&gt;kids[ch] = new Trie();
+            node = node-&gt;kids[ch];
+        }
+        node-&gt;end = true;
+    }
+
+    Trie* walk(string s) {
+        Trie* node = this;
+        for (char ch : s) {
+            if (!node-&gt;kids.count(ch)) return nullptr;
+            node = node-&gt;kids[ch];
+        }
+        return node;
+    }
+
+    bool search(string word) {
+        Trie* node = walk(word);
+        return node != nullptr &amp;&amp; node-&gt;end;
+    }
+
+    bool startsWith(string prefix) {
+        return walk(prefix) != nullptr;
+    }
+};</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>class Trie {
+    constructor() {
+        this.kids = new Map(); this.end = false;
+    }
+
+    insert(word) {
+        let node = this;
+        for (const ch of word) {
+            if (!node.kids.has(ch)) node.kids.set(ch, new Trie());
+            node = node.kids.get(ch);
+        }
+        node.end = true;
+    }
+
+    walk(s) {
+        let node = this;
+        for (const ch of s) {
+            if (!node.kids.has(ch)) return null;
+            node = node.kids.get(ch);
+        }
+        return node;
+    }
+
+    search(word) {
+        const node = this.walk(word);
+        return node !== null &amp;&amp; node.end;
+    }
+
+    startsWith(prefix) {
+        return this.walk(prefix) !== null;
+    }
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>An empty trie.</strong> Just a root with no letters under it.</li>
 <li><strong>insert(&quot;car&quot;).</strong> No stored word starts this way, so every letter gets a new node. The ring marks the end of a word.</li>

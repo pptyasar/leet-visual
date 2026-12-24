@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Find the Difference of Two Arrays (LeetCode 2215) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Find the Difference of Two Arrays, animated step by step with Java and Python code. Give two lists: the distinct numbers found only in the first array, and…">
+  <meta name="description" content="Find the Difference of Two Arrays, animated step by step in Java, Python, C++ and JavaScript. Give two lists: the distinct numbers found only in the first…">
   <link rel="canonical" href="https://www.leet-visual.app/p/find-the-difference-of-two-arrays">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Find the Difference of Two Arrays (LeetCode 2215) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Find the Difference of Two Arrays, animated step by step with Java and Python code. Give two lists: the distinct numbers found only in the first array, and…">
+  <meta property="og:description" content="Find the Difference of Two Arrays, animated step by step in Java, Python, C++ and JavaScript. Give two lists: the distinct numbers found only in the first…">
   <meta property="og:url" content="https://www.leet-visual.app/p/find-the-difference-of-two-arrays">
   <meta property="og:image" content="https://www.leet-visual.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the Difference of Two Arrays (LeetCode 2215)","description":"Find the Difference of Two Arrays, animated step by step with Java and Python code. Give two lists: the distinct numbers found only in the first array, and…","url":"https://www.leet-visual.app/p/find-the-difference-of-two-arrays","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Find the Difference of Two Arrays","item":"https://www.leet-visual.app/p/find-the-difference-of-two-arrays"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the Difference of Two Arrays (LeetCode 2215)","description":"Find the Difference of Two Arrays, animated step by step in Java, Python, C++ and JavaScript. Give two lists: the distinct numbers found only in the first…","url":"https://www.leet-visual.app/p/find-the-difference-of-two-arrays","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Find the Difference of Two Arrays","item":"https://www.leet-visual.app/p/find-the-difference-of-two-arrays"}]}]}</script>
   <!--/head-->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -55,6 +55,19 @@
 <pre><code>def findDifference(a, b):
     A, B = set(a), set(b)
     return [list(A - B), list(B - A)]</code></pre>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; findDifference(vector&lt;int&gt;&amp; a, vector&lt;int&gt;&amp; b) {
+    unordered_set&lt;int&gt; A(a.begin(), a.end()), B(b.begin(), b.end());
+    vector&lt;int&gt; onlyA, onlyB;
+    for (int x : A) if (!B.count(x)) onlyA.push_back(x);
+    for (int x : B) if (!A.count(x)) onlyB.push_back(x);
+    return {onlyA, onlyB};
+}</code></pre>
+<h2>JavaScript solution</h2>
+<pre><code>function findDifference(a, b) {
+    const A = new Set(a), B = new Set(b);
+    return [[...A].filter((x) =&gt; !B.has(x)), [...B].filter((x) =&gt; !A.has(x))];
+}</code></pre>
 <h2>Walkthrough of the example</h2>
 <ol><li><strong>Two arrays.</strong> We need what is unique to each side.</li>
 <li><strong>Make sets.</strong> Turn both into sets. Lookups are now instant.</li>
