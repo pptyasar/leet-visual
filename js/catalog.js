@@ -36,4 +36,5 @@ export function javaLines(p) {
 }
 
 export const HOME_TITLE = 'LeetCode 75 Explained: Animated Solutions in Java and Python';
+export const SPOT_TITLE = 'Spot the Pattern: Which Algorithm Solves It? | Leet 75';
 export const pageTitle = (p) => `${p.title} (LeetCode ${p.n}) Explained Step by Step | Leet 75`;

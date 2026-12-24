@@ -1,9 +1,10 @@
 // Writes everything search engines and AI agents read, from the lesson files:
-//   index.html (its marked parts), p/<slug>.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt
+//   index.html (its marked parts), spot.html, p/<slug>.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt
 // Run after changing a lesson:  node tools/build-pages.mjs
 import fs from 'node:fs';
-import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE } from '../js/catalog.js';
+import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE, SPOT_TITLE } from '../js/catalog.js';
 import { EASY } from '../js/easy.js';
+import { SPOT } from '../js/spot.js';
 
 const SITE = 'https://www.leet-visual.app'; // change this if the site moves to another domain
 const root = new URL('../', import.meta.url);
@@ -90,16 +91,31 @@ write('index.html', page({ title: HOME_TITLE, description: HOME_DESC, path: '/',
 <div class="doc">
 <h1>See each algorithm run, one step at a time.</h1>
 <p>${HOME_DESC}</p>
+<p><a href="/spot">Spot the pattern</a>: read a short problem and pick the pattern that solves it.</p>
 ${topics.map(([t, ps]) => `<h2>${esc(t)}</h2>\n<ul>${ps.map((p) => `<li><a href="/p/${p.slug}">${esc(p.title)}</a> (LeetCode ${p.n}, ${p.diff})</li>`).join('')}</ul>`).join('\n')}
+</div>`));
+
+// ---------- Spot the pattern ----------
+
+const SPOT_DESC = `${SPOT.length} short coding problems. Read one, pick the pattern that solves it, see why the others fail, and watch it run. Free, no sign-up.`;
+const bare = (s) => esc(s.replace(/\*/g, ''));
+write('spot.html', page({ title: SPOT_TITLE, description: SPOT_DESC, path: '/spot', type: 'website', data: [
+  { '@type': 'LearningResource', name: 'Spot the pattern', description: SPOT_DESC, url: SITE + '/spot', inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Quiz', teaches: 'Choosing the right algorithm pattern' },
+] }, `
+<div class="doc">
+<p><a href="/">All problems</a></p>
+<h1>Spot the pattern</h1>
+<p>${SPOT_DESC}</p>
+${TOPICS.filter((t) => SPOT.some((z) => z.t === t)).map((t) => `<h2>${esc(t)}</h2>\n${SPOT.filter((z) => z.t === t).map((z) => `<p>${bare(z.q)}</p>\n<p><strong>Why ${esc(t)}:</strong> ${bare(z.why)} <a href="/p/${z.see}">See it run</a>.</p>`).join('\n')}`).join('\n')}
 </div>`));
 
 // ---------- Files for crawlers and AI agents ----------
 
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE + '/', ...ALL.map(url)].map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE + '/', SITE + '/spot', ...ALL.map(url)].map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 const intro = `# Leet 75, Step by Step\n\n> ${HOME_DESC}\n\nEach lesson has a short plain-English explanation, a Java and a Python solution, time and space complexity, and a step-by-step run of an example. Add \`#4\` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.\n`;
-write('llms.txt', `${intro}\nEverything in one file: ${SITE}/llms-full.txt\n\n${topics.map(([t, ps]) => `## ${t}\n\n${ps.map((p) => `- [${p.title}](${url(p)}): LeetCode ${p.n}, ${p.diff}. ${plain(p.idea)}`).join('\n')}`).join('\n\n')}\n`);
+write('llms.txt', `${intro}\nEverything in one file: ${SITE}/llms-full.txt\n\nPractice choosing a pattern: ${SITE}/spot\n\n${topics.map(([t, ps]) => `## ${t}\n\n${ps.map((p) => `- [${p.title}](${url(p)}): LeetCode ${p.n}, ${p.diff}. ${plain(p.idea)}`).join('\n')}`).join('\n\n')}\n`);
 write('llms-full.txt', `${intro}\n${ALL.map((p) => `## ${p.title} (LeetCode ${p.n})
 
 Page: ${url(p)}

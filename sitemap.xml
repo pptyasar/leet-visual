@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.leet-visual.app/</loc></url>
+  <url><loc>https://www.leet-visual.app/spot</loc></url>
   <url><loc>https://www.leet-visual.app/p/merge-strings-alternately</loc></url>
   <url><loc>https://www.leet-visual.app/p/greatest-common-divisor-of-strings</loc></url>
   <url><loc>https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies</loc></url>

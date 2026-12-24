@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Spot the Pattern: Which Algorithm Solves It? | Leet 75</title>
+  <meta name="description" content="42 short coding problems. Read one, pick the pattern that solves it, see why the others fail, and watch it run. Free, no sign-up.">
+  <link rel="canonical" href="https://www.leet-visual.app/spot">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Spot the Pattern: Which Algorithm Solves It? | Leet 75">
+  <meta property="og:description" content="42 short coding problems. Read one, pick the pattern that solves it, see why the others fail, and watch it run. Free, no sign-up.">
+  <meta property="og:url" content="https://www.leet-visual.app/spot">
+  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Spot the pattern","description":"42 short coding problems. Read one, pick the pattern that solves it, see why the others fail, and watch it run. Free, no sign-up.","url":"https://www.leet-visual.app/spot","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Quiz","teaches":"Choosing the right algorithm pattern"}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button">Search problems <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<div class="doc">
+<p><a href="/">All problems</a></p>
+<h1>Spot the pattern</h1>
+<p>42 short coding problems. Read one, pick the pattern that solves it, see why the others fail, and watch it run. Free, no sign-up.</p>
+<h2>Two Pointers</h2>
+<p>Prices are sorted. Find two that add up to exactly the value of a gift card, with no extra memory.</p>
+<p><strong>Why Two Pointers:</strong> Put one finger at each end. Sum too small? Move the left finger up. Too big? Move the right finger down. <a href="/p/max-number-of-k-sum-pairs">See it run</a>.</p>
+<p>Does a word read the same from both ends, like &quot;level&quot;?</p>
+<p><strong>Why Two Pointers:</strong> One finger at the start, one at the end. Compare the letters, then step both inwards until they meet. <a href="/p/container-with-most-water">See it run</a>.</p>
+<h2>Sliding Window</h2>
+<p>You have your step count for each day of a year. Which 7 days in a row had the most steps?</p>
+<p><strong>Why Sliding Window:</strong> Slide a 7-day window along the year. Add the new day, drop the oldest one, and keep the best total. <a href="/p/maximum-average-subarray-i">See it run</a>.</p>
+<p>Find the longest stretch of a song where no note repeats.</p>
+<p><strong>Why Sliding Window:</strong> Grow the window to the right. When a note repeats, shrink it from the left until the repeat is gone. <a href="/p/max-consecutive-ones-iii">See it run</a>.</p>
+<h2>Prefix Sum</h2>
+<p>A shop has its sales for every day. Answer thousands of questions like: what was the total from day L to day R?</p>
+<p><strong>Why Prefix Sum:</strong> Save the running total for each day once. Then every answer is one subtraction: total up to R, minus total before L. <a href="/p/find-pivot-index">See it run</a>.</p>
+<p>Numbers can be negative. Count the stretches in a row that add up to exactly k.</p>
+<p><strong>Why Prefix Sum:</strong> Keep a running total. If the total now minus an earlier total is k, the stretch between them adds up to k. <a href="/p/find-the-highest-altitude">See it run</a>.</p>
+<h2>Hash Map / Set</h2>
+<p>Put words that use the same letters into groups, like &quot;tea&quot;, &quot;eat&quot; and &quot;ate&quot;.</p>
+<p><strong>Why Hash Map / Set:</strong> Count the letters in each word and use the counts as a key. Words with the same key land in the same group. <a href="/p/determine-if-two-strings-are-close">See it run</a>.</p>
+<p>The list is not sorted. Find two numbers that add up to a target and return their positions.</p>
+<p><strong>Why Hash Map / Set:</strong> For each number, ask: have I already seen the one that completes it? A map answers at once, and remembers the position. <a href="/p/find-the-difference-of-two-arrays">See it run</a>.</p>
+<h2>Stack</h2>
+<p>Check that brackets close in the right order: &quot;{ [ ] }&quot; is fine, &quot;{ [ } ]&quot; is not.</p>
+<p><strong>Why Stack:</strong> The last bracket opened must be the first one closed. A stack always hands you the newest one. <a href="/p/decode-string">See it run</a>.</p>
+<p>Build undo for a text editor. Each undo takes back the most recent change.</p>
+<p><strong>Why Stack:</strong> Put every change on top of a pile. Undo takes the top one off. <a href="/p/removing-stars-from-a-string">See it run</a>.</p>
+<h2>Queue</h2>
+<p>A printer gets jobs all day. Print them in the order they arrived.</p>
+<p><strong>Why Queue:</strong> New jobs join at the back, and the printer takes from the front. First in, first out. <a href="/p/number-of-recent-calls">See it run</a>.</p>
+<p>Players stand in a line. The front player takes a turn, then goes to the back. Who plays the 100th turn?</p>
+<p><strong>Why Queue:</strong> Take from the front, add to the back. That is exactly what a queue does. <a href="/p/dota2-senate">See it run</a>.</p>
+<h2>Linked List</h2>
+<p>In a chain, each car only knows the next car. Does the chain run in a circle? Use no extra memory.</p>
+<p><strong>Why Linked List:</strong> Send a slow walker and a fast walker down the chain. If it is a circle, the fast one catches the slow one. <a href="/p/delete-the-middle-node-of-a-linked-list">See it run</a>.</p>
+<p>Join two sorted playlists into one. Each song only points to the next song. Do not copy any songs.</p>
+<p><strong>Why Linked List:</strong> Compare the two front songs, take the smaller one, and change its &quot;next&quot; arrow. No song moves in memory. <a href="/p/odd-even-linked-list">See it run</a>.</p>
+<h2>Binary Tree · DFS</h2>
+<p>In a tree of numbers, is there a path from the top to a leaf that adds up to 22?</p>
+<p><strong>Why Binary Tree · DFS:</strong> Walk down one path at a time and carry the sum with you. At a leaf, check it. Then step back and try the next path. <a href="/p/count-good-nodes-in-binary-tree">See it run</a>.</p>
+<p>Is a tree balanced? At every node, the heights of the two sides may differ by at most 1.</p>
+<p><strong>Why Binary Tree · DFS:</strong> Ask each side for its height first, then compare. The answers come up from the bottom. <a href="/p/maximum-depth-of-binary-tree">See it run</a>.</p>
+<h2>Binary Tree · BFS</h2>
+<p>Print a company chart row by row: first the boss, then the managers, then their teams.</p>
+<p><strong>Why Binary Tree · BFS:</strong> Finish one whole row before the next. A queue holds the people of the next row while you print this one. <a href="/p/maximum-level-sum-of-a-binary-tree">See it run</a>.</p>
+<p>A huge tree. Find the leaf closest to the top.</p>
+<p><strong>Why Binary Tree · BFS:</strong> Go row by row. The first leaf you meet is the closest one, so you can stop right there. <a href="/p/binary-tree-right-side-view">See it run</a>.</p>
+<h2>Binary Search Tree</h2>
+<p>In this tree, smaller values are on the left and bigger ones on the right. Put a new value in its place.</p>
+<p><strong>Why Binary Search Tree:</strong> Compare and go left or right. Each step tells you which one side to follow, down to the empty spot. <a href="/p/search-in-a-binary-search-tree">See it run</a>.</p>
+<p>Scores are added and removed all day. At any moment, find the score closest to a given number, fast.</p>
+<p><strong>Why Binary Search Tree:</strong> Each comparison skips one side of the tree, so finding, adding and removing are all quick while the tree stays balanced. <a href="/p/delete-node-in-a-bst">See it run</a>.</p>
+<h2>Graphs · DFS</h2>
+<p>A map is made of land and water squares. How many islands are there?</p>
+<p><strong>Why Graphs · DFS:</strong> Find a piece of land, walk over everything joined to it, and mark it. Each new unmarked piece is one more island. <a href="/p/number-of-provinces">See it run</a>.</p>
+<p>Some tasks need other tasks first. Can all of them be finished, or do they wait on each other in a circle?</p>
+<p><strong>Why Graphs · DFS:</strong> Follow what each task needs, deeper and deeper. If you come back to a task you are still inside, there is a circle. <a href="/p/keys-and-rooms">See it run</a>.</p>
+<h2>Graphs · BFS</h2>
+<p>What is the fewest moves a chess knight needs to reach a square?</p>
+<p><strong>Why Graphs · BFS:</strong> Look at every square 1 move away, then 2 moves, then 3. The first time you reach the target is the shortest way. <a href="/p/nearest-exit-from-entrance-in-maze">See it run</a>.</p>
+<p>A rumour starts with several people at once. Each day it spreads to all their friends. When does everyone know?</p>
+<p><strong>Why Graphs · BFS:</strong> Start from all of them together and spread one ring per day. The number of rings is the answer. <a href="/p/rotting-oranges">See it run</a>.</p>
+<h2>Heap / Priority Queue</h2>
+<p>Millions of scores stream in. Always know the 10 highest, and forget the rest.</p>
+<p><strong>Why Heap / Priority Queue:</strong> Keep a small heap of 10 with the lowest of them on top. A better score pushes that one out. <a href="/p/kth-largest-element-in-an-array">See it run</a>.</p>
+<p>Join 100 sorted lists into one sorted list.</p>
+<p><strong>Why Heap / Priority Queue:</strong> Put the front item of every list in a heap. Take the smallest, then add the next item from that same list. <a href="/p/total-cost-to-hire-k-workers">See it run</a>.</p>
+<h2>Binary Search</h2>
+<p>App versions 1 to 1,000,000. Once one is broken, all later ones are broken too. Find the first broken one with few tests.</p>
+<p><strong>Why Binary Search:</strong> Test the middle. Broken? Look left. Fine? Look right. Half is gone each time, so about 20 tests are enough. <a href="/p/guess-number-higher-or-lower">See it run</a>.</p>
+<p>Boxes must be shipped in order within 5 days. What is the smallest truck size that works?</p>
+<p><strong>Why Binary Search:</strong> If a size works, every bigger one works too. So guess a size, test it, and throw away half of the sizes. <a href="/p/koko-eating-bananas">See it run</a>.</p>
+<h2>Backtracking</h2>
+<p>List every order in which you can visit 4 cities.</p>
+<p><strong>Why Backtracking:</strong> Pick a city, go on with the rest, then undo the pick and try another. That way you build every order once. <a href="/p/letter-combinations-of-a-phone-number">See it run</a>.</p>
+<p>Solve a Sudoku: try a digit, and when you get stuck, go back and try another.</p>
+<p><strong>Why Backtracking:</strong> Choose, go on, and undo when it fails. Bad starts are dropped early, so you never fill the whole grid for nothing. <a href="/p/combination-sum-iii">See it run</a>.</p>
+<h2>DP · 1D</h2>
+<p>Coins are 1, 5 and 6. What is the fewest coins that make 10?</p>
+<p><strong>Why DP · 1D:</strong> The best for 10 is one coin more than the best for 9, 5 or 4. Solve the small amounts first and build up. <a href="/p/min-cost-climbing-stairs">See it run</a>.</p>
+<p>A=1, B=2, up to Z=26. How many ways can the digits &quot;11106&quot; be read as letters?</p>
+<p><strong>Why DP · 1D:</strong> The ways up to a digit come from the ways just before it: read one digit alone, or two digits together. <a href="/p/n-th-tribonacci-number">See it run</a>.</p>
+<h2>DP · Multidimensional</h2>
+<p>Every square of a grid has a cost. Move only right or down. What is the cheapest way to the far corner?</p>
+<p><strong>Why DP · Multidimensional:</strong> You can only come from above or from the left. So take the cheaper of those two and add this square. <a href="/p/unique-paths">See it run</a>.</p>
+<p>Your bag holds 10 kg. Each thing has a weight and a value: take it or leave it. What is the most value you can carry?</p>
+<p><strong>Why DP · Multidimensional:</strong> For each thing and each weight still free, keep the better of &quot;take&quot; and &quot;leave&quot;. That is a table of small answers. <a href="/p/best-time-to-buy-and-sell-stock-with-transaction-fee">See it run</a>.</p>
+<h2>Bit Manipulation</h2>
+<p>You get the numbers 0 to n in any order, but one is missing. Find it with no extra memory.</p>
+<p><strong>Why Bit Manipulation:</strong> XOR all the numbers you should have with the ones you got. Pairs cancel out, and the missing one is left. <a href="/p/single-number">See it run</a>.</p>
+<p>Is a number a power of two (1, 2, 4, 8, 16…)? Answer with one small sum, no loop.</p>
+<p><strong>Why Bit Manipulation:</strong> In bits, a power of two has a single 1: 8 is 1000. n &amp; (n − 1) removes that 1, so the result is 0. <a href="/p/counting-bits">See it run</a>.</p>
+<h2>Trie</h2>
+<p>A phone book has a million names. After each letter you type, show the names that start with it.</p>
+<p><strong>Why Trie:</strong> Every letter is one step down the tree. All names below that point start with what you typed. <a href="/p/search-suggestions-system">See it run</a>.</p>
+<p>You have a list of word roots, like &quot;cat&quot;. In a long text, cut every word down to the root it begins with: &quot;cattle&quot; becomes &quot;cat&quot;.</p>
+<p><strong>Why Trie:</strong> Walk the word letter by letter down the tree of roots. The first root you reach is the answer. <a href="/p/implement-trie-prefix-tree">See it run</a>.</p>
+<h2>Intervals</h2>
+<p>Meetings have a start and an end, and some overlap. Join them into blocks of busy time.</p>
+<p><strong>Why Intervals:</strong> Sort by start time. If the next meeting starts before the block ends, stretch the block. If not, start a new one. <a href="/p/non-overlapping-intervals">See it run</a>.</p>
+<p>Here are the start and end times of all meetings. Can one person go to every one of them?</p>
+<p><strong>Why Intervals:</strong> Sort by start time. If a meeting starts before the last one ended, they clash and the answer is no. <a href="/p/minimum-number-of-arrows-to-burst-balloons">See it run</a>.</p>
+<h2>Monotonic Stack</h2>
+<p>For each building in a street, what is the next taller building to its right?</p>
+<p><strong>Why Monotonic Stack:</strong> Buildings wait on a stack. When a taller one comes, it is the answer for every shorter one waiting on top. <a href="/p/daily-temperatures">See it run</a>.</p>
+<p>Bars of different heights stand side by side. Find the biggest rectangle that fits inside them.</p>
+<p><strong>Why Monotonic Stack:</strong> A bar can stretch until it meets a lower one on each side. A stack of rising bars finds both in one pass. <a href="/p/online-stock-span">See it run</a>.</p>
+</div><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
+  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

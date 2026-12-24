@@ -6,6 +6,8 @@ Each lesson has a short plain-English explanation, a Java and a Python solution,
 
 Everything in one file: https://www.leet-visual.app/llms-full.txt
 
+Practice choosing a pattern: https://www.leet-visual.app/spot
+
 ## Array / String
 
 - [Merge Strings Alternately](https://www.leet-visual.app/p/merge-strings-alternately): LeetCode 1768, Easy. One index walks both words at once. Each word is only read while the index is still inside it.

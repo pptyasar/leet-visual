@@ -1,7 +1,9 @@
-import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE } from './catalog.js';
+import { ALL, TOPICS, esc, fmt, stepsOf, javaLines, pageTitle, HOME_TITLE, SPOT_TITLE } from './catalog.js';
 import { Stage } from './iso.js';
 import { EASY } from './easy.js';
 import { QUIZ } from './quiz.js';
+import { icon } from './spot.js';
+import { spotPage, spotKey } from './spot-page.js';
 import { pageOpened, stepShown, guessed } from './visits.js';
 
 const bySlug = new Map(ALL.map((p) => [p.slug, p]));
@@ -55,6 +57,11 @@ function home() {
       <a class="herodemo" href="/p/move-zeroes" aria-label="Open the Move Zeroes lesson"><canvas id="demo"></canvas><span class="demotag" id="demotag"></span></a>
       <div class="herobar"><div class="bar"><i style="width:${pct}%"></i></div><span>${done.size} of ${ALL.length} done</span></div>
     </section>
+    <a class="spotcard" href="/spot">
+      <span class="pics">${['Two Pointers', 'Stack', 'Binary Tree · BFS', 'Sliding Window'].map(icon).join('')}</span>
+      <span class="sct"><b>Spot the pattern</b><span>10 short problems. Which trick solves each one? Knowing which one to use is half the work.</span></span>
+      <span class="btn primary">Play →</span>
+    </a>
     <div class="filter"><input id="q" type="search" placeholder="Filter by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>
     <div id="list">${cards()}</div>`;
   startDemo();
@@ -84,8 +91,9 @@ function cards() {
   return sections || '<p class="none">No problems match that filter.</p>';
 }
 
-function startDemo() {
-  const reel = ['container-with-most-water', 'asteroid-collision', 'daily-temperatures', 'reverse-linked-list'].map((s) => stepsOf(bySlug.get(s)));
+// Plays lessons on their own, one after another, in the box with the "demo" canvas.
+function startDemo(slugs = ['container-with-most-water', 'asteroid-collision', 'daily-temperatures', 'reverse-linked-list'], pause = 1500) {
+  const reel = slugs.map((s) => stepsOf(bySlug.get(s)));
   let r = 0, i = 0;
   demo = new Stage(document.getElementById('demo'), { interactive: false, max: 54, hud: false });
   const put = () => { document.getElementById('demotag').textContent = reel[r][i].title; demo.show(i); };
@@ -95,7 +103,16 @@ function startDemo() {
     if (document.hidden) return;
     if (++i >= reel[r].length) { i = 0; r = (r + 1) % reel.length; demo.setLesson(reel[r]); }
     put();
-  }, 1500);
+  }, pause);
+}
+
+// ---------- Spot the pattern ----------
+
+function spot() {
+  stop(); closeStage();
+  setHead(SPOT_TITLE, '/spot');
+  spotPage(app, (slug) => { closeStage(); if (slug) startDemo([slug], 2200); });
+  pill();
 }
 
 // ---------- Lesson ----------
@@ -265,6 +282,7 @@ function hud(s, steps) {
 // Moving around inside the site swaps the content without loading a new page.
 const visit = (url) => { if (url !== location.pathname + location.hash) history.pushState(null, '', url); route(); };
 const go = (p, stepNo) => visit(`/p/${p.slug}${stepNo > 1 ? '#' + stepNo : ''}`);
+const onSpot = () => /^\/spot(?:\.html)?\/?$/.test(location.pathname);
 const current = () => {
   const m = location.pathname.match(/^\/p\/([^/]+?)(?:\.html)?\/?$/);
   return m && bySlug.has(m[1]) ? { p: bySlug.get(m[1]), step: parseInt(location.hash.slice(1), 10) || 1 } : null;
@@ -300,8 +318,8 @@ function countView(path, route) {
 function route() {
   const c = current();
   if (c) lesson(c.p, c.step);
-  else { delete app.dataset.slug; home(); }
-  if (c) countView('/p/' + c.p.slug, '/p/[slug]'); else countView('/', '/'); // after drawing, so the page title is right
+  else { delete app.dataset.slug; if (onSpot()) spot(); else home(); }
+  if (c) countView('/p/' + c.p.slug, '/p/[slug]'); else if (onSpot()) countView('/spot', '/spot'); else countView('/', '/'); // after drawing, so the page title is right
   if (c) { const n = stepsOf(c.p).length; stepShown(c.p, Math.min(Math.max(c.step, 1), n), n, lang); }
 }
 
@@ -310,14 +328,15 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="/"]');
   if (!a || a.target || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   const url = a.getAttribute('href');
-  if (url !== '/' && !url.startsWith('/p/')) return;
+  if (url !== '/' && url !== '/spot' && !url.startsWith('/p/')) return;
   e.preventDefault(); stop(); visit(url);
-  if (url === '/') window.scrollTo(0, 0);
+  if (!url.startsWith('/p/')) window.scrollTo(0, 0);
 });
 window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
   if (e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
   const c = current();
+  if (onSpot()) spotKey(e);
   if (!c) return;
   const n = stepsOf(c.p).length, asking = waitingGuess(c.p, c.step);
   if (asking && /^[1-9]$/.test(e.key)) guess(c.p, c.step, e.key - 1);
@@ -330,7 +349,7 @@ window.addEventListener('keydown', (e) => {
 
 function openSearch() {
   stop(); focusSearch = true;
-  if (current()) visit('/'); else home();
+  if (current() || onSpot()) visit('/'); else home();
 }
 document.getElementById('searchBtn').addEventListener('click', openSearch);
 document.addEventListener('click', (e) => {
