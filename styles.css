@@ -355,27 +355,34 @@ mark { background: var(--on); color: #1d2233; border-radius: 5px; padding: 0 .22
 .bl.gap i { display: inline-block; vertical-align: middle; width: min(240px, 60%); height: 18px; border: 2px dashed #3a4058; border-radius: 7px; font-style: normal; }
 .bl.gap.next i { height: 22px; border-color: var(--on); color: var(--on); font-size: 12px; line-height: 18px; padding: 0 8px; }
 .bl.last { background: rgba(69, 192, 138, .2); border-color: var(--ok); }
+.bl.run { background: rgba(255, 190, 60, .2); border-color: var(--on); } /* the row that is running */
+.bload { padding: 80px 0; text-align: center; color: var(--mute); }
+.btask { max-width: 74ch; } .btask span { color: var(--mute); } .btask code { font-size: .88em; }
 .bsay { margin-top: 12px; padding: 10px 13px; min-height: 66px; border-radius: 13px; border: 2px solid var(--accent); background: var(--accent-soft); font-size: 15.5px; line-height: 1.45; }
 .bsay.bad { border-color: var(--bad); background: var(--bad-soft); } .bsay.bad b { color: var(--bad); } .bsay.bad code { background: var(--card); color: inherit; }
 .bsay.ok { min-height: 0; border-color: var(--ok); background: var(--ok-soft); } .bsay.ok b { color: var(--ok); }
 .tray { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-.tray button { min-height: 44px; padding: 7px 13px; border: 2px solid var(--ink); border-radius: 11px; background: var(--card); box-shadow: 0 4px 0 var(--ink); font: 700 13.5px/1.4 var(--mono); font-variant-ligatures: none; text-align: left; }
+.tray button { min-height: 44px; padding: 7px 13px; border: 2px solid var(--ink); border-radius: 11px; background: var(--card); box-shadow: 0 4px 0 var(--ink); font: 700 13.5px/1.4 var(--mono); font-variant-ligatures: none; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tray button:hover { background: var(--on-soft); }
 .bcode > .skip { padding-top: 12px; font-size: 14px; }
 .bend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btop { position: absolute; left: 12px; top: 12px; right: 130px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; } .btop .demotag { position: static; }
+#bVars { display: contents; } #bVars span { font: 13px var(--mono); padding: 2px 9px; border: 2px solid var(--line); border-radius: 9px; background: var(--card); }
+.bpick { padding: 0 16px 14px; background: var(--card); } .bpick .bsay { margin-top: 0; min-height: 0; }
 .again { position: absolute; right: 12px; top: 12px; padding: 6px 11px; border: 2px solid var(--line); border-radius: 11px; background: var(--card); font-weight: 600; font-size: 13.5px; }
 .brun { align-self: start; position: sticky; min-height: 0; }
 .build .sshow { flex: none; min-height: 0; height: clamp(230px, 100dvh - 380px, 440px); }
-.bout { display: flex; gap: 4px 30px; padding: 11px 16px; border-top: 2px solid var(--line); background: var(--card); }
+.bout { display: flex; flex-wrap: wrap; gap: 4px 30px; padding: 11px 16px; border-top: 2px solid var(--line); background: var(--card); }
 .bout small { display: block; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
-.bout b { font: 700 15px var(--mono); } .bout b.ok { color: var(--ok); }
+.bout b { display: block; font: 700 15px var(--mono); overflow-wrap: anywhere; line-height: 1.35; max-height: 2.7em; overflow: auto; } .bout b.ok { color: var(--ok); }
 .buildbtn { width: 100%; margin-top: 10px; background: var(--on); color: #1d2233; }
+.long .tray { gap: 7px; } .long .tray button { min-height: 38px; padding: 5px 10px; font-size: 12.5px; }
 @media (max-width: 980px) {
   .build:not(.told) .sscene { display: flex; }
   .build .brun { order: -1; align-self: stretch; z-index: 5; }
   .build .shead { order: -2; }
   .build .sshow { height: 135px; }
-  .again span { display: none; }
+  .again span { display: none; } .btop { right: 56px; gap: 4px; } #bVars span { font-size: 11.5px; padding: 1px 6px; }
   .bout { gap: 2px 18px; padding: 8px 14px; } .bout b { font-size: 13.5px; }
 }
 @media (max-width: 640px) { .bl pre { font-size: 12.5px; } .bls { padding: 2px 4px 8px; } .tray button { font-size: 13px; } .btask { font-size: 15.5px; } .bcount { padding: 4px 10px; font-size: 12px; } }

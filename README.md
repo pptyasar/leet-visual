@@ -18,6 +18,10 @@ Try a lesson: [Container With Most Water](https://www.leet-visual.app/p/containe
 
 [![Spot the pattern: the clue words light up, a wrong pick is explained, and a sliding window runs next to it](docs/spot.png)](https://www.leet-visual.app/spot)
 
+**Build the code.** Put the mixed-up lines in order. After every line, your unfinished code really runs, so you see what is still missing.
+
+[![Build the code: the lines of Non-overlapping Intervals in order, and the intervals next to them](docs/build.png)](https://www.leet-visual.app/p/non-overlapping-intervals#build)
+
 **Home page.** All 75 lessons by topic, with your progress.
 
 [![Home page with an animated preview and the Spot the pattern card](docs/home.png)](https://www.leet-visual.app/)
@@ -31,6 +35,7 @@ Try a lesson: [Container With Most Water](https://www.leet-visual.app/p/containe
 - **Animated 3D scenes.** Blocks swap places, pointers slide, values fly to where they land, and links turn around. Drag with the mouse to turn the scene.
 - **Guess the next move.** Every lesson pauses two or three times and asks what happens next. The code and hints stay covered until you ask for them.
 - **Spot the pattern.** 105 short problems, 5 for each of 21 patterns. Pick the pattern, see the clue words, and learn why the others fail.
+- **Build the code.** Every lesson has a puzzle: tap its lines in the right order, in Java or Python. Two lines do not belong, and a wrong pick says why.
 - **Real objects.** Water fills the container, asteroids blow up, arrows pop balloons, and thermometers show the temperature. The camera moves closer when there is less to show.
 - **The easy way.** Every solution is explained in 2 to 4 plain sentences, and the one that is running lights up.
 - **Java and Python.** Switch at any time; the running line is highlighted in both. Java is the default.
@@ -69,7 +74,9 @@ Then open http://localhost:4375. The analytics script only exists on Vercel, so 
 | `js/quiz.js` | The "guess the next move" questions, by problem number |
 | `js/spot.js` | "Spot the pattern": the problems, the clue words and why the other patterns fail |
 | `js/spot-page.js` | The page at `/spot` that plays them |
-| `js/build.js` | "Build the code": the mixed-up lines, the traps and the hints, by problem number |
+| `js/build.js` | "Build the code": the mixed-up lines, the hints and the traps, by problem number |
+| `js/build-run.js` | Runs a solution with some lines missing and turns the run into scenes |
+| `js/pyrun.js` | The tiny Python runner behind it |
 | `js/build-page.js` | The page at `/p/<name>#build` that plays them |
 | `js/visits.js` | Cookieless visit counts with PostHog, on the live site only |
 | `js/trace.js` | Helpers a lesson uses to record its steps |
@@ -85,12 +92,14 @@ t('Swap forward', 'Text for this step.', 5, arr('nums', nums, { ptr: { w, r }, h
 //  title          explanation          line  what to draw
 ```
 
-The line number refers to the **Python** solution. Two other files follow those numbers:
+The line number refers to the **Python** solution. Three other files follow those numbers:
 
 - In `js/java.js`, a comment such as `//@5` at the end of a line links it to Python line 5. These comments are hidden on the site.
 - In `js/easy.js`, each sentence is stored with the last Python line it covers.
 
-If you change a Python solution, update those two files as well.
+- In `js/build.js`, each mixed-up line and each trap is stored with its Python line.
+
+If you change a Python solution, update those files as well, then run `node tools/check-build.mjs all`. It checks that every finished puzzle gives the right answer, that every trap really fails, and that no two mixed-up lines could trade places.
 
 ## Pages for search engines and AI agents
 

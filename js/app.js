@@ -4,8 +4,6 @@ import { EASY } from './easy.js';
 import { QUIZ } from './quiz.js';
 import { SPOT, icon } from './spot.js';
 import { spotPage, spotKey } from './spot-page.js';
-import { BUILD } from './build.js';
-import { buildPage, buildKey } from './build-page.js';
 import { pageOpened, stepShown, guessed } from './visits.js';
 
 const bySlug = new Map(ALL.map((p) => [p.slug, p]));
@@ -95,10 +93,10 @@ function cards() {
 
 // Plays lists of steps on their own, one after another, in the box with the "demo" canvas. once: stop at the end.
 const HOME_REEL = ['container-with-most-water', 'asteroid-collision', 'daily-temperatures', 'reverse-linked-list'];
-function startDemo(reel, pause, once) {
+function startDemo(reel, pause, once) { // once: play it one time, and call this for every step
   let r = 0, i = 0;
-  demo = new Stage(document.getElementById('demo'), { interactive: false, max: 54, hud: false });
-  const put = () => { document.getElementById('demotag').textContent = reel[r][i].title; demo.show(i); };
+  demo = new Stage(document.getElementById('demo'), { interactive: false, max: 54, hud: !!once && innerWidth > 980 });
+  const put = () => { document.getElementById('demotag').textContent = reel[r][i].title; demo.show(i); if (once) once(reel[r][i]); };
   if (once && demo.still) i = reel[0].length - 1;
   demo.setLesson(reel[0]); put();
   if (demo.still) return;
@@ -121,11 +119,14 @@ function spot() {
 
 // ---------- Build the code ----------
 
-const onBuild = (c) => c && location.hash === '#build' && BUILD[c.p.n];
+const onBuild = (c) => c && location.hash === '#build';
+let builder = null; // build-page.js, loaded the first time somebody builds
 function build(p) {
   stop(); closeStage(); delete app.dataset.slug;
   setHead(`Build the code: ${p.title} | Leet 75`, `/p/${p.slug}`);
-  buildPage(app, p, lang, langSwitch(), (steps) => { closeStage(); startDemo([steps], 950, true); });
+  const draw = () => builder.buildPage(app, p, lang, langSwitch(), (steps, pause, each) => { closeStage(); startDemo([steps], pause, each); });
+  if (builder) draw();
+  else { app.innerHTML = '<p class="bload" role="status">Getting your lines ready…</p>'; import('./build-page.js').then((m) => { builder = m; if (onBuild(current()) && current().p === p) draw(); }); }
   pill();
 }
 
@@ -177,7 +178,7 @@ function lesson(p, stepNo) {
     <h3>${esc(s.title)}</h3>
     <p>${secret ? 'Look at the scene, then make your guess.' : fmt(s.text)}</p>
     ${quizHtml(p, i + 1)}
-    ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>${scoreHtml(p)}${BUILD[p.n] ? `<a class="btn buildbtn" href="/p/${p.slug}#build">Now build the code yourself →</a>` : ''}` : ''}
+    ${i === n - 1 ? `<p class="remember"><b>Remember</b> ${fmt(p.idea)}</p>${scoreHtml(p)}<a class="btn buildbtn" href="/p/${p.slug}#build">Now build the code yourself →</a>` : ''}
     <div class="nav"${ask ? ' hidden' : ''}>
       <button class="btn ghost" id="backBtn" type="button" ${i === 0 ? 'disabled' : ''}>← Back</button>
       ${i < n - 1
@@ -200,7 +201,7 @@ function lesson(p, stepNo) {
             <span class="badge">Time ${esc(p.time)}</span><span class="badge">Space ${esc(p.space)}</span>
             <span class="badge">${n} steps</span>
             <a class="badge link" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Try it on LeetCode ↗</a>
-            ${BUILD[p.n] ? `<a class="badge link" href="/p/${p.slug}#build">Build the code</a>` : ''}
+            <a class="badge link" href="/p/${p.slug}#build">Build the code</a>
           </div>
           <p class="ask">${fmt(p.ask)}</p>
           <p class="input"><b>Example</b> <code>${esc(p.input)}</code></p>
@@ -354,7 +355,7 @@ window.addEventListener('keydown', (e) => {
   const c = current();
   if (onSpot()) spotKey(e);
   if (!c) return;
-  if (onBuild(c)) { buildKey(e); return; }
+  if (onBuild(c)) { if (builder) builder.buildKey(e); return; }
   const n = stepsOf(c.p).length, asking = waitingGuess(c.p, c.step);
   if (asking && /^[1-9]$/.test(e.key)) guess(c.p, c.step, e.key - 1);
   else if (asking && e.key === 'ArrowRight') document.querySelector('.quiz').animate([{ transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], 180);
